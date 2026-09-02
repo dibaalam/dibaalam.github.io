@@ -6,6 +6,23 @@ permalink: /portfolio/
 
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
+<style>
+  /* 1. Add cursor if valid link */
+  .timeline-card[data-url] {
+    cursor: pointer;
+  }
+
+  .timeline-card:hover {
+    background-color: #f9f4dd;
+  }
+
+  /* Transition arrow with valid hover */
+  .timeline-card[data-url]:hover .ph-caret-right {
+    transform: translateX(4px);
+    transition: transform 0.2s ease-in-out;
+  }
+</style>
+
 <div class="portfolio-archive-container">
   <div class="view-controls">
     <!-- Category filter buttons -->
@@ -49,8 +66,9 @@ permalink: /portfolio/
           <div class="timeline-circle"></div>
           <div class="timeline-line"></div>
         </div>
-        <!-- Insert card content -->
-        <div class="timeline-card" data-year="{{ entry.year }}" data-title="{{ entry.title | downcase }}" data-date="{{ entry.sort_date }}">
+        
+        <!-- Store match URL directly on the card attribute if it exists -->
+        <div class="timeline-card" data-year="{{ entry.year }}" data-title="{{ entry.title | downcase }}" data-date="{{ entry.sort_date }}" {% if match %}data-url="{{ match.url }}"{% endif %}>
           <div class="card-left {{ entry.category | downcase | slugify}}">
             {% assign category_slug = entry.category | downcase | slugify %}
             {% if category_slug == 'work-experience' %}
@@ -91,9 +109,9 @@ permalink: /portfolio/
                   {% endfor %}
                 </div>
                 {% if match %}
-                  <a href="{{ match.url }}" class="arrow-link">
+                  <div class="arrow-link">
                     <i class="ph-bold ph-caret-right"></i>
-                  </a>
+                  </div>
                 {% endif %}
               </div>
             </div>
@@ -106,17 +124,14 @@ permalink: /portfolio/
 
 <script>
 (function() {
-  // Prevent double injection if script runs twice
   if (window.portfolioFilterAndSortInitialized) return;
   window.portfolioFilterAndSortInitialized = true;
 
-  // Array of active filters for tracking
   let activeFilters = ["all"];
 
   function updateFiltering(container) {
     const rows = container.querySelectorAll(".timeline-row");
 
-    // First Pass: Standard category visibility toggle
     rows.forEach(row => {
       const rowCategory = row.dataset.category; 
 
@@ -130,16 +145,13 @@ permalink: /portfolio/
         }
       }
       
-      // Reset timeline markers
       const marker = row.querySelector(".timeline-marker");
       if (marker) marker.classList.remove("first-of-year");
 
-      // Reset year headers
       const yearHeader = row.querySelector(".portfolio-year-header");
       if (yearHeader) yearHeader.classList.remove("show-year");
     });
 
-    // Check first visible row of each year and mark it
     const renderedYears = new Set();
 
     rows.forEach(row => {
@@ -147,7 +159,7 @@ permalink: /portfolio/
 
       const currentYear = row.dataset.year;
       const marker = row.querySelector(".timeline-marker");
-      const yearHeader = row.querySelector(".portfolio-year-header"); // Use whatever class your actual year element uses
+      const yearHeader = row.querySelector(".portfolio-year-header");
 
       if (!renderedYears.has(currentYear)) {
         renderedYears.add(currentYear);
@@ -170,6 +182,14 @@ permalink: /portfolio/
 
     if (!filterContainer || !container) return;
 
+    // Attach click listener directly to the container to handle card clicks robustly
+    container.addEventListener("click", function(e) {
+      const card = e.target.closest(".timeline-card[data-url]");
+      if (card && card.dataset.url) {
+        window.location.href = card.dataset.url;
+      }
+    });
+
     const filterBtns = filterContainer.querySelectorAll(".filter-btn");
 
     filterBtns.forEach(btn => {
@@ -177,25 +197,17 @@ permalink: /portfolio/
         e.preventDefault();
         const clickedFilter = this.dataset.filter;
 
-        // CASE A: User clicks "All", clear all filters and reset to default
         if (clickedFilter === "all") {
-          console.log("All button clicked. Resetting filters.");
           activeFilters = ["all"];
           filterBtns.forEach(b => b.classList.remove("active"));
           this.classList.add("active");
-        } 
-        // CASE B: User clicks a specific category tag (Work, Research, etc.)
-        else {
-          console.log(`Category button clicked: ${clickedFilter}`);
-          
-          // Drop "all" from our tracking array if it was there
+        } else {
           if (activeFilters.includes("all")) {
             activeFilters = [];
             const allBtn = filterContainer.querySelector('[data-filter="all"]');
             if (allBtn) allBtn.classList.remove("active");
           }
 
-          // Toggle the button in the tracking array stack
           if (activeFilters.includes(clickedFilter)) {
             activeFilters = activeFilters.filter(item => item !== clickedFilter);
             this.classList.remove("active"); 
@@ -204,7 +216,6 @@ permalink: /portfolio/
             this.classList.add("active"); 
           }
 
-          // Fallback: If user untoggles everything, automatically revert to "All"
           if (activeFilters.length === 0) {
             activeFilters = ["all"];
             const allBtn = filterContainer.querySelector('[data-filter="all"]');
@@ -212,32 +223,27 @@ permalink: /portfolio/
           }
         }
 
-        console.log("Active Filters:", activeFilters);
         updateFiltering(container);
       });
     });
 
-    // Sorting dropdown event listener based on date
     if (sortDropdown) {
       sortDropdown.addEventListener("change", function () {
         const sortBy = this.value;
         const rows = Array.from(container.querySelectorAll(".timeline-row"));
 
-        // Calculate sorting based on the exact start date string (YYYY-MM-DD)
         rows.sort((rowA, rowB) => {
           const cardA = rowA.querySelector(".timeline-card");
           const cardB = rowB.querySelector(".timeline-card");
           if (!cardA || !cardB) return 0;
 
-          // Fallback to a blank string if date is missing
           const dateStrA = cardA.dataset.date || "";
           const dateStrB = cardB.dataset.date || "";
 
-          // Simple lexicographical string comparison handles YYYY-MM-DD perfectly
           if (sortBy === "recent") {
-            return dateStrB.localeCompare(dateStrA); // Newest first (June 2026 before April 2026)
+            return dateStrB.localeCompare(dateStrA);
           } else {
-            return dateStrA.localeCompare(dateStrB); // Oldest first
+            return dateStrA.localeCompare(dateStrB);
           }
         });
 
@@ -248,7 +254,6 @@ permalink: /portfolio/
     }
   }
 
-  // Safe Execution Engine lifecycle block
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initFiltersAndSorting);
   } else {
