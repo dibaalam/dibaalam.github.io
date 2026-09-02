@@ -1,0 +1,410 @@
+/* Global Sizing Reset */
+.athletics-detail-container,
+.athletics-detail-container * {
+  box-sizing: border-box;
+}
+
+/* Container & Root Layout Setup */
+.athletics-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  color: #1e293b;
+}
+
+.back-link {
+  display: block;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 25px;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Header Grid Row */
+.athletics-header-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+  align-items: start;
+}
+
+.work-tag {
+  color: #ffffff;
+  font-family: $mono-font;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  background-color: #8c9284;
+  display: inline-block;
+}
+
+.project-title {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 15px 0 15px 0;
+  color: #0f172a;
+}
+
+.project-intro-text {
+  font-family: $body-font;
+  font-size: 16px;
+  color: #334155;
+  line-height: 1.6;
+  width: 100%;
+
+  p {
+    margin: 0 0 12px 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* Base Card Style Sections */
+.detail-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 25px;
+  box-shadow: 5px 5px rgba(0, 0, 0, 0.05);
+  width: 100%;
+
+  /* Full Width Content Wrapper */
+  .section-content-athletics {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+
+    /* Top Flex Group: Icon + Title Inline */
+    .card-header-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+
+      .section-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background-color: rgba(140, 146, 132, 0.1);
+        color: #5c6254;
+
+        i {
+          font-size: 20px;
+          line-height: 1;
+        }
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #0f172a;
+      }
+    }
+
+    /* Description Paragraph Space Above Content */
+    .card-description {
+      font-family: $body-font;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+      margin: 0 0 14px 0;
+    }
+
+    p, ul {
+      font-family: $body-font;
+      font-size: 16px;
+      color: #334155;
+      line-height: 1.6;
+    }
+  }
+}
+
+/* 2-Column Grid for Equal Size Upper Cards */
+.athletics-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr; /* Ensures cards are identical in height */
+  gap: 20px;
+  margin-bottom: 25px;
+
+  .detail-section {
+    height: 100%;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+}
+
+/* Itemized Lists Within Cards */
+.sport-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+
+  li {
+    padding: 0; /* Reset padding to allow .sport-summary to handle spacing */
+    border-bottom: 1px solid #f1f5f9;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .sport-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i {
+      font-size: 16px;
+      color: #64748b;
+      display: inline-block;
+      line-height: 1;
+      width: 16px; /* Fixed width prevents horizontal shifting */
+      text-align: center;
+    }
+  }
+
+  .sport-duration {
+    color: #64748b;
+    font-size: 13px;
+    font-family: $mono-font;
+    
+    /* Fixed width & wrapping controls */
+    width: 100px;           /* Fixed width for uniform right column */
+    text-align: right;     /* Keeps text aligned to the right edge */
+    white-space: normal;   /* Allows text to wrap onto multiple lines */
+    word-break: break-word;/* Prevents overflow from long single words */
+    line-height: 1.3;      /* Ensures clean vertical spacing when wrapped */
+    flex-shrink: 0;        /* Prevents flexbox from squeezing the duration column */
+  }
+}
+
+/* Dropdown Details & Accordion Mechanics */
+.sport-details {
+  width: 100%;
+
+  .sport-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    min-height: 42px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none; /* Hide standard browser disclosure triangle */
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      .sport-name {
+        font-weight: 600;
+      }
+      .toggle-chevron {
+        color: #1e293b;
+      }
+      .sport-duration {
+      font-weight: 600;
+    }
+    }
+  }
+
+  .summary-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle-chevron {
+    font-size: 12px;
+    color: #94a3b8;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  /* Expanded Paragraph Content Area */
+  .sport-expanded-content {
+    padding: 2px 0 12px 26px;
+
+    p {
+      margin: 0;
+      font-family: $body-font;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #475569;
+    }
+  }
+
+  /* Active Open State Visual Modifications */
+  &[open] {
+    .sport-name {
+      font-weight: 600;
+    }
+    .toggle-chevron {
+      transform: rotate(180deg);
+      font-weight: 600;
+    }
+    .sport-duration {
+      font-weight: 600;
+    }
+  }
+}
+
+/* Full Width Currently Section Layout */
+.currently-section {
+  .currently-body {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    margin-top: 8px;
+
+    .status-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}
+
+/* Status / Currently Block Elements */
+.status-group {
+  margin-bottom: 14px;
+  width: 100%;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .status-label {
+    display: block;
+    font-family: $mono-font;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .status-val {
+    font-family: $body-font;
+    font-size: 14px;
+    color: #334155;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+/* Sub-group Containers for Categorized Card Items */
+.sports-categorized-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.sport-subgroup {
+  width: 100%;
+
+  .subgroup-label {
+    display: block;
+    font-family: $mono-font;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #49515c;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+
+  .sport-item-list li:last-child {
+    border-bottom: none; /* Prevents double border above the next sub-group */
+  }
+}
+
+/* Inspiration & Favorites Section Styles */
+.inspiration-section {
+  .inspiration-body {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    width: 100%;
+    margin-top: 8px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  .quote-block {
+    flex: 2;
+
+    blockquote {
+      font-family: $body-font;
+      font-style: italic;
+      font-size: 15px;
+      color: #334155;
+      margin: 0 0 8px 0;
+      line-height: 1.5;
+    }
+
+    cite {
+      font-size: 13px;
+      color: #64748b;
+      font-style: normal;
+      font-weight: 500;
+    }
+  }
+
+  .section-divider {
+    width: 1px;
+    height: 50px;
+    background-color: #e2e8f0;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      height: 1px;
+    }
+  }
+
+  .people-block {
+    flex: 1;
+
+    .people-names {
+      font-family: $body-font;
+      font-size: 14px;
+      color: #1e293b;
+      margin-top: 4px;
+    }
+  }
+}
