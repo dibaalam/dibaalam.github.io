@@ -12,7 +12,7 @@ permalink: /portfolio/
     cursor: pointer;
   }
 
-  .timeline-card:hover {
+  .timeline-card[data-url]:hover {
     background-color: #f9f4dd;
   }
 
@@ -29,12 +29,13 @@ permalink: /portfolio/
     <div class="filter-tags">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="work-experience">Work</button>
-      <button class="filter-btn" data-filter="education">Education</button>
       <button class="filter-btn" data-filter="research">Research</button>
+      <button class="filter-btn" data-filter="education">Education</button>
       <button class="filter-btn" data-filter="projects">Projects</button>
       <button class="filter-btn" data-filter="leadership">Leadership</button>
       <button class="filter-btn" data-filter="achievements">Achievements</button>
       <button class="filter-btn" data-filter="volunteering">Volunteering</button>
+      <button class="filter-btn" data-filter="public-speaking">Public Speaking</button>
     </div>
     <!-- Chronological filter controls -->
     <div class="sort-wrapper">
@@ -85,13 +86,15 @@ permalink: /portfolio/
               <i class="ph ph-certificate"></i>
             {% elsif category_slug == 'volunteering' %}
               <i class="ph ph-hand-heart"></i>
+            {% elsif category_slug == 'public-speaking' %}
+              <i class="ph ph-microphone-stage"></i>
             {% else %}
               <i class="ph ph-calendar-blank"></i>
             {% endif %}
           </div>
           <div class="card-body">
             <div class="card-details">
-              <span class="category-tag {{ entry.category | downcase | slugify}}">{{ entry.category }}</span>
+              <span class="category-tag {{ entry.category | downcase | slugify}}">{{ entry.category | replace: "-", " " }}</span>
               <div class="card-title">{{ entry.title }}</div>
               <p class="company">{{ entry.company }}</p>
             </div>
