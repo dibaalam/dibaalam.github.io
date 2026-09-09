@@ -488,8 +488,7 @@
   .header-main-row {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end; // Aligns bottom of title with bottom of meta
-    gap: 2rem;
+    gap: 1rem;
   }
 
   .header-left {

@@ -44,6 +44,12 @@ h1, h2, h3 {
   margin-left: auto;
 }
 
+.post-wrapper {
+  max-width: 80% !important; 
+  margin-right: auto;
+  margin-left: auto;
+}
+
 // Frozen header
 .site-header {
   position: fixed;
@@ -58,7 +64,7 @@ h1, h2, h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 60px;
+  min-height: 54px;
 }
 
 // Content Offset
@@ -81,6 +87,7 @@ h1, h2, h3 {
 .page-link {
   text-decoration: none;
   padding: 5px 10px;
+  font-size: 16px;
   font-family: $body-font;
   font-weight: 600;
   letter-spacing: 2px;
