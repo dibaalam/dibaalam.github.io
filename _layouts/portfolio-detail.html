@@ -15,7 +15,7 @@ layout: default
         <a href="/portfolio" class="back-link">← Back to all experiences</a>
         
         {% if page.category %}
-        <span class="work-tag">{{ page.category }}</span>
+        <span class="work-tag">{{ page.category | replace: '-', ' ' }}</span>
         {% endif %}
         
         <h1 class="project-title">{{ page.title }}</h1>
@@ -78,6 +78,8 @@ layout: default
           <i class="ph ph-certificate fallback-icon"></i>
         {% elsif category_slug == 'volunteering' %}
           <i class="ph ph-hand-heart fallback-icon"></i>
+        {% elsif category_slug == 'public-speaking' %}
+          <i class="ph ph-microphone-stage fallback-icon"></i>
         {% else %}
             <i class="ph-fill ph-image-broken fallback-icon"></i>
         {% endif %}

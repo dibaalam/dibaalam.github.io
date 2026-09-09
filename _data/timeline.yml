@@ -19,6 +19,16 @@
 # Link: To future project/blog post
 # Featured: T/F to be shown on main page
 
+- slug: ictcpanel
+  year: 2026
+  category: "PUBLIC-SPEAKING"
+  title: "What the AI for All Strategy Means for Young People in Canada"
+  company: "Information and Communications Technology Council"
+  date_range: "Jul 2026"
+  sort_date: 2026-07-09
+  skills: [Panel]
+  featured: false
+
 - slug: rcaf-26
   year: 2026
   category: "ACHIEVEMENTS"
@@ -27,6 +37,26 @@
   date_range: "Jun 2026"
   sort_date: 2026-06-01
   skills: []
+  featured: false
+
+- slug: gitcon26
+  year: 2026
+  category: "PUBLIC-SPEAKING"
+  title: "Girls In Tech Conference"
+  company: "University of Toronto Schools"
+  date_range: "Apr 2026"
+  sort_date: 2026-04-11
+  skills: [Panel]
+  featured: false
+
+- slug: herturntolearn
+  year: 2026
+  category: "PUBLIC-SPEAKING"
+  title: "University Panel"
+  company: "Her Turn To Learn"
+  date_range: "Apr 2026"
+  sort_date: 2026-04-05
+  skills: [Panel]
   featured: false
 
 - slug: wise
@@ -62,6 +92,26 @@
   skills: ["Research", "Space Exploration", "Autonomy"]
   featured: false
 
+- slug: ursulafranklin
+  year: 2025
+  category: "PUBLIC-SPEAKING"
+  title: "Ursula Franklin Student Panel"
+  company: "University of Toronto Engineering"
+  date_range: "Nov 2025"
+  sort_date: 2025-11-19
+  skills: [Panel]
+  featured: false
+  
+- slug: moonshot
+  year: 2025
+  category: "PUBLIC-SPEAKING"
+  title: "MoonShot"
+  company: "InspireTech Canada"
+  date_range: "Nov 2025"
+  sort_date: 2025-11-06
+  skills: [Panel]
+  featured: false
+
 - slug: nsight
   year: 2025
   category: "VOLUNTEERING"
@@ -80,6 +130,26 @@
   date_range: "Aug 2025"
   sort_date: 2025-08-01
   skills: []
+  featured: false
+
+- slug: wsedsconference
+  year: 2025
+  category: "PUBLIC-SPEAKING"
+  title: "Cosmic Vanguard: Women Defying Gravity"
+  company: "wSEDS (SEDS-Canada)"
+  date_range: "Jul 2025"
+  sort_date: 2025-07-06
+  skills: [Panel, Organizer]
+  featured: false
+
+- slug: astronautforaday
+  year: 2025
+  category: "LEADERSHIP"
+  title: "Astronaut for a Day"
+  company: "Zenith Canada Pathways Foundation"
+  date_range: "Jun 2025"
+  sort_date: 2025-06-21
+  skills: ["Organizer"]
   featured: false
 
 - slug: esa-project
@@ -115,16 +185,6 @@
   order: 3
   featured: true
 
-- slug: wseds
-  year: 2025
-  category: "LEADERSHIP"
-  title: "wSEDS Co-Founder, External Relations"
-  company: "Students for the Exploration and Development of Space"
-  date_range: "Feb 2025 – Present"
-  sort_date: 2025-02-01
-  skills: []
-  featured: false
-
 - slug: mda-internship
   year: 2025
   category: "WORK EXPERIENCE"
@@ -150,6 +210,16 @@
   logo: assets\images\wiselogo.png
   order: 4
   featured: true
+
+- slug: wseds
+  year: 2025
+  category: "LEADERSHIP"
+  title: "wSEDS Co-Founder, External Relations Lead"
+  company: "Students for the Exploration and Development of Space"
+  date_range: "Feb 2025 – Present"
+  sort_date: 2025-02-01
+  skills: []
+  featured: false
 
 - slug: space-apps-25
   year: 2025
@@ -295,10 +365,10 @@
   year: 2023
   category: "LEADERSHIP"
   title: "Marketing Director"
-  company: "University of Toronto Engineering Commuter Directorship"
+  company: "University of Toronto Engineering: Skule Commuter Students"
   date_range: "Jun 2023 – May 2024"
   sort_date: 2023-06-01
-  skills: ["Community Engagement", "Design", "Canva", "Campaign Strategy"]
+  skills: ["Community Engagement", "Design", "Social Media"]
   featured: false
 
 - slug: uoft-intramurals
@@ -306,7 +376,7 @@
   category: "VOLUNTEERING"
   title: "Intramurals Badminton Captain"
   company: "University of Toronto Athletics Association"
-  date_range: "Sept 2022 – Present"
+  date_range: "Sept 2022 – Apr 2026"
   sort_date: 2022-09-02
   skills: ["Athletics", "Leadership", "Coordination"]
   featured: false
