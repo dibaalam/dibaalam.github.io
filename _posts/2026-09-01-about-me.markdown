@@ -1,0 +1,14 @@
+---
+layout: post
+title:  "Arrivals and Introductions"
+date:   2026-09-01 21:00:00 -0400
+category: Life
+excerpt: "My eventual introduction to the world."
+departure: YYZ
+arrival: YYZ
+featured: true
+permalink: /blog/about-me/
+---
+Hello, I hope you had a pleasant flight! You have now arrived at your destination: my corner of the internet. 
+
+Sit tight, this page will be populated soon.
