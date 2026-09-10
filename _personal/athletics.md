@@ -117,7 +117,7 @@ permalink: /athletics/
                     </div>
                   </summary>
                   <div class="sport-expanded-content">
-                    <p>Inspired by The Hunger Games, I spent three years with an archery club, learning the fundamentals of shooting indoors. Mismatched coordination between my dominant eye and arm presented a challenges, but I loved the calmness and focus it required.</p>
+                    <p>Inspired by The Hunger Games (no joke), I spent three years with an archery club, learning the fundamentals of shooting indoors. Mismatched coordination between my dominant eye and arm presented a challenge, but I loved the calmness and focus it required. I learned both the longbow and compound bows, the latter being my favourite.</p>
                   </div>
                 </details>
               </li>
@@ -205,7 +205,7 @@ permalink: /athletics/
         </div>
 
         <p class="card-description">
-          When I can't play sports, I love to watch them. My favourites are multisport events, such as the Olympics, because that means I have endless sports to watch! I'm starting to follow more sports regularly, and not just during major events. It's such a fun way to build a friendly rivalry and get emotional over the highs and lows of competition.
+          When I can't play sports, I love to watch them. My favourites are multisport events, such as the Olympics, since that means I have endless sports to watch! I'm starting to follow more sports regularly, and not just during major events. It's such a fun way to build a friendly rivalry and get emotional over the highs and lows of sport.
         </p>
 
         <div class="sports-categorized-container">
@@ -274,7 +274,7 @@ permalink: /athletics/
                     </span>
                     <div class="summary-right">
 											<span class="sport-duration">World Aquatics</span>
-                      <i class="ph-bold ph-caret-down toggbundlle-chevron"></i>
+                      <i class="ph-bold ph-caret-down toggle-chevron"></i>
                     </div>
                   </summary>
                   <div class="sport-expanded-content">
@@ -346,16 +346,16 @@ permalink: /athletics/
 
       <div class="currently-body">
         <div class="status-group">
-          <span class="status-label">Goal</span>
-          <p class="status-val">Run a half marathon and improve my tennis game.</p>
+          <span class="status-label">Sport</span>
+          <p class="status-val">Doing a tennis lesson, snowboarding more often, and getting back to the bouldering gym!</p>
         </div>
         <div class="status-group">
-          <span class="status-label">Focusing On</span>
-          <p class="status-val">Building endurance, consistency, and staying active.</p>
+          <span class="status-label">Fitness</span>
+          <p class="status-val">Completing the smallest marathon circuit possible just to see if I can.</p>
         </div>
         <div class="status-group">
-          <span class="status-label">Motivation</span>
-          <p class="status-val">The process is the reward.</p>
+          <span class="status-label">Watching</span>
+          <p class="status-val">Hoping to watch an NHL game, a soccer match, an IFSC competition, and one day, the Olympics.</p>
         </div>
       </div>
 
@@ -376,9 +376,9 @@ permalink: /athletics/
       <div class="inspiration-body">
         <div class="quote-block">
           <blockquote>
-            “Somewhere behind the athlete you've become and the hours of practice and the coaches who have pushed you is a little girl who fell in love with the sport and never looked back.”
+            “do better”
           </blockquote>
-          <cite>&mdash; Mia Hamm</cite>
+          <cite>&mdash; me</cite>
         </div>
 
         <div class="section-divider"></div>
@@ -386,7 +386,7 @@ permalink: /athletics/
         <div class="people-block">
           <div class="status-group">
             <span class="status-label">People who inspire me</span>
-            <p class="people-names">Serena Williams &bull; Michael Jordan &bull; Lewis Hamilton</p>
+            <p class="people-names">Janja Garnbret &bull; idk &bull; idk</p>
           </div>
         </div>
       </div>

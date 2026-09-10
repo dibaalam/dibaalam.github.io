@@ -75,9 +75,9 @@
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 24px;
-  margin-bottom: 25px;
+  margin-bottom: 40px;
   box-shadow: 5px 5px rgba(0, 0, 0, 0.05);
-  width: 100%;
+  // width: 100%; // remove this because same naming convention as portfolio pages and was overwriting
 
   /* Full Width Content Wrapper */
   .section-content-athletics {
@@ -141,8 +141,8 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr; /* Ensures cards are identical in height */
-  gap: 20px;
-  margin-bottom: 25px;
+  gap: 40px;
+  margin-bottom: 40px;
 
   .detail-section {
     height: 100%;
