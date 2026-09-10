@@ -93,6 +93,9 @@ $category-colors: (
       }
     }
   }
+  ul.subway-stations-list.filter-tags {
+    padding-left: 0;
+  }
 
   // View Controls Line
   .view-controls {
@@ -1094,3 +1097,426 @@ $category-colors: (
     }
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+// NEW TESTING
+
+/* Portfolio Controls Layout */
+.portfolio-controls-wrapper {
+  margin: 1.5rem 0 2.5rem;
+  font-family: inherit;
+}
+
+.filter-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controls-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto; /* Keeps buttons pushed to the far right */
+}
+
+/* Subtitle styling & responsive visibility */
+.desktop-portfolio-subtitle {
+  display: none; /* Hidden by default on mobile / small screens */
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.4;
+  max-width: 600px;
+}
+
+/* Show on desktop screens (768px and up) */
+@media (min-width: 768px) {
+  .desktop-portfolio-subtitle {
+    display: block;
+  }
+}
+
+.filter-dropdown-container {
+  position: relative;
+}
+
+.dropdown-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #333333;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #b0b0b0;
+  }
+}
+
+/* Transition caret icon smoothly */
+.dropdown-toggle-btn .ph-caret-down {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Rotate caret 180deg when dropdown is open */
+.dropdown-toggle-btn[aria-expanded="true"] .ph-caret-down {
+  transform: rotate(-180deg);
+}
+
+/* Vertical Subway Card Dropdown */
+.subway-dropdown-card {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 100;
+  width: 240px;
+  background-color: #ffffff;
+  border: 1px solid #e2e0d8;
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+
+  #sortDropdownMenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;          /* Forces menu width to match the closed sort button */
+      min-width: 100%;      /* Prevents collapsing smaller than the button */
+      box-sizing: border-box;
+      white-space: nowrap;  /* Keeps option text tidy on a single line */
+    }
+
+  &.open {
+    display: block;
+  }
+}
+
+.subway-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.4rem 0.8rem;
+  background-color: #ffffff;
+  border: 1px solid #e0ded6;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+
+  .toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .toggle-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #3b5c53;
+  }
+}
+
+.subway-vertical-track {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 0 0.5rem;
+
+  .vertical-line {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: calc(0.5rem + 8px);
+    width: 2px;
+    background-color: #ced6d3;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+}
+
+.subway-card-title {
+  font-family: $body-font;
+  padding-bottom: 0.5rem;
+  font-size: 1rem;
+  display: block;
+  font-weight: 800;
+}
+
+.subway-stations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  position: relative;
+  z-index: 2;
+}
+
+.subway-station-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+
+  .station-node {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #a3b5af;
+    background-color: #f7f6f0;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .station-label {
+    font-size: 0.88rem;
+    font-family: $body-font;
+    color: #3b5c53;
+    font-weight: 400;
+    transition: color 0.2s ease;
+  }
+}
+
+.subway-dropdown-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e6e4dc;
+  padding-top: 0.8rem;
+}
+
+.btn-clear-all {
+  background: transparent;
+  border: none;
+  font-family: $body-font;
+  font-size: 0.82rem;
+  color: #5d756d;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.btn-label {
+  font-family: $body-font;
+}
+
+.btn-apply {
+  background: #2a4c43;
+  color: #ffffff;
+  border: none;
+  padding: 0.45rem 1.25rem;
+  border-radius: 18px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Sort Control */
+.sort-dropdown-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.sort-select {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Horizontal Subway Line */
+.horizontal-subway-track {
+  position: relative;
+  width: 100%;
+  margin: 1.5rem 0;
+  padding: 0.5rem 0;
+
+  .horizontal-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #e0e0e0;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+}
+
+.horizontal-nodes-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.h-node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #b0b0b0;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+/* Category-based Color Injection via SCSS Loop */
+@each $name, $color in $category-colors {
+  /* Vertical Dropdown Button Hover & Active States */
+  .subway-station-btn[data-filter="#{$name}"] {
+    &:hover {
+      .station-node {
+        border-color: $color;
+      }
+      .station-label {
+        color: $color;
+      }
+    }
+
+    &.active {
+      .station-node {
+        border-color: $color;
+        background-color: $color;
+      }
+      .station-label {
+        color: $color;
+        font-weight: 600;
+      }
+    }
+  }
+
+  /* Horizontal Track Node Hover & Active States */
+  .h-node[data-filter="#{$name}"] {
+    &:hover {
+      border-color: $color;
+    }
+
+    &.active {
+      border-color: $color;
+      background-color: $color;
+    }
+  }
+}
+
+/* Fallback/Default State for "All" Node on Horizontal Track */
+.h-node[data-filter="all"] {
+  $accent-default: #727272;
+
+  &:hover {
+    border-color: $accent-default;
+  }
+
+  &.active {
+    border-color: $accent-default;
+    background-color: $accent-default;
+  }
+}
+
+
+.filter-dropdown-container,
+  .sort-dropdown-container {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown-card-base {
+    display: none;
+    position: absolute;
+    z-index: 100;
+    background-color: #ffffff;
+    border: 1px solid #e2e0d8;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+  }
+
+  .dropdown-card-base.open {
+    display: block;
+  }
+
+  /* Subway Category Specific Styles (Preserved Fixed Width) */
+  #subwayDropdownMenu.dropdown-card-base {
+    top: calc(100% + 0.5rem);
+    right: 0;
+    width: 100%;
+    min-width: max-content;
+    padding: 0.8rem 1rem;
+  }
+
+  /* Sort Dropdown Specific Styles (Matches Toggle Button Width) */
+  #sortDropdownMenu.dropdown-card-base {
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    min-width: max-content;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .sort-options-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 !important;
+  }
+
+  .sort-options-list li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .sort-option-btn {
+    width: 100%;
+    font-family: $body-font;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 6px;
+    display: block;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .sort-option-btn:hover {
+    background-color: #f4f2ea;
+  }
+
+  .sort-option-btn.active {
+    font-weight: 600;
+    background-color: #eae7dc;
+  }

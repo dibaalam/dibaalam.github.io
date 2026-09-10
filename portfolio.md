@@ -24,26 +24,129 @@ permalink: /portfolio/
 </style>
 
 <div class="portfolio-archive-container">
-  <div class="view-controls">
-    <!-- Category filter buttons -->
-    <div class="filter-tags">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="work-experience">Work</button>
-      <button class="filter-btn" data-filter="research">Research</button>
-      <button class="filter-btn" data-filter="education">Education</button>
-      <button class="filter-btn" data-filter="projects">Projects</button>
-      <button class="filter-btn" data-filter="leadership">Leadership</button>
-      <button class="filter-btn" data-filter="achievements">Achievements</button>
-      <button class="filter-btn" data-filter="volunteering">Volunteering</button>
-      <button class="filter-btn" data-filter="public-speaking">Public Speaking</button>
+  <div class="portfolio-controls-wrapper">
+    <!-- Top Bar: Filter Dropdown + Sort Dropdown -->
+    <div class="filter-controls-bar">
+      <div class="desktop-portfolio-subtitle">
+        A chronicle of selected experiences in various domains.
+      </div>
+      <!-- Filter Dropdown Container -->
+      <div class="controls-right-group">
+        <div class="filter-dropdown-container">
+          <button type="button" class="dropdown-toggle-btn" id="categoryDropdownToggle" aria-expanded="false">
+            <i class="ph ph-compass"></i>
+            <span class="btn-label">Filter by category</span>
+            <i class="ph ph-caret-down"></i>
+          </button>
+
+          <!-- Dropdown Menu (Vertical Subway Card) -->
+          <div class="dropdown-card-base subway-dropdown-card" id="subwayDropdownMenu">
+            <span class="subway-card-title">Select Stations</span>
+
+            <!-- Vertical Subway Track -->
+            <div class="subway-vertical-track">
+              <div class="vertical-line"></div>
+
+              <ul class="subway-stations-list filter-tags">
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="work-experience">
+                    <span class="station-node"></span>
+                    <span class="station-label">Work Experience</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="research">
+                    <span class="station-node"></span>
+                    <span class="station-label">Research</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="education">
+                    <span class="station-node"></span>
+                    <span class="station-label">Education</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="projects">
+                    <span class="station-node"></span>
+                    <span class="station-label">Projects</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="leadership">
+                    <span class="station-node"></span>
+                    <span class="station-label">Leadership</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="achievements">
+                    <span class="station-node"></span>
+                    <span class="station-label">Achievements</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="volunteering">
+                    <span class="station-node"></span>
+                    <span class="station-label">Volunteering</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="subway-station-btn" data-filter="public-speaking">
+                    <span class="station-node"></span>
+                    <span class="station-label">Public Speaking</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="subway-dropdown-footer">
+              <button type="button" class="btn-clear-all" id="btnClearFilters">Clear all</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sort By Dropdown -->
+        <div class="sort-dropdown-container">
+          <button type="button" class="dropdown-toggle-btn" id="sortDropdownToggle" aria-expanded="false">
+            <i class="ph ph-sort-ascending"></i>
+            <span class="btn-label">Most Recent</span>
+            <i class="ph ph-caret-down"></i>
+          </button>
+
+          <!-- Dropdown Options Menu (Matches closed button width) -->
+          <div class="dropdown-card-base sort-menu-card" id="sortDropdownMenu">
+            <ul class="sort-options-list">
+              <li>
+                <button type="button" class="sort-option-btn sort-option active" data-value="recent">
+                  Most Recent
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sort-option-btn sort-option" data-value="oldest">
+                  Oldest First
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- Chronological filter controls -->
-    <div class="sort-wrapper">
-      <label for="timeline-sort">Sort by:</label>
-      <select id="timeline-sort">
-        <option value="recent">Most Recent</option>
-        <option value="oldest">Oldest</option>
-      </select>
+
+    <!-- Horizontal Decorative Subway Line -->
+    <div class="horizontal-subway-track">
+      <div class="horizontal-line"></div>
+      <div class="horizontal-nodes-container" id="horizontalSubwayTrack">
+        <span class="h-node" data-category-index="0" data-filter="all"></span>
+        <span class="h-node" data-category-index="1" data-filter="work-experience"></span>
+        <span class="h-node" data-category-index="2" data-filter="research"></span>
+        <span class="h-node" data-category-index="3" data-filter="education"></span>
+        <span class="h-node" data-category-index="4" data-filter="projects"></span>
+        <span class="h-node" data-category-index="5" data-filter="leadership"></span>
+        <span class="h-node" data-category-index="6" data-filter="achievements"></span>
+        <span class="h-node" data-category-index="7" data-filter="volunteering"></span>
+        <span class="h-node" data-category-index="8" data-filter="public-speaking"></span>
+      </div>
     </div>
   </div>
 
@@ -52,7 +155,6 @@ permalink: /portfolio/
   {% assign last_year = "" %}
 
   <div class="timeline-container">
-    <!-- Read each entry and assign years -->
     {% for entry in sorted_timeline %}
       {% assign match = site.portfolio | where: "slug", entry.slug | first %}
       {% assign is_first_of_year = false %}
@@ -131,10 +233,17 @@ permalink: /portfolio/
   window.portfolioFilterAndSortInitialized = true;
 
   let activeFilters = ["all"];
+  let currentSort = "recent";
 
   function updateFiltering(container) {
     const rows = container.querySelectorAll(".timeline-row");
 
+    // 1. Always fallback to "all" if activeFilters array becomes empty
+    if (!activeFilters || activeFilters.length === 0) {
+      activeFilters = ["all"];
+    }
+
+    // 2. Reset display state and year markers
     rows.forEach(row => {
       const rowCategory = row.dataset.category; 
 
@@ -155,6 +264,7 @@ permalink: /portfolio/
       if (yearHeader) yearHeader.classList.remove("show-year");
     });
 
+    // 3. Dynamically assign 'first-of-year' based on current visible DOM order
     const renderedYears = new Set();
 
     rows.forEach(row => {
@@ -176,16 +286,156 @@ permalink: /portfolio/
         }
       }
     });
+
+    syncSubwayUI();
+  }
+
+  function syncSubwayUI() {
+    const filterBtns = document.querySelectorAll(".subway-station-btn");
+    const hNodes = document.querySelectorAll(".h-node");
+
+    filterBtns.forEach(btn => {
+      const filterVal = btn.dataset.filter;
+      if (!filterVal) return;
+
+      if (activeFilters.includes("all") && filterVal === "all") {
+        btn.classList.add("active");
+      } else if (!activeFilters.includes("all") && activeFilters.includes(filterVal)) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+
+    hNodes.forEach(node => {
+      const filterVal = node.dataset.filter;
+      if (!filterVal) return;
+
+      if (activeFilters.includes("all") && filterVal === "all") {
+        node.classList.add("active");
+      } else if (!activeFilters.includes("all") && activeFilters.includes(filterVal)) {
+        node.classList.add("active");
+      } else {
+        node.classList.remove("active");
+      }
+    });
+  }
+
+  function sortTimeline(container, sortBy) {
+    currentSort = sortBy;
+    const rows = Array.from(container.querySelectorAll(".timeline-row"));
+
+    rows.sort((rowA, rowB) => {
+      const cardA = rowA.querySelector(".timeline-card");
+      const cardB = rowB.querySelector(".timeline-card");
+      if (!cardA || !cardB) return 0;
+
+      const dateStrA = cardA.dataset.date || rowA.dataset.year || "";
+      const dateStrB = cardB.dataset.date || rowB.dataset.year || "";
+
+      return sortBy === "recent" 
+        ? dateStrB.localeCompare(dateStrA) 
+        : dateStrA.localeCompare(dateStrB);
+    });
+
+    container.innerHTML = "";
+    rows.forEach(row => container.appendChild(row));
+    updateFiltering(container);
   }
 
   function initFiltersAndSorting() {
-    const filterContainer = document.querySelector(".filter-tags");
     const container = document.querySelector(".timeline-container");
-    const sortDropdown = document.getElementById("timeline-sort");
+    
+    // Category Dropdown Elements
+    const dropdownToggle = document.getElementById("categoryDropdownToggle");
+    const dropdownMenu = document.getElementById("subwayDropdownMenu");
+    const filterBtns = document.querySelectorAll(".subway-station-btn[data-filter]");
+    const btnClear = document.getElementById("btnClearFilters");
+    const btnApply = document.getElementById("btnApplyFilters");
 
-    if (!filterContainer || !container) return;
+    // Custom Sort Dropdown Elements
+    const sortToggle = document.getElementById("sortDropdownToggle");
+    const sortMenu = document.getElementById("sortDropdownMenu");
+    const sortOptions = document.querySelectorAll(".sort-option");
+    const sortLabel = sortToggle ? sortToggle.querySelector(".btn-label") : null;
+    
+    // Native Select Element Fallback
+    const nativeSortSelect = document.getElementById("timeline-sort");
 
-    // Attach click listener directly to the container to handle card clicks robustly
+    if (!container) return;
+
+    /* --- Category Filter Dropdown Toggle --- */
+    if (dropdownToggle && dropdownMenu) {
+      dropdownToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        if (sortMenu) sortMenu.classList.remove("open");
+        
+        const isOpen = dropdownMenu.classList.contains("open");
+        dropdownMenu.classList.toggle("open", !isOpen);
+        dropdownToggle.setAttribute("aria-expanded", !isOpen);
+      });
+    }
+
+    /* --- Custom Sort Dropdown Logic --- */
+    if (sortToggle && sortMenu) {
+      sortToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        if (dropdownMenu) dropdownMenu.classList.remove("open");
+
+        const isOpen = sortMenu.classList.contains("open");
+        sortMenu.classList.toggle("open", !isOpen);
+        sortToggle.setAttribute("aria-expanded", !isOpen);
+      });
+
+      sortOptions.forEach(option => {
+        option.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation(); // Prevents bubbling to generic station handlers
+
+          const selectedValue = this.dataset.value;
+
+          // If clicking the already selected sort option, just close menu without resetting
+          if (selectedValue === currentSort) {
+            sortMenu.classList.remove("open");
+            sortToggle.setAttribute("aria-expanded", "false");
+            return;
+          }
+
+          sortOptions.forEach(opt => opt.classList.remove("active"));
+          this.classList.add("active");
+
+          if (sortLabel) {
+            sortLabel.textContent = `${this.textContent.trim()}`;
+          }
+
+          sortMenu.classList.remove("open");
+          sortToggle.setAttribute("aria-expanded", "false");
+
+          sortTimeline(container, selectedValue);
+        });
+      });
+    }
+
+    /* --- Native Select Fallback Logic --- */
+    if (nativeSortSelect) {
+      nativeSortSelect.addEventListener("change", function() {
+        sortTimeline(container, this.value);
+      });
+    }
+
+    /* --- Outside Click Listener --- */
+    document.addEventListener("click", function(e) {
+      if (dropdownMenu && dropdownToggle && !dropdownMenu.contains(e.target) && !dropdownToggle.contains(e.target)) {
+        dropdownMenu.classList.remove("open");
+        dropdownToggle.setAttribute("aria-expanded", "false");
+      }
+      if (sortMenu && sortToggle && !sortMenu.contains(e.target) && !sortToggle.contains(e.target)) {
+        sortMenu.classList.remove("open");
+        sortToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    /* --- Timeline Card Link Routing --- */
     container.addEventListener("click", function(e) {
       const card = e.target.closest(".timeline-card[data-url]");
       if (card && card.dataset.url) {
@@ -193,36 +443,28 @@ permalink: /portfolio/
       }
     });
 
-    const filterBtns = filterContainer.querySelectorAll(".filter-btn");
-
+    /* --- Filter Buttons Interactions --- */
     filterBtns.forEach(btn => {
       btn.addEventListener("click", function(e) {
         e.preventDefault();
         const clickedFilter = this.dataset.filter;
+        if (!clickedFilter) return;
 
         if (clickedFilter === "all") {
           activeFilters = ["all"];
-          filterBtns.forEach(b => b.classList.remove("active"));
-          this.classList.add("active");
         } else {
           if (activeFilters.includes("all")) {
             activeFilters = [];
-            const allBtn = filterContainer.querySelector('[data-filter="all"]');
-            if (allBtn) allBtn.classList.remove("active");
           }
 
           if (activeFilters.includes(clickedFilter)) {
             activeFilters = activeFilters.filter(item => item !== clickedFilter);
-            this.classList.remove("active"); 
           } else {
             activeFilters.push(clickedFilter);
-            this.classList.add("active"); 
           }
 
           if (activeFilters.length === 0) {
             activeFilters = ["all"];
-            const allBtn = filterContainer.querySelector('[data-filter="all"]');
-            if (allBtn) allBtn.classList.add("active");
           }
         }
 
@@ -230,31 +472,21 @@ permalink: /portfolio/
       });
     });
 
-    if (sortDropdown) {
-      sortDropdown.addEventListener("change", function () {
-        const sortBy = this.value;
-        const rows = Array.from(container.querySelectorAll(".timeline-row"));
-
-        rows.sort((rowA, rowB) => {
-          const cardA = rowA.querySelector(".timeline-card");
-          const cardB = rowB.querySelector(".timeline-card");
-          if (!cardA || !cardB) return 0;
-
-          const dateStrA = cardA.dataset.date || "";
-          const dateStrB = cardB.dataset.date || "";
-
-          if (sortBy === "recent") {
-            return dateStrB.localeCompare(dateStrA);
-          } else {
-            return dateStrA.localeCompare(dateStrB);
-          }
-        });
-
-        container.innerHTML = "";
-        rows.forEach(row => container.appendChild(row));
+    if (btnClear) {
+      btnClear.addEventListener("click", function() {
+        activeFilters = ["all"];
         updateFiltering(container);
       });
     }
+
+    if (btnApply && dropdownMenu) {
+      btnApply.addEventListener("click", function() {
+        dropdownMenu.classList.remove("open");
+        if (dropdownToggle) dropdownToggle.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    syncSubwayUI();
   }
 
   if (document.readyState === "loading") {
