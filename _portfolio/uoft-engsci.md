@@ -1,7 +1,7 @@
 ---
 layout: portfolio-detail
 slug: uoft-engsci
-title: "Bachelor of Applied Science in Engineering Science"
+title: "Bachelor of Applied Science in Engineering Science + PEY"
 organization: "University of Toronto"
 category: "EDUCATION"
 location: "Toronto, ON, Canada"
