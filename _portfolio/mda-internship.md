@@ -5,69 +5,31 @@ title: "Systems Design Engineering Intern"
 organization: "MDA Space"
 category: "WORK EXPERIENCE"
 location: "Brampton, ON, Canada"
-date_range: "Jan 2026 – Apr 2026"
+date_range: "May 2025 – Aug 2026"
 skills:
-  - "Machine Learning"
-  - "Optimization"
-  - "Python"
-  - "Simulation"
-  - "RL"
-main_image: "/assets/images/id_headshot.jpg"
-thumbnails:
-  - "/assets/images/id_headshot.jpg"
-  - "/assets/images/id_headshot.jpg"
-  - "/assets/images/id_headshot.jpg"
-  - "/assets/images/id_headshot.jpg"
-tech_languages:
-  - "Python"
-  - "C++"
-  - "SQL"
-tech_frameworks:
-  - "PyTorch"
-  - "Gymnasium"
-  - "NumPy"
-  - "Pandas"
-tech_tools:
-  - "Docker"
-  - "Git"
-  - "Linux"
-  - "ROS"
+  - "Space Robotics"
+  - "Systems Design"
+  - "Project Engineering"
+  - "AI Research"
 resources:
-  - name: "GitHub Repository"
-    url: "https://github.com/yourusername/repo"
-    icon: "fab fa-github"
-    subtitle: "View code and documentation"
-  - name: "Project Report (PDF)"
-    url: "/assets/docs/report.pdf"
-    icon: "far fa-file-pdf"
-    subtitle: "Technical report of the project"
-  - name: "Presentation Slides"
-    url: "/assets/docs/slides.pdf"
-    icon: "far fa-file-powerpoint"
-    subtitle: "Slides from final presentation"
   - name: "MDA Space"
-    url: "https://mdaspace.com"
-    icon: "fas fa-external-link-alt"
-    subtitle: "Official organization site"
-  - name: "MDA Space"
-    url: "https://mdaspace.com"
-    icon: "fas fa-external-link-alt"
+    url: "https://mda.space/"
     subtitle: "Official organization site"
 
 highlights: |
-    * Designed and trained models to minimize scheduling conflicts and maximize ground station utilization.
-    * Built simulation tools to evaluate model performance under different uncertainty conditions.
-    * Collaborated with engineers to integrate models into operational workflows.
-    * Presented results and insights to the Ground Systems team and received positive feedback.
+    * Published research on standardized methodologies for certifying and deploying trusted autonomous systems in space applications, co-authored with researchers from NASA.
+    * Supported three departments (Systems Design, GNC, and Mission Operations) across major programs including Canadarm3 and NASA's Lunar Terrain Vehicle.
 ---
-Testing the overview through markdown.
+During my **16-month PEY co-op placement at MDA Space**, I worked as a **Systems Design Engineering Intern**, contributing to space robotics initiatives across major programs including Canadarm3 and NASA's Lunar Terrain Vehicle. Although hired under Systems Design, I had the opportunity to support multiple departments, gaining experience across systems engineering, guidance, navigation and control (GNC), and mission operations.
 
-## Topic 1
+## **Systems Design | Lunar Robotics**
 
-Worked with the **Ground Systems AI** team to research and develop intelligent optimization models for satellite ground operations. The goal was to improve scheduling of ground station passes and resource allocation under real-world constraints.
+I contributed to the development and validation of robotic arm systems for lunar rover applications, while also supporting project engineering activities for the program. My technical work included engineering a prototype payload to validate robotic interface mechanics, supporting end-to-end integration testing, and conducting thermal, vibration, and dust testing to assess hardware performance under environmental qualification conditions. On the project engineering side, I coordinated technical deliverables, procurement, and documentation to support design reviews and keep program activities on track.
 
-## Topic 2 
+## **Guidance, Navigation & Control | AI and Immersive Technologies**
 
-I focused on building *reinforcement learning* environments and simulation tools to evaluate different scheduling strategies. These tools were used to test performance under uncertainty and help operations engineers make more informed decisions.
+I supported research integrating vision-language models (VLMs) with Unreal Engine 5 simulations to explore machine learning-driven virtual reality training environments. This work also contributed to published research on standardized methodologies for certifying and deploying trusted autonomous systems in space applications, co-authored with researchers from NASA.
 
-The work contributed to internal research efforts and provided insights that can be applied to future operational systems at MDA Space.
+## **Mission Operations | Canadarm3**
+
+I supported program management activities for Canadarm3 design reviews, coordinating with Canadian Space Agency managers and stakeholders. My responsibilities included tracking program-level action items, monitoring follow-ups, and supporting coordination across design review activities.

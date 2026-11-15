@@ -19,6 +19,58 @@
 # Link: To future project/blog post
 # Featured: T/F to be shown on main page
 
+- slug: gtf26
+  year: 2026
+  category: "PUBLIC-SPEAKING"
+  title: "Girls Take Flight"
+  company: "Nieuport Aviation"
+  date_range: "Oct 2026"
+  sort_date: 2026-10-17
+  skills: [STEM Outreach]
+  featured: false
+
+- slug: edgeconference
+  year: 2026
+  category: "PUBLIC-SPEAKING"
+  title: "PEY Co-op Edge Conference Workterm Presenter"
+  company: "UofT Engineering Career Centre"
+  date_range: "Sept 2026"
+  sort_date: 2026-09-19
+  skills: [Presentation]
+  featured: false
+
+- slug: cstfounders
+  year: 2026
+  category: "ACHIEVEMENTS"
+  title: "CST Founders' Award"
+  company: "CST Foundation"
+  date_range: "Sept 2026"
+  sort_date: 2026-09-14
+  skills: []
+  featured: false
+
+- slug: trail-thesis
+  year: 2026
+  category: "RESEARCH"
+  title: "Undergraduate Thesis"
+  company: "Toronto Robotics and AI Laboratory (TRAIL)"
+  date_range: "Sept 2026 – Present"
+  sort_date: 2026-09-02
+  skills: ["Computer Vision", "Mobile Robotics"]
+  logo: assets\images\traillogo.png
+  order: 2
+  featured: true
+
+- slug: capstone
+  year: 2026
+  category: "PROJECTS"
+  title: "Molecular Generation for Drug Discovery"
+  company: "University of Toronto"
+  date_range: "Sept 2026 – Present"
+  sort_date: 2026-09-01
+  skills: ["Molecular Generation", "Graph Models", "Diffusion"]
+  featured: false
+
 - slug: ictcpanel
   year: 2026
   category: "PUBLIC-SPEAKING"
@@ -74,22 +126,21 @@
   category: "WORK EXPERIENCE"
   title: "Digital Youth Ambassador"
   company: "Information and Communications Technology Council"
-  description: Canada
   date_range: "Mar 2026 – Present"
   sort_date: 2026-03-01
   skills: ["Strategy", "Governance"]
   logo: assets\images\ictclogo.png
-  order: 5
+  order: 7
   featured: true
 
 - slug: autonomy-paper
   year: 2025
   category: "RESEARCH"
   title: "A Method for Lunar Surface Autonomy Certification: Application to a Construction Pathfinder Mission"
-  company: "Journal of Aerospace, 12, 1115."
+  company: "Aerospace, 12 (12), 1115."
   date_range: "Dec 2025"
   sort_date: 2025-12-01
-  skills: ["Research", "Space Exploration", "Autonomy"]
+  skills: ["Space Exploration", "Autonomy"]
   featured: false
 
 - slug: ursulafranklin
@@ -100,6 +151,16 @@
   date_range: "Nov 2025"
   sort_date: 2025-11-19
   skills: [Panel]
+  featured: false
+
+- slug: bramhacks-25
+  year: 2025
+  category: "PROJECTS"
+  title: "Project PONTUS: Satellite-Based Ocean Plastic Monitoring"
+  company: "BramHacks"
+  date_range: "Nov 2025"
+  sort_date: 2025-11-07
+  skills: ["Python", "Svelte", "Computer Vision"]
   featured: false
   
 - slug: moonshot
@@ -152,16 +213,6 @@
   skills: ["Organizer"]
   featured: false
 
-- slug: esa-project
-  year: 2025
-  category: "PROJECTS"
-  title: "Autonomous ESA ExoMy Mars Rover"
-  company: "European Space Agency, ESTEC, Netherlands"
-  date_range: "May 2025"
-  sort_date: 2025-05-03
-  skills: ["ROS/ROS2", "Python", "Autonomy", "Computer Vision", "Navigation"]
-  featured: false
-
 - slug: csa-grant
   year: 2025
   category: "ACHIEVEMENTS"
@@ -174,15 +225,15 @@
 
 - slug: esa-academy-robotics
   year: 2025
-  category: "ACHIEVEMENTS"
+  category: "PROJECTS"
   title: "ESA Academy Robotics Workshop"
-  company: "European Space Agency"
+  company: "European Space Agency, ESTEC, The Netherlands"
   description: European Space Research and Technology Centre (ESTEC), The Netherlands
   date_range: "May 2025"
   sort_date: 2025-05-01
-  skills: []
+  skills: ["ROS/ROS2", "Python", "Autonomy", "Computer Vision"]
   logo: assets\images\esalogo.webp
-  order: 3
+  order: 4
   featured: true
 
 - slug: mda-internship
@@ -195,7 +246,7 @@
   sort_date: 2025-05-01
   skills: ["Systems Design", "Mission Operations", "GNC", "Robotics", "Project Engineering", "VR", "UE5"]
   logo: assets\images\MDAlogo.png
-  order: 2
+  order: 3
   featured: true
 
 - slug: wise
@@ -208,7 +259,7 @@
   sort_date: 2025-04-01
   skills: ["Strategy", "Governance"]
   logo: assets\images\wiselogo.png
-  order: 4
+  order: 5
   featured: true
 
 - slug: wseds
@@ -324,12 +375,14 @@
 - slug: zcpf
   year: 2024
   category: "ACHIEVEMENTS"
-  title: "Zenith Fellow & Mentee"
+  title: "Zenith Fellow and Mentee"
   company: "Zenith Canada Pathways Foundation"
   date_range: "Feb 2024"
   sort_date: 2024-02-01
   skills: ["Aerospace"]
-  featured: false
+  logo: assets\images\zenithlogo.png
+  order: 6
+  featured: true
 
 - slug: wise
   year: 2023
@@ -373,12 +426,12 @@
 
 - slug: uoft-intramurals
   year: 2022
-  category: "VOLUNTEERING"
+  category: "LEADERSHIP"
   title: "Intramurals Badminton Captain"
   company: "University of Toronto Athletics Association"
-  date_range: "Sept 2022 – Apr 2026"
+  date_range: "Sept 2022 – Present"
   sort_date: 2022-09-02
-  skills: ["Athletics", "Leadership", "Coordination"]
+  skills: ["Athletics", "Coordination"]
   featured: false
 
 - slug: iset

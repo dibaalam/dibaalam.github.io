@@ -1,7 +1,7 @@
 ---
 layout: portfolio-detail
 slug: space-apps-24
-title: "CHANGE ME"
+title: "OrbitWatch: Interactive Solar Orrery"
 organization: "NASA Space Apps Challenge"
 category: "PROJECTS"
 location: "Toronto, Canada"
@@ -11,43 +11,18 @@ skills:
   - "3D Modeling"
   - "Simulation"
   - "Heliophysics"
-tech_languages:
-  - "Three.js"
-  - "CSS"
-  - "HTML"
-tech_tools:
-  - "Docker"
 resources:
   - name: "GitHub Repository"
-    url: "https://github.com/yourusername/repo"
-    icon: "fab fa-github"
+    url: "https://github.com/icalleddibs/NASA-Space-Apps-2024"
+    icon: "ph ph-github-logo"
     subtitle: "View code and documentation"
-  - name: "Project Report (PDF)"
-    url: "/assets/docs/report.pdf"
-    icon: "far fa-file-pdf"
-    subtitle: "Technical report of the project"
-  - name: "Presentation Slides"
-    url: "/assets/docs/slides.pdf"
-    icon: "far fa-file-powerpoint"
-    subtitle: "Slides from final presentation"
-  - name: "MDA Space"
-    url: "https://mdaspace.com"
-    icon: "fas fa-external-link-alt"
-    subtitle: "Official organization site"
-  - name: "MDA Space"
-    url: "https://mdaspace.com"
-    icon: "fas fa-external-link-alt"
-    subtitle: "Official organization site"
-
-highlights: |
-    * ...
+  - name: "Project Overview"
+    url: "https://www.spaceappschallenge.org/nasa-space-apps-2024/find-a-team/zenithcrew/?tab=project"
+    subtitle: "Official project page"
+  - name: "Live Demo"
+    url: "https://orbitwatch.netlify.app/"
+    subtitle: "Try the interactive application (note: no longer actively maintained)"
 ---
-...
+**OrbitWatch** is an interactive web-based orrery developed during NASA Space Apps Challenge 2024 to explore how heliophysics affects satellites, communications, and Earth's space environment. The application features two interactive 3D visualizations: a solar system orrery displaying planetary and solar activity, and a close-up of Earth with live satellite tracking. It integrates satellite data from CelesTrak and solar wind data from NOAA's Space Weather Prediction Center to visualize the dynamic relationship between solar activity and Earth's orbital environment.
 
-## Topic 1
-
-...
-
-## Topic 2 
-
-...
+I led the integration of the project's software components in JavaScript, coordinating development to bring the team's work together into a cohesive application. I also helped conceptualize the interface and developed interactive 3D visualizations using Three.js, HTML, and CSS. In preparation for the 36-hour hackathon, I researched and compiled scientific resources and datasets to support the project.

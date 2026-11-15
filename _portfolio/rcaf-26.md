@@ -17,6 +17,6 @@ resources:
     url: "https://rcaffoundation.ca/"
     subtitle: "Learn more about the RCAF Foundation and its mission."
 ---
-The RCAF Foundation is a charitable organization that supports the Royal Canadian Air Force and its members. In June 2026, I was honored to receive the **Billy Bishop Toronto City Airport Scholarship** from the RCAF Foundation. This national scholarship recognizes outstanding students pursuing careers in aerospace and aviation.
+The RCAF Foundation is a charitable organization that supports the Royal Canadian Air Force and its members. In June 2026, I received the Billy Bishop Toronto City Airport Scholarship, a national award recognizing outstanding students pursuing careers in aerospace and aviation.
 
-Within my application, I spoke about my passion for space robotics and autonomous systems, as well as my commitment to contributing to the inclusion of youth in the aerospace industry. I'm thankful for the recognition and support from the RCAF Foundation, particularly of my non-traditional academic background, which will help me further my education and career in the space industry.
+The scholarship recognized my interest in space robotics and autonomous systems, as well as my commitment to encouraging youth participation in the aerospace industry. I was particularly grateful that the award acknowledged my non-traditional academic path and supported my continued pursuit of a career in the space sector.

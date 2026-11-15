@@ -3,7 +3,7 @@ layout: portfolio-detail
 slug: uoft-intramurals
 title: "Intramurals Badminton Captain"
 organization: "University of Toronto Athletics Association"
-category: "VOLUNTEERING"
+category: "LEADERSHIP"
 location: "Toronto, Canada"
 date_range: "Sept 2022 - Present"
 skills:
@@ -14,10 +14,10 @@ skills:
 highlights: |
     * Reached the Intramurals Badminton Finals in 2024, and received third place in 2023 and 2025.
 ---
-The Engineering Athletics Association is a student-run organization that coordinates all engineering intramural teams at the University of Toronto. The intramurals program allows students to participate in various sports in a recreational setting, playing against intramural teams from other faculties and departments at the University of Toronto St. George and Scarborough campuses.
+The Engineering Athletics Association (EAA) is a student-run organization responsible for coordinating engineering intramural teams at the University of Toronto. Through the intramurals program, students can participate in a variety of recreational sports, competing against teams from other faculties and departments across the St. George and Scarborough campuses.
 
-As a former competitive badminton player, I have always been passionate about the sport and wanted to continue playing at the university level to keep myself active. Within my busy schedule, I chose to join the University of Toronto Intramurals program to play badminton recreationally and meet new people. I joined the intramurals badminton team in my first year and was elected as co-captain within a month, later continuing as captain for the remainder of my studies.
+Having previously competed in badminton, I wanted to continue playing at university while staying active and meeting new people. I joined the Engineering badminton intramurals team in my first year and was elected co-captain within my first month. I continued in a leadership role for the remainder of my undergraduate studies, eventually serving as captain.
 
-As a captain, I am responsible for organizing tryout sessions, coordinating with team members to ensure we have enough weekly participation, communicating with the athletics association (passing on logistics), and ensuring that everyone has a positive experience while playing. This role has allowed me to develop my leadership and teamwork skills in an athletic setting.
+As captain, I oversee tryouts, coordinate weekly player participation, communicate logistics with the Athletics Association, and help create a welcoming team environment. One of my priorities has always been making sure that everyone has the opportunity to play and enjoy the sport, regardless of their experience or skill level.
 
-Recognizing the importance of inclusivity, I often chose to step back from playing in matches to allow other team members to participate and enjoy the sport. Our team mantra was to have fun and support each other, so we allowed members to register for the matches they wanted to play in, instead of critically analyzing our opponents and encouraging stronger players to play more games. This approach fostered a positive and inclusive environment, where everyone felt valued and motivated to participate.
+Rather than focusing solely on match results, our team emphasized having fun and supporting one another. We allowed players to sign up for the matches they wanted to participate in, rather than selecting lineups based primarily on competitive strength. I also occasionally stepped back from playing to give other team members more opportunities to compete. This approach helped foster an inclusive environment where everyone felt welcome, valued, and encouraged to stay involved.

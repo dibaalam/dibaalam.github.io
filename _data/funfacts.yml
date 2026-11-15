@@ -3,7 +3,7 @@
 - title: "ATHLETICS"
   icon: "swimmer" # We'll use FontAwesome or inline SVGs
   color: "#d7ebca" # Soft green circle tint
-  description: "Former competitive swimmer and badminton player. Four years as intramurals badminton captain at UofT. I'm quick to pick up sports; I've trained in everything from Soccer to Track & Field to Archery!"
+  description: "Former competitive swimmer and badminton player. Five years as intramurals badminton captain at UofT. I'm quick to pick up sports; I've trained in everything from Soccer to Track & Field to Archery!"
   link_url: # /athletics
   link_text: "Athletic History"
 
@@ -31,13 +31,13 @@
 - title: "VISION BOARD"
   icon: "feather"
   color: "#eb9999" # Soft red tint
-  description: "A compilation of lifetime bucket list items or yearly goals I'm working towards, some more ambitious than others. See something interesting worth chatting about? Send me a message and help me cross it off!"
+  description: "A collection of lifelong bucket-list adventures and yearly goals, ranging from the achievable to the ambitious. Want to help make one happen? Shoot me a message and help me cross it off! (Coming soon.)"
   link_url: # /visionboard
   link_text: "View Vision Board"
 
 - title: "PHOTOGRAPHY"
   icon: "camera"
   color: "#bd8dc4" # Soft purple tint
-  description: "I enjoy capturing sights, but am by no means even an amateur photographer. These snapshots are my memories of travel and bliss, but I like to pretend I know a thing or two about basic composition."
+  description: "I love capturing sights and little moments, though I'm far from a professional photographer. I like to think I know a thing or two about composition, but really, these snapshots are simply memories worth keeping!"
   link_url: # /gallery
   link_text: "Browse Gallery"

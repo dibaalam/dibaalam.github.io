@@ -10,4 +10,4 @@ skills:
   - "Academic Excellence"
   - "Community Involvement"
 ---
-The Centre for Leadership and Innovation (CFLI) and Eekai Foundation provides scholarship for current high school seniors in Canada who intend to pursue post-secondary education in Canada. The scholarship is awarded based on academic excellence and community involvement.
+The Centre for Leadership and Innovation (CFLI) and Eekai Foundation provides scholarships for current high school seniors in Canada who intend to pursue post-secondary education in Canada. The scholarship is awarded based on academic excellence and community involvement.

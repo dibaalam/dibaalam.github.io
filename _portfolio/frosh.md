@@ -20,10 +20,8 @@ resources:
 highlights: |
     * Photographed and documented the experiences of incoming first-year students, capturing memorable moments such as the tradition of signing their name with their iron ring finger on the Queen's Park Horse Statue.
 ---
-F!rosh Week is a week-long orientation program for incoming first-year students (freshmen, affectionally referred to as "frosh") at the University of Toronto's Faculty of Applied Science and Engineering. The program is designed to help new students transition into university life, build connections with their peers, and learn about the resources and opportunities available to them.
+F!rosh Week is the Faculty of Applied Science and Engineering's week-long orientation program for incoming first-year students at the University of Toronto, affectionately known as "frosh." Welcoming over 1,000 students each year, the program is organized by upper-year student volunteers who help newcomers transition into university life, connect with their peers, and discover the opportunities and resources available to them.
 
-Orientation Week for the Faculty of Applied Science and Engineering is offered to over 1000 incoming students each year, and is organized by a team of upper-year students who volunteer their time to help create a welcoming and inclusive environment for the new students. This important week-long event hosts fun and engaging traditions.
+As the Downtown Walkaround Lead, I guided my F!rosh group along one of the program's traditional routes through downtown Toronto. The walkaround gives incoming students an opportunity to explore the city beyond campus, discover nearby landmarks, and get to know their new surroundings. _No spoilers here!_
 
-As the Downtown Walkaround lead, I was responsible for guiding my F!rosh Group through the downtown area of Toronto, on our traditional route. __*No spoilers here!*__ The walkaround is a fun and interactive way for incoming students to explore our campus, nearby spots, and the culture of the city.
-
-Also taking on a photography role, I captured various memorable moments for my group throughout the week, uploading them to our F!rosh Week photo album. One of my favourite moments is taking photos of the final surprise event when all the groups get together to celebrate their first day of orientation.
+I also took on a photography role, capturing memorable moments with my group throughout the week and sharing them in our F!rosh Week photo album. One of my favourite moments was photographing the final surprise event, when all the groups came together to celebrate the end of their first day of orientation. It was a lovely way to document the excitement of the week and preserve some of those first-year memories.

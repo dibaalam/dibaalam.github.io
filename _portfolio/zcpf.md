@@ -22,6 +22,4 @@ highlights: |
     * Organized the inaugural **Astronaut For A Day** 2025 event in Toronto, Ontario, which provided middle school students with various hands-on activities and workshops to learn about the space industry.
       * The second iteration of the event is planned for 2026 in Quebec.
 ---
-The Zenith Canada Pathways Foundation is a non-profit organization that supports the development of young leaders in aerospace and related fields. In February 2024, I was honored to be selected as a **Zenith Fellow**, joining a cohort of talented individuals who are passionate about advancing the aerospace industry in Canada.
-
-As part of the fellowship, I was matched with a mentor from the aerospace industry, who has provided invaluable guidance and support as I navigate my career path. 
+The Zenith Canada Pathways Foundation is a non-profit organization dedicated to developing the next generation of leaders in Canada's aerospace industry. In February 2024, I was selected as a **Zenith Fellow**, joining a cohort of emerging leaders interested in advancing the Canadian aerospace sector. As part of the fellowship, I was paired with an industry mentor who provides guidance on professional development and navigating career opportunities in aerospace. 

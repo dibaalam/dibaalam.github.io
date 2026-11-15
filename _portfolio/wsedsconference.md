@@ -15,10 +15,8 @@ resources:
     subtitle: "Read more about the upcoming wSEDS conference."
 
 ---
-At the inaugural wSEDS national conference, "Cosmic Vanguard: Women Defying Gravity," I pulled double duty on stage while managing day-of event execution and step-in MC responsibilities. Speaking to an audience of students, researchers, and professionals, my goal was to offer practical insights on navigating early-career pathways in space while addressing the ongoing realities of the gender gap in STEM.
+At the inaugural wSEDS national conference, **Cosmic Vanguard: Women Defying Gravity**, I participated as both a speaker and moderator across two panel discussions, while also supporting day-of event operations and stepping in as an MC.
 
-During the conference, I participated as a speaker and moderator across two panel sessions:
+The first panel, **Student Journeys & Identity in STEM**, brought together students and early-career professionals to discuss navigating engineering education, finding their place in the space industry, and building careers in traditionally male-dominated fields.
 
-* **Student Journeys & Identity in STEM:** Alongside two of my close peers in the field, we discussed navigating our degrees to find our niche in the space industry, discovering technical passions through trial and error, and stepping into male-dominated academic and industry spaces as a woman in engineering.
-
-* **MDA Space Industry Panel:** Serving as both moderator and panelist, I led a featured discussion with female engineers and leaders from MDA Space. Drawing on my background as a Systems Design Intern working on space robotics, I helped steer a candid conversation on industry culture, emerging space tech, and bridging the gap between university and full-time aerospace roles. It was nice to provide a student perspective on the panel for the young students in the audience, while also myself learning from the experiences of the panelists that I later had the privilege to work with at MDA.
+I also moderated and participated in the **MDA Space Industry Panel**, leading a discussion with female engineers from MDA Space on industry culture, emerging space technologies, and the transition from university to the aerospace workforce. These conversations allowed me to share my perspective as an engineering student while learning from professionals whose experiences would later intersect with my own career at MDA Space.

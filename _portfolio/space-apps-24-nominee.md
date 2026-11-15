@@ -26,7 +26,7 @@ highlights: |
     * This was my second hackathon, first win, and first participation in the NASA Space Apps Challenge.
     * Our team consisted of **four Zenith Canada Pathways Foundation Fellows from the Class of 2024**; we met earlier in the year and decided to form a team to share our passion for space.
 ---
-The largest international hackathon, NASA Space Apps, hosted over 93,000 participants in 2024. Projects are selected to advance to global judging from local events based on the concept's influence, innovation, scientific validity, relevance to the respective challenge, and pitch. Global Nominees are then reviewed by Subject Matter Experts, and winners are picked from Global Finalists by the NASA executive committee.
+NASA Space Apps Challenge is an annual international hackathon that brings together participants from around the world to develop solutions to challenges using NASA's open data. Projects are evaluated at local events, with selected teams advancing as Global Nominees for international judging.
 
-The 2024 Hackathon featured **947 Global Nominees** from **10,000 project submissions** across **160 countries.** Our team, *ZenithCrew*, was selected as one of three Toronto Local Event Winners and Global Nominees for our project OrbitWatch, a web application that simulates the heliophysics environment and visualizes the effects of solar wind on Earth's magnetosphere.
+In 2024, **947 projects were selected as Global Nominees from approximately 10,000 submissions across 160 countries**. Our team, *ZenithCrew*, was selected as one of three Toronto Local Event Winners and Global Nominees for **OrbitWatch**, a web application that simulates the heliophysics environment and visualizes the effects of solar wind on Earth's magnetosphere.
 
