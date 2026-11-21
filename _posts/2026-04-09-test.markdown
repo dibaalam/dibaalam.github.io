@@ -6,7 +6,7 @@ category: Tech
 excerpt: "This is a test post."
 departure: "JFK"
 arrival: "LAX"
-featured: true
+featured: false
 permalink: /blog/test/
 ---
 

@@ -1,7 +1,13 @@
 <div class="blog-entry-wrapper {% if include.hide_stub %}compact-card{% endif %}" data-category="{{ include.category | downcase }}" data-date="{{ include.date }}">
     {% if include.show_image %}
     <div class="blog-image theme-{{ include.color }}">
+        {% if include.image %}
         <img src="{{ include.image | relative_url }}" alt="{{ include.title }}">
+        {% else %}
+        <div class="blog-image-placeholder">
+            <i class="ph ph-stamp"></i>
+        </div>
+        {% endif %}
     </div>
     {% endif %}
 

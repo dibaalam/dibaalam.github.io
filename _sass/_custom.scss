@@ -238,6 +238,14 @@ body.sky-theme {
   margin-top: 20px;
 }
 
+.postcard-grid .main-info {
+  border-right: none !important;
+}
+
+.postcard-grid .series-banner .banner-left {
+  border-right: none;
+}
+
 .postcard-grid > * {
   transform: scale(0.95);
   transform-origin: center;
@@ -284,12 +292,74 @@ body.sky-theme {
 .compact-card .boarding-pass {
   width: 100% !important;
   max-width: 100% !important;
-  display: block !important;
 }
 
-/* Mobile Responsiveness: Stack them in 1 column on smaller screens */
+/* Mobile Responsiveness */
 @media (max-width: 900px) {
+
   .postcard-grid {
     grid-template-columns: 1fr;
+  }
+
+  .postcard-grid .boarding-pass {
+    height: auto;
+    min-height: 0;
+  }
+
+  .postcard-grid .series-banner .banner-left {
+    border-right: none;
+  }
+
+  .postcard-grid .pass-body {
+    height: auto;
+  }
+
+  .postcard-grid .main-info {
+    border-right: none !important;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 20px;
+
+    .pass-divider {
+      display: none;
+    }
+
+    .post-description {
+      display: none;
+    }
+  }
+}
+
+.placeholder-card {
+  .boarding-pass {
+    height: auto;
+    min-height: 0;
+    background: #f5f3ef;
+    border: 2px dashed #d5d0c7;
+    box-shadow: none;
+  }
+
+  .series-banner {
+    min-height: 0;
+  }
+
+  .banner-left {
+    background: #e9e5dc;
+  }
+
+  .pass-body {
+    min-height: 0;
+  }
+
+  .main-info {
+    padding: 15px 25px;
+  }
+
+  .post-title {
+    color: #888;
+  }
+
+  .post-description {
+    color: #999;
   }
 }

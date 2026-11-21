@@ -210,7 +210,7 @@
   gap: 40px;
   align-items: stretch;
   margin-bottom: 20px;
-  height: clamp(160px, 18vw, 220px);
+  // height: clamp(160px, 18vw, 220px);
 
   @media (max-width: 900px) {
     /* MOBILE: One single column */
@@ -218,7 +218,7 @@
     gap: 0;       /* No gap needed if image is gone */
     
     .blog-image {
-      display: none; /* The image exits the chat */
+      display: none; 
     }
 
     .boarding-pass {
@@ -227,17 +227,53 @@
   }
 }
 
+// .blog-image {
+//     // fixed square ratio but still flexible to the height of the boarding pass
+//     aspect-ratio: 1 / 1;
+//     // border thickness
+//     border: 2px solid rgba(0,0,0,0.1);
+//     img {
+//         width: 100%;
+//         height: 100%;
+//         object-fit: cover;
+//         border-radius: 8px;
+//     }
+// }
+
 .blog-image {
-    // fixed square ratio but still flexible to the height of the boarding pass
-    aspect-ratio: 1 / 1;
-    // border thickness
-    border: 2px solid rgba(0,0,0,0.1);
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 8px;
-    }
+  width: 160px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  background: #fff;
+  padding: 8px;
+  border: 2px dotted #c9c9c9;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.blog-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f3f0e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .ph {
+    font-size: 2.5rem;
+    color: #aaa;
+  }
 }
 
 .boarding-pass {
@@ -559,6 +595,66 @@
     
     .meta-item {
       text-align: left;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+
+  .blog-terminal-grid {
+
+    .blog-entry-wrapper {
+      height: auto;
+    }
+
+    .boarding-pass {
+      border-radius: 8px;
+    }
+
+    /* Keep the series tab, simplify its layout */
+    .series-banner {
+      grid-template-columns: 1fr;
+
+      .banner-left {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        border-right: none; /* Remove the dashed line on mobile */
+      }
+
+      .banner-right {
+        display: none;
+      }
+    }
+
+    /* Simplify the ticket body */
+    .pass-body {
+      display: block;
+    }
+
+    .main-info {
+      border-right: none;
+
+      .post-title {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+
+      .pass-divider {
+        display: none;
+      }
+
+      .post-description {
+        display: block;
+        font-size: 0.7rem;
+        line-height: 1.4;
+        margin-top: 4px;
+      }
+    }
+
+    /* Remove stub information entirely */
+    .pass-stub {
+      display: none;
     }
   }
 }

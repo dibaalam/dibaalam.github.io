@@ -6,7 +6,7 @@ category: Leadership
 excerpt: "Testing!"
 departure: YYZ
 arrival: YVR
-featured: true
+featured: false
 permalink: /blog/testing-1/
 ---
 Testing 1
