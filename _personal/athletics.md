@@ -61,7 +61,7 @@ permalink: /athletics/
                     </div>
                   </summary>
                   <div class="sport-expanded-content">
-                    <p>Trained for 5+ years competitively at Ontario Badminton Academy as part of their Provincial-level team and then served 4 years as Intramurals Team Captain at UofT for the Engineering team. Before starting training in high school, I played recreationally and won small local/school tournaments. Sadly, I didn't compete very regularly due to the global pandemic. Best formal result was third place in girls doubles, although I was more of a singles player. Nowadays, I play regularly with a local club, focusing more on mixed doubles (although I treat it like regular doubles and hold my own at the back!) By far, my primary standout sport.</p>
+                    <p>Trained for 5+ years competitively at Ontario Badminton Academy as part of their Provincial-level team and then served 5 years as Intramurals Team Captain at UofT for the Engineering team. Before starting training in high school, I played recreationally and won small local/school tournaments. Sadly, I didn't compete very regularly due to the global pandemic. Best formal result was third place in girls doubles, although I was more of a singles player. Nowadays, I play regularly with a local club, focusing more on mixed doubles (although I treat it like regular doubles and hold my own at the back!) By far, my primary standout sport.</p>
                   </div>
                 </details>
               </li>
