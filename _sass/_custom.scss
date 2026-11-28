@@ -337,6 +337,10 @@ body.sky-theme {
     background: #f5f3ef;
     border: 2px dashed #d5d0c7;
     box-shadow: none;
+    &:hover {
+      transform: none;
+      background: #f5f3ef;
+    }
   }
 
   .series-banner {

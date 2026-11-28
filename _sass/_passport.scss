@@ -25,8 +25,9 @@
   flex-direction: row;
   min-height: 450px;
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     flex-direction: column;
+    min-height: 0;
   }
 }
 
@@ -41,7 +42,7 @@
   align-items: center;
   justify-content: space-between;
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     order: 2; // Moves photo below the text on mobile
     border-right: none;
     border-top: 1px dashed #ccc;
@@ -164,8 +165,8 @@
   background-color: rgba(245, 245, 245, 0.7);
   border-left: 3px solid #333;
   padding: 15px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: clamp(0.7rem, 1.67vw, 15px);
+  line-height: clamp(1.3, 1.6vw, 1.6);
   margin-bottom: 15px;
   position: relative;
   text-align: left;
@@ -173,6 +174,8 @@
   p {
     margin: 0;
     padding: 0;
+    font-size: inherit;
+    line-height: inherit;
   }
 }
 
@@ -182,7 +185,7 @@
   gap: 20px;
   justify-content: left;
 
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     justify-content: center;
   }
 }
@@ -215,7 +218,7 @@
 }
 
 /* Mobile Swap Rules */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .passport-desktop {
     display: none;
   }
@@ -230,7 +233,7 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100%;
+    height: auto;
     flex: 1;
     box-sizing: border-box;
   }
@@ -245,10 +248,10 @@
   }
 
   .passport-top {
-    padding: 20px 20px 0px 20px;
+    padding: 20px 20px 0;
     display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 20px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 16px;
     align-items: start;
     box-sizing: border-box;
   }
@@ -256,7 +259,7 @@
   .profile-photo-area {
     grid-column: 1;
     display: flex;
-    width: clamp(124px, 25vw, 200px);
+    width: clamp(100px, 22vw, 180px);
     aspect-ratio: 1 / 1.2;
   }
 
@@ -264,34 +267,38 @@
     grid-column: 2;
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: flex-start;
     text-align: left;
     min-width: 0;
     width: 100%;
     box-sizing: border-box;
-    overflow: hidden;
-    height: 100%;
-    justify-content: space-between;
+    overflow: visible;
+    height: auto;
+    justify-content: flex-start;
     padding-left: 3%;
+    gap: 10px;
   }
 
   .passport-name {
-    font-size: clamp(2rem, 6vw, 3rem); 
+    font-size: clamp(1rem, 4.5vw, 2.5rem);
+    letter-spacing: clamp(1px, 0.4vw, 3px);
     line-height: 1.1;
-    text-align: left; 
+    text-align: left;
+    overflow-wrap: anywhere;
   }
 
   .passport-subtitle {
-    font-size: clamp(0.7rem, 2vw, 1.1rem);
+    font-size: clamp(0.65rem, 1.8vw, 1rem);
+    line-height: 1.4;
     text-align: left;
   }
 
   .passport-bottom {
-    padding: 20px;
+    padding: 16px 20px 20px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
   }
 
   .field-group {
@@ -299,10 +306,11 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin-bottom: 7%;
+    gap: 12px;
+    margin-bottom: 12px;
     box-sizing: border-box;
     padding-right: 2%;
-  
+
     &:last-child {
       margin-bottom: 0;
     }
@@ -319,16 +327,19 @@
 
   .passport-actions {
     display: flex;
-    gap: 10px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
   }
 
   .btn-stamp {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: clamp(8px, 1.5vw, 11px);
+    white-space: nowrap;
   }
 }
-
-// FUN FACTS --------------------------------------------------------------------------------------
-
 .wavy-line-container {
   position: absolute;
   left: 0;
@@ -342,6 +353,17 @@
     display: none; 
   }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 .funfacts-section {
   position: relative;
@@ -413,7 +435,7 @@
     display: grid;
     grid-template-columns: 120px 1fr;
     gap: 0.5rem;
-    align-items: start;
+    align-items: center;
     text-align: left;
   }
 
@@ -638,6 +660,9 @@
   }
 
   .cta-button {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;

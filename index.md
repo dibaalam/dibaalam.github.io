@@ -6,10 +6,10 @@ title: Home
 permalink: /
 destinations:
   - { name: "Home", id: "hero" }
-  - { name: "Experience", id: "flight-path" }
-  - { name: "Projects", id: "destinations" }
-  - { name: "Blogs", id: "travel-logs" }
-  - { name: "Contact", id: "contact" }
+  - { name: "Experience", id: "experience" }
+  - { name: "Projects", id: "projects" }
+  - { name: "Blogs", id: "featured-logs" }
+  - { name: "Personal", id: "personal" }
 ---
 
 <head>
@@ -48,9 +48,9 @@ destinations:
             </div>
           </div>
         <div class="passport-actions">
-          <a href="{{ '/blog/' | relative_url }}" class="btn-stamp">RESUME</a>
-          <a href="{{ '/blog/' | relative_url }}" class="btn-stamp">BLOG</a>
-          <a href="{{ '/contact/' | relative_url }}" class="btn-stamp">CONTACT</a>
+          <a href="{{ '/portfolio/' | relative_url }}" class="btn-stamp">EXPLORE</a>
+          <a href="{{ '/blog/about-me/' | relative_url }}" class="btn-stamp">ABOUT ME</a>
+          <a href="#contact" class="btn-stamp">CONTACT</a>
         </div>
       </div>
     </div>
@@ -73,7 +73,7 @@ destinations:
           </div>
           <div class="field-group">
             <span class="field-label">SPECIALIZATION // CORE_SYSTEMS</span>
-            <p class="passport-subtitle">Machine Intelligence, Robotics, & Systems Design</p>
+            <p class="passport-subtitle">Machine Intelligence, Robotics, & Systems Design Engineering</p>
           </div>      
         </div>
       </div>
@@ -85,9 +85,9 @@ destinations:
           </div>
         </div>
         <div class="passport-actions">
-          <button class="btn-stamp">RESUME</button>
-          <button class="btn-stamp">BLOG</button>
-          <button class="btn-stamp">CONTACT</button>
+          <a href="{{ '/portfolio/' | relative_url }}" class="btn-stamp">EXPLORE</a>
+          <a href="{{ '/blog/about-me/' | relative_url }}" class="btn-stamp">ABOUT ME</a>
+          <a href="#contact" class="btn-stamp">CONTACT</a>
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ destinations:
 </section>
 
 <div class="wrapper">
-  <section class="home-section" id="flight-path">
+  <section class="home-section" id="experience">
     <div class="home-header-container">
       <div class="header-wrapper">
         <h1 class="header-title">Experience</h1>
@@ -130,75 +130,71 @@ destinations:
 </div>
 
 <div class="wrapper">
-  <section class="home-section" id="destinations">
+  <section class="home-section" id="projects">
+    
     <div class="home-header-container">
       <div class="header-wrapper">
         <h1 class="header-title">Projects</h1>
-          <div class="header-line"></div>
+        <div class="header-line"></div>
         <span class="header-caption">Things I've Built</span>
       </div>
     </div>
-    <div class="airport-terminal">
-      <div class="cargo-bay entry"></div>
-      <div class="cargo-bay exit"></div>
-      <div class="conveyor-belt">
-        <div class="belt-track" id="beltTrack">
-          {% assign featured_projects = site.data.projects | where: "featured", true %}
-          {% for project in featured_projects offset: 1 %}
-          <div class="postcard-wrapper clone">
-            <div class="postcard-card">
-              <span class="postmark">{{ project.location }} — {{ project.date }}</span>
-              <h3>{{ project.title }}</h3>
-              <p class="typewriter-text">{{ project.description }}</p>
-              <a href="{{ project.link | relative_url }}" class="ticket-link">View Itinerary</a>
-            </div>
-          </div>
-          {% endfor %}
-          {% for project in featured_projects %}
-          <div class="postcard-wrapper">
-            <div class="postcard-card">
-              <span class="postmark">{{ project.location }} — {{ project.date }}</span>
-              <h3>{{ project.title }}</h3>
-              <p class="typewriter-text">{{ project.description }}</p>
-              <a href="{{ project.link | relative_url }}" class="ticket-link">View Itinerary</a>
-            </div>
-          </div>
-          {% endfor %}
-          {% for project in featured_projects limit: 2%}
-          <div class="postcard-wrapper clone">
-            <div class="postcard-card">
-              <span class="postmark">{{ project.location }} — {{ project.date }}</span>
-              <h3>{{ project.title }}</h3>
-              <p class="typewriter-text">{{ project.description }}</p>
-              <a href="{{ project.link | relative_url }}" class="ticket-link">View Itinerary</a>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
 
-    <div class="carousel-controls">
-      <button class="nav-btn prev" onclick="moveCarousel(-1)">
-        <span class="label">REV</span>
-      </button>
-      
-      <button class="nav-btn next" onclick="moveCarousel(1)">
-        <span class="label">FWD</span>
-      </button>
-    </div>
+    <!-- Static 3-Card Grid -->
+    <div class="projects-grid-container">
+      {% assign featured_projects = site.data.projects | where: "featured", true | limit: 3 %}
+      {% for project in featured_projects %}
+        <article class="postcard-wrapper">
+          <div class="postcard-card">
+            
+            <!-- Header & Stamp Assembly -->
+            <div class="card-header">
+              <span class="postmark">{{ project.location }} — {{ project.date }}</span>
 
+              <!-- Custom Stamp Icon -->
+              <div class="postcard-stamp">
+                {% if project.stamp_icon %}
+                  <i class="{{ project.stamp_icon }} stamp-custom-icon"></i>
+                {% elsif project.logo %}
+                  <img src="{{ project.logo | relative_url }}" alt="Stamp Graphic" class="stamp-img" />
+                {% else %}
+                  <svg class="stamp-default-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18 14 14 0 000-18z"/>
+                  </svg>
+                {% endif %}
+                <span class="stamp-label">AIR MAIL</span>
+              </div>
+            </div>
+
+            <!-- Card Body (Clean Text) -->
+            <div class="card-body">
+              <h3>{{ project.title }}</h3>
+              <p class="typewriter-text">{{ project.description }}</p>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="card-footer">
+              <a href="{{ project.link | relative_url }}" class="ticket-link">
+                View Itinerary <span class="arrow">→</span>
+              </a>
+            </div>
+
+          </div>
+        </article>
+      {% endfor %}
+    </div>
 
   </section>
 </div>
 
 <div class="wrapper">
-  <section class="home-section" id="travel-logs">
+  <section class="home-section" id="featured-logs">
     <div class="home-header-container">
       <div class="header-wrapper">
         <h1 class="header-title">Logbook</h1>
           <div class="header-line"></div>
-        <span class="header-caption">Notes & Stories</span>
+        <span class="header-caption">Blog & Stories</span>
       </div>
     </div>
 
@@ -233,12 +229,33 @@ destinations:
               hide_banner_right=true %}
           </div>
         {% endfor %}
+        {% if featured_posts.size == 1 %}
+        <div class="postcard-item compact-card placeholder-card">
+          <div class="boarding-pass">
+            <div class="series-banner">
+              <div class="banner-left">
+                <span>COMING SOON</span>
+              </div>
+            </div>
+
+            <div class="pass-body">
+              <div class="main-info">
+                <h3 class="post-title">More stories ahead</h3>
+                <div class="pass-divider"></div>
+                <p class="post-description">
+                  New entries are on their way. Check back soon!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
       </div>
   </section>
 </div>
 
 <div class="wrapper">
-  <section class="home-section" id="contact">
+  <section class="home-section" id="personal">
     <div class="home-header-container">
       <div class="header-wrapper">
         <h1 class="header-title">Beyond the Desk</h1>
@@ -304,7 +321,7 @@ destinations:
       </div>
     </section>
 
-    <section class="contact-cta-section">
+    <section class="contact-cta-section" id="contact">
       <div class="contact-cta-container">
         <div class="cta-text">
           <h2>Let's build something together.</h2>
@@ -312,13 +329,16 @@ destinations:
         </div>
         
         <div class="cta-action">
-          <a href="mailto:diba.alam@mail.utoronto.ca" class="cta-button">
+          <a href="https://linkedin.com/in/diba-alam"
+            class="cta-button"
+            target="_blank"
+            rel="noopener noreferrer">
             Get in Touch <i class="ph-bold ph-caret-right"></i>
           </a>
-          
+
           <!-- Social icons placed cleanly right beneath your main button -->
           <div class="cta-socials">
-            <a href="https://github.com/dibaalam" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/icalleddibs" target="_blank" aria-label="GitHub">
               <i class="ph ph-github-logo"></i>
             </a>
             <a href="https://linkedin.com/in/diba-alam" target="_blank" aria-label="LinkedIn">

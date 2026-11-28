@@ -1,5 +1,6 @@
 // assets/js/main.js
 
+// Dark Mode Toggle Logic (not done) ----------------------------------------------------------
 (function () {
   const savedTheme = localStorage.getItem('theme') || 
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -26,6 +27,8 @@
     });
   });
 })();
+
+// Main JS Logic for Flight Indicator, Typewriter Effect, and Carousel --------------------------------
 
 document.addEventListener("DOMContentLoaded", () => {
   
@@ -102,74 +105,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
   typewriterTargets.forEach(el => observer.observe(el));
 
-  // --- 3. PROJECT POSTCARD CAROUSEL LOGIC ---
-  const beltContainer = document.querySelector('.conveyor-belt');
-  const beltTrack = document.getElementById('beltTrack');
+  // --- PROJECT DECK CAROUSEL LOGIC ---
+const deckTrack = document.getElementById('deckTrack');
 
-  if (beltTrack && beltContainer) {
-    const stepValue = 700; // Updated to match the new card width + margin (500px + 200px currently)
-    // if you change postcard-wrapper for spacing in between, need to change this number to center it
-    const bufferCount = 2; 
+if (deckTrack) {
+  const slides = Array.from(deckTrack.querySelectorAll('.postcard-wrapper'));
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+  let isTransitioning = false;
+
+  window.moveCarousel = (direction) => {
+    if (isTransitioning || totalSlides === 0) return;
     
-    const allSlides = document.querySelectorAll('.postcard-wrapper');
-    const totalRealSlides = allSlides.length - (bufferCount * 2);
-    
-    let currentIndex = bufferCount; 
-    let isTransitioning = false;
+    isTransitioning = true;
+    currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+    updateDeckState();
 
-    window.moveCarousel = (direction) => {
-      if (isTransitioning) return;
-      currentIndex += direction;
-      updateBeltPosition(true);
-    };
+    // Debounce rapid clicks to align with CSS transition duration (400ms)
+    setTimeout(() => {
+      isTransitioning = false;
+    }, 400);
+  };
 
-    function updateBeltPosition(withTransition) {
-      isTransitioning = true;
-      
-      const transitionStyle = withTransition ? 'transform 0.8s cubic-bezier(0.65, 0, 0.35, 1)' : 'none';
-      beltTrack.style.transition = transitionStyle;
-      beltContainer.style.transition = withTransition ? 'background-position 0.8s cubic-bezier(0.65, 0, 0.35, 1)' : 'none';
+  function updateDeckState() {
+    slides.forEach((slide, index) => {
+      // Clear previous positional classes
+      slide.classList.remove('active', 'peek-left', 'peek-right', 'hidden');
 
-      const offset = currentIndex * stepValue;
-      beltTrack.style.transform = `translateX(-${offset}px)`;
-      beltContainer.style.backgroundPosition = `-${offset}px 0`;
-
-      if (!withTransition) {
-        syncActiveState();
-        isTransitioning = false;
-        return;
+      if (index === currentIndex) {
+        slide.classList.add('active');
+      } else if (index === (currentIndex - 1 + totalSlides) % totalSlides) {
+        slide.classList.add('peek-left');
+      } else if (index === (currentIndex + 1) % totalSlides) {
+        slide.classList.add('peek-right');
+      } else {
+        slide.classList.add('hidden');
       }
-
-      beltTrack.addEventListener('transitionend', function handleEnd() {
-        isTransitioning = false;
-
-        // Teleport back to beginning state after reaching the clones
-        if (currentIndex > (totalRealSlides + bufferCount - 1)) {
-          currentIndex = bufferCount; 
-          updateBeltPosition(false); 
-        } else if (currentIndex < bufferCount) {
-          currentIndex = totalRealSlides + bufferCount - 1;
-          updateBeltPosition(false); 
-        }
-
-        syncActiveState();
-        beltTrack.removeEventListener('transitionend', handleEnd);
-      }, { once: true });
-    }
-
-    function syncActiveState() {
-      allSlides.forEach((slide, index) => {
-        slide.classList.toggle('active', index === currentIndex);
-      });
-    }
-
-    // Optional keyboard navigation
-    document.addEventListener('keydown', (e) => {
-      if (e.key === "ArrowLeft") window.moveCarousel(-1);
-      if (e.key === "ArrowRight") window.moveCarousel(1);
     });
-
-    // Home the rig
-    updateBeltPosition(false);
   }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') window.moveCarousel(-1);
+    if (e.key === 'ArrowRight') window.moveCarousel(1);
+  });
+
+  // Initialize deck positions on load
+  updateDeckState();
+}
 });

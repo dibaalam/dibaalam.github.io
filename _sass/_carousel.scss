@@ -1,193 +1,168 @@
-.carousel-container {
-  position: relative;
+.projects-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
   width: 100%;
-  max-height: 600px;
-  margin: 80px auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+  max-width: 1280px;
+  margin: 40px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
 
-.carousel-controls {
-  position: absolute;
-  bottom: 8%;
-  width: 100%;
-  height: 50px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  .postcard-wrapper {
+    width: 100%;
 
-.postcard-card {
-  width: 100%;
-  height: 320px;
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 30px;
-  box-shadow: 5px 5px 0px rgba(0,0,0,0.05); /* Technical flat shadow */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    .postcard-card {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
-  // Add a "Sticker" or "Postmark" in the corner
-  &::before {
-    content: "AIR MAIL";
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    border: 2px solid #d32f2f;
-    color: #d32f2f;
-    padding: 2px 8px;
-    font-family: 'JetBrains Mono', monospace; // Or your mono font
-    font-size: 10px;
-    font-weight: bold;
-    transform: rotate(5deg);
-    opacity: 0.8;
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+
+        .postmark {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          color: #777;
+          text-transform: uppercase;
+          letter-spacing: 1.5px;
+        }
+
+        .postcard-stamp {
+          width: 46px;
+          height: 54px;
+          border: 2px dashed #d32f2f;
+          background: #ffffff;
+          padding: 4px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          box-sizing: border-box;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+
+          .stamp-custom-icon {
+            font-size: 18px;
+            color: #d32f2f;
+            margin-top: 2px;
+          }
+
+          .stamp-img {
+            max-width: 22px;
+            max-height: 22px;
+            object-fit: contain;
+            margin-top: 2px;
+          }
+
+          .stamp-default-icon {
+            width: 18px;
+            height: 18px;
+            stroke: #d32f2f;
+            margin-top: 2px;
+          }
+
+          .stamp-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 6.5px;
+            font-weight: 700;
+            color: #d32f2f;
+            letter-spacing: 0.5px;
+          }
+        }
+      }
+
+      .card-body {
+        margin: auto 0;
+
+        h3 {
+          font-size: 18px;
+          font-weight: 700;
+          color: #1a1a1a;
+          margin: 0 0 6px 0;
+        }
+
+        .typewriter-text {
+          font-size: 13px;
+          line-height: 1.45;
+          color: #444;
+          margin: 0;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+      }
+
+      .card-footer {
+        .ticket-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          font-weight: 600;
+          text-decoration: none;
+          color: #000;
+          border-bottom: 2px solid #000;
+          padding-bottom: 2px;
+          transition: all 0.2s ease;
+
+          .arrow {
+            transition: transform 0.2s ease;
+          }
+
+          &:hover {
+            color: #d32f2f;
+            border-color: #d32f2f;
+
+            .arrow {
+              transform: translateX(3px);
+            }
+          }
+        }
+      }
+    }
   }
 }
 
-// Navigation Arrows - THIS WILL NEED TO CHANGE ONCE I FIGURE OUT A STYLE
-.nav-btn {
-  position: absolute;
-  
-  /* Minimalist Base */
-  background: transparent;
-  color: #333;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 2px; /* Elegant tracking */
-  text-transform: uppercase;
-  
-  /* Invisible hit area but visible border */
-  padding: 6px 12px;
-  border: 1px solid #333; /* Fine, thin line */
-  border-radius: 0; /* Sharp corners are more "minimal" */
-  cursor: pointer;
-  z-index: 20;
-  
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Smooth "luxury" fade */
+/* Media Query: Stack vertically while maintaining 3:2 card aspect ratio */
+@media (max-width: 900px) {
+  .projects-grid-container {
+    grid-template-columns: 1fr;
+    max-width: 480px;
 
-  &:hover {
-    background: #333;
-    color: #fff;
-    letter-spacing: 3px; /* Subtle expansion effect */
-  }
+    .postcard-wrapper {
+      .postcard-card {
+        aspect-ratio: 3 / 2;
+        padding: 18px 20px;
 
-  &:active {
-    opacity: 0.6;
-  }
+        .card-body {
+          h3 {
+            font-size: 16px;
+          }
 
-  /* Centered towards the pink zones */
-  &.prev { 
-    left: 30%; 
-  }
-  
-  &.next { 
-    right: 30%; 
-  }
-}
-
-
-.airport-terminal {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  height: 525px;
-  background: #8f8f8f; // Colour of the terminal floor
-}
-
-.cargo-bay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 8%;
-  background: #1a1a1a;
-  z-index: 10;
-  
-  &.entry { 
-    left: 0; 
-    background: linear-gradient(to right, #6a6a6a, #393939);
-    box-shadow: 30px 0 50px rgba(0,0,0,0.5);
-  }
-  
-  &.exit { 
-    right: 0; 
-    background: linear-gradient(to left, #6a6a6a, #393939);
-    box-shadow: -30px 0 50px rgba(0,0,0,0.5);
-  }
-}
-
-.conveyor-belt {
-  width: 100%;
-  height: 450px;
-  margin: 0 auto;
-  background: #c3c3c3; // Colour of the belt
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-
-  // Slats on the belt
-  background-image: linear-gradient(90deg, 
-    rgba(164, 164, 164, 0.584) 2px, 
-    transparent 1px, 
-    transparent 39px, 
-    rgba(0,0,0,0.03) 40px);
-  background-size: 40px 100%;
-}
-
-.belt-track {
-  display: flex;
-  align-items: center;
-  padding-left: calc(50% - 250px); 
-  will-change: transform;
-}
-
-.postcard-wrapper {
-  flex: 0 0 500px; 
-  margin-right: 200px; /* Increased gap for better visual breathing room */
-  padding: 20px 0;
-  perspective: 1000px;
-}
-
-.postmark {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-h3 {
-  font-size: 24px;
-  margin: 10px 0;
-  font-weight: 700;
-  color: #1a1a1a;
-}
-
-.typewriter-text {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #444;
-  flex-grow: 1; /* Pushes the link to the bottom */
-  margin-top: 10px;
-}
-
-.ticket-link {
-  align-self: flex-start;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  text-decoration: none;
-  color: #000;
-  border-bottom: 2px solid #000;
-  padding-bottom: 2px;
-  transition: all 0.2s;
-
-  &:hover {
-    background: #000;
-    color: #fff;
+          .typewriter-text {
+            font-size: 12px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
   }
 }
