@@ -1,0 +1,41 @@
+---
+layout: post
+title:  "Arrivals and Introductions"
+date:   2026-11-27 00:00:00 -0400
+category: Life
+excerpt: "A little about where I've been and where I'm going."
+departure: YYZ
+arrival: YYZ
+featured: true
+permalink: /blog/about-me/
+---
+
+<!-- {% include photo.html src="/assets/images/id_headshot.jpg" alt="alt text" caption="caption" %} -->
+
+**Hello, I hope you had a pleasant flight! You have now arrived at your destination: my corner of the internet.**
+
+My name is Diba, and I love to create and learn. There's a lot to know about me, so I decided to start a blog to have a dedicated space to share my experience and journey. As this repository grows over time, I hope you will enjoy reading my posts as much as I enjoy writing them.
+
+# The Journey So Far
+Based in Canada, I am currently a final-year student at the University of Toronto, pursuing my Bachelors of Applied Science in Engineering Science. Given my lifelong interest in technology and innovation, I am privileged to study in a program that allows me to explore a wide range of engineering disciplines. From my major in Machine Intelligence Engineering, minor in Robotics & Mechatronics, and certificate in Engineering Business, I have found my footing in the world of technology and discover my passion for creating innovative solutions to real-world problems.
+
+I am highly interested in the field of autonomous robotics. Developing intelligent systems that are capable of perceiving, reasoning, and acting in complex environments has always fascinated me. I am particularly drawn to the challenges of designing algorithms and architectures that enable robots to navigate and interact with the world around them. My goal is to contribute to the advancement of autonomous systems that can improve our ability to operate in dynamic and uncertain environments.
+
+I've had the opportunity to complete several internships and research projects throughout my academic journey that informed my understanding of the field and allowed me to apply my knowledge in practical settings. Most notably, I completed a 16-month internship at MDA Space, where I published a paper on autonomous methodologies for space robotics. Within my degree, I am currently working on my undergraduate thesis at the Toronto Robotics and Artificial Intelligence Laboratory (TRAIL), focusing on the use of computer vision for scene graph representation and reasoning in mobile robotics. Always keen on developing my skills outside of the classroom, I have also had the pleasure of participating in multiple clubs and events, including the experience of a lifetime being selected to attend the European Space Agency Academy's Robotics Workshop in the Netherlands. To learn more about my experiences, check out my [portfolio](https://dibaalam.github.io/portfolio/).
+
+# A Life Beyond the Work
+
+Throughout my life, I have made it a priority to branch out and explore different hobbies. I truly believe that growing up well-rounded and doing multiple extracurricular activities has helped me develop a strong work ethic and mindset. Plus, it's what brings me joy! Again, I am thirsty for knowledge, whatever it may be, and I am always proud to give my best effort no matter the task.
+
+*Some hobbies that have shaped my life include:*
+- Classical piano performance, leading to receiving the Royal Conservatory of Music's ARCT diploma.
+- Joining multiple sports teams, until settling on badminton and lifesaving swimming, for both of which I have competed at the provincial level.
+- Learning languages, having studied in French Immersion, and currently learning German and Spanish.
+- Traveling around the world, having visited over 40 countries and counting!
+- Equipping myself with random fun facts and trivia, including memorizing the world map, flags, and capitals.
+
+
+# The Next Destination
+
+I might not have every stop on the itinerary planned out yet, but I am excited to see where this journey takes me. I'm looking forward to continuing to explore the world of robotics and intelligent systems, taking on new challenges, and finding opportunities to turn ideas into something tangible. Make sure to follow along right here on my blog, and my [LinkedIn](https://www.linkedin.com/in/diba-alam/) to stay up to date with my latest adventures. I hope you enjoy the ride as much as I do!
+

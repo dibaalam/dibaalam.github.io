@@ -22,14 +22,11 @@ permalink: /blog/
   <!-- Left Side: Clean Category Text Links -->
   <div class="category-links">
     <span class="category-item active" data-filter="all">All</span>
-    <span class="category-item" data-filter="ai">AI</span>
-    <span class="category-item" data-filter="robotics">Robotics</span>
-    <span class="category-item" data-filter="tech">Tech</span>
-    <span class="category-item" data-filter="tutorials">Tutorials</span>
+    <span class="category-item" data-filter="life">Life</span>
+    <span class="category-item" data-filter="engineering">Engineering</span>
     <span class="category-item" data-filter="career">Career</span>
     <span class="category-item" data-filter="leadership">Leadership</span>
-    <span class="category-item" data-filter="engineering">Engineering</span>
-    <span class="category-item" data-filter="life">Life</span>
+    
   </div>
   <!-- Right Side: Custom Dropdown for Chronological Sorting -->
   <div class="blog-sort-wrapper">
