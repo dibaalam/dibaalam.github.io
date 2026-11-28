@@ -13,8 +13,6 @@ resources:
   - name: "WISE Website"
     url: "https://wise.skule.ca"
     subtitle: "View the official WISE website"
-highlights: |
-    * Yay fun stuff
 ---
 The Women in Science and Engineering (WISE) chapter at the University of Toronto supports women and gender-diverse students pursuing education and careers in STEM. Through professional development, mentorship, networking, and community-building initiatives, WISE creates opportunities for students to connect with peers, learn from industry professionals, and explore career pathways.
 
