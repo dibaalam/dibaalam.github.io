@@ -117,15 +117,20 @@
     }
   }
 
+  // Sort: a plain text trigger ("Most Recent" + chevron). The menu it opens reuses the
+  // portfolio's dropdown card (.dropdown-card-base, .sort-option-btn in _portfolio.scss).
   .blog-sort-wrapper {
-  position: relative; /* Crucial: anchors the dropdown menu directly beneath the text trigger */
-  display: inline-block;
+    position: relative; // anchors the menu directly beneath the trigger
+    display: inline-block;
+  }
 
   .custom-sort-trigger {
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--control-ink);
+    background: none;
+    border: 0;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -146,6 +151,7 @@
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
+      transition: transform 0.2s ease-in-out;
 
       // Dark theme: a CSS variable can't reach inside the SVG above, so use the same SVG as a
       // mask (shape only) and paint it with --control-ink from _theme.scss.
@@ -163,53 +169,21 @@
                 mask-size: contain;
       }
     }
+
+    // Flip the chevron while the menu is open, like the portfolio caret
+    &[aria-expanded="true"] .trigger-chevron {
+      transform: rotate(-180deg);
+    }
   }
 
-  // The floating menu that opens
-  .custom-sort-options {
-    position: absolute;
-    top: 100%;
+  // Menu position (the card look comes from .dropdown-card-base)
+  .blog-sort-menu {
+    top: calc(100% + 0.5rem);
     right: 0;
-    z-index: 9999; /* Higher z-index forces it to float over blog cards */
-    
-    // Aesthetic Styling
-    margin: 0.25rem 0 0 0;
-    padding: 0;
-    list-style: none;
-    background-color: var(--surface);
-    border: 1px solid var(--control-ink); /* Matching crisp frame box */
-    border-radius: 0;        /* Sharp corners */
-    min-width: 140px;
-    box-shadow: 0 4px 12px var(--shadow-strong);
-
-    // Visibility control toggled by JS
-    display: none; 
-    
-    &.open {
-      display: block !important;
-    }
-
-    .sort-option {
-      font-family: inherit;
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      padding: 0.5rem 0.75rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
-
-      &:hover {
-        background-color: var(--menu-hover);
-        color: var(--control-ink);
-      }
-
-      &.active {
-        font-weight: 700;
-        color: var(--control-ink);
-        background-color: var(--menu-active);
-      }
-    }
-  }
+    min-width: max-content;
+    padding: 0.5rem 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
   }
 
   @media (max-width: 768px) {

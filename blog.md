@@ -28,17 +28,24 @@ permalink: /blog/
     <span class="category-item" data-filter="leadership">Leadership</span>
     
   </div>
-  <!-- Right Side: Custom Dropdown for Chronological Sorting -->
+  <!-- Right Side: plain text sort trigger; the menu it opens uses the portfolio's dropdown card
+       styles (.dropdown-card-base, .sort-option-btn in _portfolio.scss) -->
   <div class="blog-sort-wrapper">
-    <div class="custom-sort-trigger" id="sort-trigger-btn" data-value="recent">
+    <button type="button" class="custom-sort-trigger" id="blogSortToggle" aria-expanded="false">
       <span class="trigger-text">Most Recent</span>
       <span class="trigger-chevron"></span>
+    </button>
+
+    <div class="dropdown-card-base blog-sort-menu" id="blogSortMenu">
+      <ul class="sort-options-list">
+        <li>
+          <button type="button" class="sort-option-btn sort-option active" data-value="recent">Most Recent</button>
+        </li>
+        <li>
+          <button type="button" class="sort-option-btn sort-option" data-value="oldest">Oldest First</button>
+        </li>
+      </ul>
     </div>
-    <!-- The custom dropdown list overlay -->
-    <ul class="custom-sort-options" id="sort-options-list">
-      <li class="sort-option active" data-value="recent">Most Recent</li>
-      <li class="sort-option" data-value="oldest">Oldest</li>
-    </ul>
   </div>
 </div>
 
@@ -80,8 +87,8 @@ permalink: /blog/
   function initBlogEngine() {
     const filterContainer = document.querySelector(".category-links");
     const gridContainer = document.querySelector(".blog-terminal-grid");
-    const triggerBtn = document.getElementById("sort-trigger-btn");
-    const optionsList = document.getElementById("sort-options-list");
+    const sortToggle = document.getElementById("blogSortToggle");
+    const sortMenu = document.getElementById("blogSortMenu");
     
     // Find your existing search input bar (Targeting standard input selectors)
     const searchInput = document.getElementById("archive-search");
@@ -114,27 +121,35 @@ permalink: /blog/
     }
 
     // Dropdown and sorting logic
-    if (triggerBtn && optionsList) {
-      const triggerText = triggerBtn.querySelector(".trigger-text");
-      const options = optionsList.querySelectorAll(".sort-option");
+    if (sortToggle && sortMenu) {
+      const sortLabel = sortToggle.querySelector(".trigger-text");
+      const options = sortMenu.querySelectorAll(".sort-option");
 
-      triggerBtn.addEventListener("click", function(e) {
+      function setMenuOpen(open) {
+        sortMenu.classList.toggle("open", open);
+        sortToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      sortToggle.addEventListener("click", function(e) {
         e.stopPropagation();
-        optionsList.classList.toggle("open");
+        setMenuOpen(!sortMenu.classList.contains("open"));
       });
 
       document.addEventListener("click", function(e) {
-        if (!e.target.closest(".blog-sort-wrapper")) {
-          optionsList.classList.remove("open");
+        if (!sortMenu.contains(e.target) && !sortToggle.contains(e.target)) {
+          setMenuOpen(false);
         }
       });
 
       options.forEach(option => {
         option.addEventListener("click", function() {
           const sortOrder = this.dataset.value;
+          setMenuOpen(false);
 
-          triggerText.textContent = this.textContent;
-          triggerBtn.setAttribute("data-value", sortOrder);
+          // Already selected: just close the menu
+          if (this.classList.contains("active")) return;
+
+          if (sortLabel) sortLabel.textContent = this.textContent.trim();
 
           options.forEach(opt => opt.classList.remove("active"));
           this.classList.add("active");
