@@ -69,3 +69,37 @@
   .vi    { color: #008080 } // Name.Variable.Instance
   .il    { color: #099 } // Literal.Number.Integer.Long
 }
+
+/**
+ * Dark theme syntax colours
+ * Only colours change; bold/italic come from the rules above. Edit freely.
+ */
+[data-theme="dark"] .highlight {
+  // Same specificity as `.highlighter-rouge .highlight` above and later, so this wins there too
+  background: transparent;
+
+  $dk-comment:  #8b949e;
+  $dk-string:   #a5d6ff;
+  $dk-number:   #79c0ff;
+  $dk-name:     #79c0ff; // attributes, constants, variables
+  $dk-type:     #ffa657; // types, classes, builtins
+  $dk-function: #d2a8ff; // functions, exceptions, entities
+  $dk-tag:      #7ee787; // tags, regexes
+  $dk-error:    #ff7b72;
+
+  .c, .cm, .c1, .cp, .cs        { color: $dk-comment }
+  .err                          { color: #ffa198; background-color: #3d1f1f }
+  .gd                           { color: #ffdcd7; background-color: #67060c }
+  .gd .x                        { color: #ffdcd7; background-color: #8e1519 }
+  .gi                           { color: #aff5b4; background-color: #033a16 }
+  .gi .x                        { color: #aff5b4; background-color: #1f6f2f }
+  .gr, .gt                      { color: $dk-error }
+  .gh, .go, .gp, .gu, .bp, .nn  { color: $dk-comment }
+  .w                            { color: #6e7681 }
+  .kt, .nc, .nb                 { color: $dk-type }
+  .m, .mf, .mh, .mi, .mo, .il   { color: $dk-number }
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1, .ss { color: $dk-string }
+  .sr, .nt                      { color: $dk-tag }
+  .na, .no, .nv, .vc, .vg, .vi  { color: $dk-name }
+  .ni, .ne, .nf                 { color: $dk-function }
+}

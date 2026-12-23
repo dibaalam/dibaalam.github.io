@@ -13,7 +13,7 @@ permalink: /portfolio/
   }
 
   .timeline-card[data-url]:hover {
-    background-color: #f9f4dd;
+    background-color: var(--paper-hover);
   }
 
   /* Transition arrow with valid hover */

@@ -1,9 +1,8 @@
 // Portfolio (Timeline of Experience) Styles
 
 // Variables for easy customization
-$timeline-color:      #e0e0e0;
-$text-muted:          #666666;
-$border-color:        #eaeaea;
+$timeline-color:      var(--controls-rule);
+$text-muted:          var(--text-muted);
 
 // Custom category colours
 
@@ -13,7 +12,7 @@ $accent-education:       #ca84fc; // Lavender
 
 $accent-public-speaking: #ff90c9; // Rose Pink
 $accent-leadership:      #ff5a83; // Vivid Coral
-$accent-volunteering:    #2dd4ce; // Warm Orange
+$accent-volunteering:    #2dd4ce; // Teal
 
 $accent-achievements:    #facc15; // Gold
 $accent-projects:        #63e565; // Fresh Green
@@ -30,11 +29,51 @@ $category-colors: (
   "public-speaking":   $accent-public-speaking
 );
 
+// Darkened category colours: used in DARK MODE ONLY, in place of the colours above. Light mode
+// uses the colours above. Same hues, with less saturation, so they sit quietly on the navy
+// background and stay readable as text on the dark ticket paper. Rose Pink and Lavender are
+// a little lighter than their neighbours (Coral, Indigo) so each pair stays easy to tell apart.
+$accent-work-dark:            #3d92b8; // Sky Blue
+$accent-research-dark:        #6b80d0; // Indigo
+$accent-education-dark:       #b77cd1; // Lavender
+
+$accent-public-speaking-dark: #d174af; // Rose Pink
+$accent-leadership-dark:      #d5626a; // Vivid Coral
+$accent-volunteering-dark:    #2c9894; // Teal
+
+$accent-achievements-dark:    #a08728; // Gold
+$accent-projects-dark:        #349d36; // Fresh Green
+
+$category-colors-dark: (
+  "work-experience":  $accent-work-dark,
+  "research":         $accent-research-dark,
+  "projects":         $accent-projects-dark,
+  "education":        $accent-education-dark,
+  "leadership":       $accent-leadership-dark,
+  "achievements":     $accent-achievements-dark,
+  "volunteering":     $accent-volunteering-dark,
+  "public-speaking":  $accent-public-speaking-dark
+);
+
+// Each category becomes a CSS variable, e.g. var(--cat-research), that switches with the theme.
+// Rules below read the variable, never the Sass colour directly.
+:root {
+  @each $cat, $hex in $category-colors {
+    --cat-#{$cat}: #{$hex};
+  }
+}
+
+[data-theme="dark"] {
+  @each $cat, $hex in $category-colors-dark {
+    --cat-#{$cat}: #{$hex};
+  }
+}
+
 .card-title {
   font-family: $body-font;
   font-size: 1.2rem;
   font-weight: 600;
-  color: #000;
+  color: var(--control-ink);
 }
 
 .portfolio-archive-container {
@@ -56,8 +95,8 @@ $category-colors: (
 
     .filter-btn {
       background: transparent;
-      border: 1px solid #333; // Soft default border
-      color: #333;               // Soft default text
+      border: 1px solid var(--ink); // Soft default border
+      color: var(--ink);               // Soft default text
       padding: 0.4rem 1rem;
       border-radius: 4px;
       font-size: 0.9rem;
@@ -67,27 +106,28 @@ $category-colors: (
 
       // 1. UNIVERSAL ACTIVE STATE: Any clicked button turns solid dark slate/black
       &.active {
-        background: #333 !important;
-        border-color: #333 !important;
-        color: #fff !important;
+        background: var(--ink) !important;
+        border-color: var(--ink) !important;
+        color: var(--text-inverse) !important;
       }
 
       // 2. ALL FILTER HOVER
       &[data-filter="all"] {
         &:hover {
-          background: #333;
-          border-color: #333;
-          color: #fff;
+          background: var(--ink);
+          border-color: var(--ink);
+          color: var(--text-inverse);
         }
       }
 
       // 3. COLORFUL HOVER STATES: Dynamic tints applied *only* on hover
-      @each $name, $color in $category-colors {
+      @each $name in map-keys($category-colors) {
+        $color: var(--cat-#{$name});
         &[data-filter="#{$name}"] {
           &:hover {
             border-color: $color;
             color: $color;
-            background: rgba($color, 0.12); // Elegant soft tint on hover
+            background: color-mix(in srgb, #{$color} 12%, transparent); // Elegant soft tint on hover
           }
         }
       }
@@ -113,18 +153,18 @@ $category-colors: (
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      color: #000;
+      color: var(--control-ink);
       font-weight: 600;
       
       input {
-        accent-color: #000;
+        accent-color: var(--control-ink);
       }
     }
 
     .sort-wrapper {
       color: $text-muted;
       font-family: $mono-font;
-      strong { color: #000; }
+      strong { color: var(--control-ink); }
       padding-bottom: 1rem;
     }
 
@@ -140,7 +180,7 @@ $category-colors: (
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #666;
+        color: var(--text-muted);
       }
 
       select {
@@ -156,10 +196,10 @@ $category-colors: (
         letter-spacing: 0.05em;
         
         padding: 0.4rem 2rem 0.4rem 0.75rem;
-        border: 1px solid #000000;
+        border: 1px solid var(--control-ink);
         border-radius: 4px;
-        background-color: #ffffff;
-        color: #000000;
+        background-color: var(--surface);
+        color: var(--control-ink);
         cursor: pointer;
         transition: all 0.2s ease;
 
@@ -170,12 +210,12 @@ $category-colors: (
         background-size: 10px 6px;
 
         &:hover {
-          background-color: #f5f5f5;
+          background-color: var(--menu-hover);
         }
 
         &:focus {
           outline: none;
-          border-color: #666;
+          border-color: var(--text-muted);
           box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
         }
       }
@@ -199,7 +239,7 @@ $category-colors: (
   position: relative;
   
   &:hover {
-    .timeline-card { border-color: #b5ac86; }
+    .timeline-card { border-color: var(--paper-edge); }
     .arrow-link { transform: translateX(3px); }
   }
 }
@@ -213,7 +253,7 @@ $category-colors: (
     font-family: $mono-font;
     font-weight: 700;
     font-size: 0.9rem;
-    color: #464646;
+    color: var(--timeline-ink);
     text-align: right; 
     padding-right: 8px;
     align-self: flex-start;
@@ -228,7 +268,7 @@ $category-colors: (
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #464646;
+    background-color: var(--timeline-ink);
     justify-self: center; 
     z-index: 2;
     align-self: flex-start;
@@ -241,7 +281,7 @@ $category-colors: (
     grid-column: 2;
     grid-row: 1;
     width: 1px;
-    background-color: #464646;
+    background-color: var(--timeline-ink);
     justify-self: center;
     height: calc(100% + 2rem); 
     align-self: flex-start;
@@ -264,10 +304,10 @@ $category-colors: (
   align-items: stretch;
   padding: 0;
   
-  background-color: #fdfbf3;
-  border: 2px solid #b5ac86;
+  background-color: var(--paper-alt);
+  border: 2px solid var(--paper-edge);
   border-radius: 6px;
-  box-shadow: 5px 5px 0px rgba(0,0,0,0.05);
+  box-shadow: 5px 5px 0px var(--shadow);
   
   overflow: visible; 
   position: relative;
@@ -286,14 +326,15 @@ $category-colors: (
     display: flex;
     align-items: center;
     justify-content: center;
-    border-right: 2px solid #b5ac86;
+    border-right: 2px solid var(--paper-edge);
     padding: 1rem;
     border-top-left-radius: 4px;
     border-bottom-left-radius: 4px;
+    color: var(--tab-icon); // icon colour on the bright tab (same in both themes by default)
     // Update colour based on category
-    @each $class-name, $color-value in $category-colors {
-      &.#{$class-name} { 
-        background-color: darken($color-value, 1%); 
+    @each $class-name in map-keys($category-colors) {
+      &.#{$class-name} {
+        background-color: var(--cat-#{$class-name});
       }
     }
     i.ph {
@@ -340,10 +381,10 @@ $category-colors: (
         font-weight: 700;
         letter-spacing: 0.05em;
         display: block;
-        // Update colour based on category
-        @each $class-name, $color-value in $category-colors {
-          &.#{$class-name} { 
-            color: darken($color-value, 10%); 
+        // Update colour based on category (switches to the darkened colour in dark mode)
+        @each $class-name in map-keys($category-colors) {
+          &.#{$class-name} {
+            color: var(--cat-#{$class-name});
           }
         }
       }
@@ -352,7 +393,7 @@ $category-colors: (
         margin: 0;
         font-size: 1.1rem;
         font-weight: 600;
-        color: #000;
+        color: var(--control-ink);
         white-space: nowrap;
       }
 
@@ -389,7 +430,7 @@ $category-colors: (
         width: 15px;
         height: 15px;
         border-radius: 50%;
-        background-color: #ffffff;
+        background-color: var(--notch);
         border: none;
         
         position: absolute;
@@ -405,7 +446,7 @@ $category-colors: (
       .perforated-line {
         height: 100%;
         width: 0;
-        border-left: 1px dashed #333;
+        border-left: 1px dashed var(--ink);
         margin: 0; 
         padding-top: 20px;    
         padding-bottom: 20px; 
@@ -417,7 +458,7 @@ $category-colors: (
           width: 15px;
           height: 15px;
           border-radius: 50%;
-          background-color: #ffffff;
+          background-color: var(--notch);
           border: none;
           
           position: absolute;
@@ -436,8 +477,8 @@ $category-colors: (
           width: 18px;
           height: 18px;
           border-radius: 50%;
-          background-color: #ffffff;
-          border: 2px solid #b5ac86; 
+          background-color: var(--notch);
+          border: 2px solid var(--paper-edge); 
           
           position: absolute;
           top: -3px;
@@ -458,8 +499,8 @@ $category-colors: (
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background-color: #ffffff;
-        border: 2px solid #b5ac86; 
+        background-color: var(--notch);
+        border: 2px solid var(--paper-edge); 
         box-shadow: 0px 5px 0px rgba(0,0,0,0.05) inset;
         
         position: absolute;
@@ -503,7 +544,7 @@ $category-colors: (
         .date-range {
           font-family: $mono-font; 
           font-size: 0.9rem;
-          color: #333;
+          color: var(--ink);
           white-space: nowrap; 
         }
       }
@@ -526,9 +567,9 @@ $category-colors: (
           .skill-badge {
             font-family: $mono-font; 
             font-size: 0.75rem;
-            color: #1e293b;            
-            background-color: #ffffff; 
-            border: 1px solid rgb(134, 134, 134); 
+            color: var(--detail-text);            
+            background-color: var(--surface); 
+            border: 1px solid var(--badge-edge); 
             padding: 0.35rem 0.75rem;
             border-radius: 6px;        
             white-space: nowrap;
@@ -545,7 +586,7 @@ $category-colors: (
         margin-left: auto; 
         padding-left: 1.5rem; 
         font-size: 1.2rem;
-        color: #000;
+        color: var(--control-ink);
         text-decoration: none;
         flex-shrink: 0;
         transition: transform 0.2s ease;
@@ -630,7 +671,7 @@ $category-colors: (
 .portfolio-detail-container {
   max-width: 1200px;
   margin: 0px auto;
-  color: #1e293b;
+  color: var(--detail-text);
 }
 
 /* Header Grid Row */
@@ -648,7 +689,7 @@ $category-colors: (
 
 .back-link {
   display: block;
-  color: #2563eb;
+  color: var(--link);
   text-decoration: none;
   font-size: 14px;
   margin-bottom: 25px;
@@ -669,7 +710,7 @@ $category-colors: (
   font-size: 36px;
   font-weight: 800;
   margin: 15px 0 5px 0;
-  color: #0f172a;
+  color: var(--detail-heading);
 }
 
 .organization-name {
@@ -680,7 +721,7 @@ $category-colors: (
 .meta-info {
   display: flex;
   gap: 40px;
-  color: #64748b;
+  color: var(--detail-meta);
   font-size: 14px;
   margin-bottom: 30px;
 }
@@ -692,22 +733,22 @@ $category-colors: (
 }
 
 .skills-tags span, .tags span {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 13px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 /* Media Gallery Styling */
 .project-media {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 3px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 3px 3px var(--shadow);
 
   .main-media {
     width: 100%;    
@@ -727,7 +768,7 @@ $category-colors: (
     justify-content: space-between;
     padding: 20px 24px;
     gap: 16px;
-    background: #ffffff;
+    background: var(--surface);
   }
 
   // Navigation arrows styling
@@ -735,7 +776,7 @@ $category-colors: (
     background: none;
     border: none;
     font-size: 20px;
-    color: #1e3a8a;
+    color: var(--link-deep);
     cursor: pointer;
     padding: 8px;
     display: flex;
@@ -744,7 +785,7 @@ $category-colors: (
     transition: color 0.2s ease, transform 0.2s ease;
 
     &:hover {
-      color: #2563eb;
+      color: var(--link);
       transform: scale(1.1);
     }
     
@@ -769,7 +810,7 @@ $category-colors: (
     aspect-ratio: 4 / 3;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     cursor: pointer;
     transition: border-color 0.2s ease, transform 0.2s ease;
 
@@ -781,13 +822,13 @@ $category-colors: (
     }
 
     &:hover {
-      border-color: #2563eb;
+      border-color: var(--link);
       transform: translateY(-1px);
     }
 
     &.active {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+      border-color: var(--link);
+      box-shadow: 0 0 0 2px var(--link-ring);
     }
   }
 }
@@ -834,13 +875,14 @@ $category-colors: (
   }
 }
 
-@each $name, $color in $category-colors {
+@each $name in map-keys($category-colors) {
+  $color: var(--cat-#{$name});
   .portfolio-detail-container[data-category="#{$name}"] {
     .media-fallback-placeholder {
-      background-color: rgba($color, 0.06);
+      background-color: color-mix(in srgb, #{$color} 6%, transparent);
       
       .fallback-icon {
-        color: rgba($color, 0.7); 
+        color: color-mix(in srgb, #{$color} 70%, transparent); 
       }
     }
   }
@@ -848,29 +890,30 @@ $category-colors: (
 
 /* Card Style Sections */
 .detail-section {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 30px;
   padding-right: 60px;
   margin-bottom: 25px;
   display: flex;
   gap: 24px;
-  box-shadow: 3px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 3px 3px var(--shadow);
 }
 
-@each $name, $color in $category-colors {
+@each $name in map-keys($category-colors) {
+  $color: var(--cat-#{$name});
   .portfolio-detail-container[data-category="#{$name}"] {
     .work-tag {
       background-color: $color;
     }
     .section-icon {
-      background-color: rgba($color, 0.1); // Soft tinted background
+      background-color: color-mix(in srgb, #{$color} 10%, transparent); // Soft tinted background
       color: $color;                        // Vibrant icon color
     }
     .resource-card:hover {
-      border-color: rgba($color, 0.5); // Subtle hover effect
-      background-color: rgba($color, 0.1);
+      border-color: color-mix(in srgb, #{$color} 50%, transparent); // Subtle hover effect
+      background-color: color-mix(in srgb, #{$color} 10%, transparent);
       // remove underline
       text-decoration: none;
     }
@@ -902,13 +945,13 @@ $category-colors: (
   margin: 0 0 15px 0;
   font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--detail-heading);
 }
 
 .section-content p {
   font-family: $body-font;
   font-size: 16px;
-  color: #334155;  
+  color: var(--detail-body);  
   line-height: 1.6;
   margin-bottom: 15px;
 }
@@ -916,7 +959,7 @@ $category-colors: (
 .section-content ul {
   font-family: $body-font;
   font-size: 16px;
-  color: #334155; 
+  color: var(--detail-body); 
   margin: 0;
   padding-left: 20px;
 }
@@ -924,7 +967,7 @@ $category-colors: (
 .section-content li {
   font-family: $body-font;
   font-size: 16px;
-  color: #334155; 
+  color: var(--detail-body); 
   margin-bottom: 10px;
 }
 
@@ -937,7 +980,7 @@ $category-colors: (
 
 .tech-category h3 {
   font-size: 13px;
-  color: #64748b;
+  color: var(--detail-meta);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 12px 0;
@@ -959,14 +1002,14 @@ $category-colors: (
 }
 
 .resource-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 15px;
   text-decoration: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #fafafa;
+  background: var(--detail-card-soft);
   transition: all 0.2s ease;
 }
 
@@ -988,26 +1031,26 @@ $category-colors: (
 .card-title {
   font-weight: 600;
   font-size: 14px;
-  color: #1e293b;
+  color: var(--detail-text);
   white-space: pre-line;
 }
 
 .card-subtitle {
   font-family: $body-font;  
   font-size: 11px;
-  color: #64748b;
+  color: var(--detail-meta);
   margin-top: 2px;
 }
 
 .external-arrow {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--detail-faint);
 }
 
 /* Related Experiences Footer Bar */
 .detail-footer {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px 30px;
   display: flex;
@@ -1030,14 +1073,14 @@ $category-colors: (
 }
 
 .related-links a {
-  color: #2563eb;
+  color: var(--link);
   text-decoration: underline;
   font-size: 14px;
   font-weight: 500;
 }
 
 .footer-arrow {
-  color: #94a3b8;
+  color: var(--detail-faint);
 }
 
 /* Responsive Adjustments */
@@ -1084,7 +1127,7 @@ $category-colors: (
       h2 {
         margin: 0;
         font-size: 1.25rem;
-        color: #1e293b;
+        color: var(--detail-text);
       }
     }
 
@@ -1135,7 +1178,7 @@ $category-colors: (
 .desktop-portfolio-subtitle {
   display: none; /* Hidden by default on mobile / small screens */
   font-size: 0.95rem;
-  color: #666666;
+  color: var(--text-muted);
   line-height: 1.4;
   max-width: 600px;
 }
@@ -1156,16 +1199,16 @@ $category-colors: (
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #ffffff;
-  border: 1px solid #dcdcdc;
+  background: var(--surface);
+  border: 1px solid var(--control-edge);
   border-radius: 20px;
   font-size: 0.9rem;
-  color: #333333;
+  color: var(--ink);
   cursor: pointer;
   transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: #b0b0b0;
+    border-color: var(--control-edge-strong);
   }
 }
 
@@ -1187,8 +1230,8 @@ $category-colors: (
   right: 0;
   z-index: 100;
   width: 240px;
-  background-color: #ffffff;
-  border: 1px solid #e2e0d8;
+  background-color: var(--surface);
+  border: 1px solid var(--menu-edge);
   border-radius: 14px;
   padding: 0.8rem 1rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
@@ -1215,8 +1258,8 @@ $category-colors: (
   justify-content: space-between;
   width: 100%;
   padding: 0.4rem 0.8rem;
-  background-color: #ffffff;
-  border: 1px solid #e0ded6;
+  background-color: var(--surface);
+  border: 1px solid var(--menu-edge);
   border-radius: 20px;
   margin-bottom: 1rem;
   box-sizing: border-box;
@@ -1230,7 +1273,7 @@ $category-colors: (
   .toggle-label {
     font-size: 0.85rem;
     font-weight: 500;
-    color: #3b5c53;
+    color: var(--station-text);
   }
 }
 
@@ -1245,7 +1288,7 @@ $category-colors: (
     bottom: 10px;
     left: calc(0.5rem + 8px);
     width: 2px;
-    background-color: #ced6d3;
+    background-color: var(--subway-line);
     transform: translateX(-50%);
     z-index: 1;
   }
@@ -1285,8 +1328,8 @@ $category-colors: (
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 1.5px solid #a3b5af;
-    background-color: #f7f6f0;
+    border: 1.5px solid var(--station-edge);
+    background-color: var(--station-fill);
     box-sizing: border-box;
     transition: all 0.2s ease;
     flex-shrink: 0;
@@ -1295,7 +1338,7 @@ $category-colors: (
   .station-label {
     font-size: 0.88rem;
     font-family: $body-font;
-    color: #3b5c53;
+    color: var(--station-text);
     font-weight: 400;
     transition: color 0.2s ease;
   }
@@ -1305,7 +1348,7 @@ $category-colors: (
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #e6e4dc;
+  border-top: 1px solid var(--menu-rule);
   padding-top: 0.8rem;
 }
 
@@ -1314,7 +1357,7 @@ $category-colors: (
   border: none;
   font-family: $body-font;
   font-size: 0.82rem;
-  color: #5d756d;
+  color: var(--station-text-soft);
   cursor: pointer;
   padding: 0;
 
@@ -1344,14 +1387,14 @@ $category-colors: (
   align-items: center;
   gap: 0.5rem;
   font-size: 0.85rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .sort-select {
   padding: 0.4rem 0.8rem;
-  border: 1px solid #dcdcdc;
+  border: 1px solid var(--control-edge);
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
   font-size: 0.85rem;
   cursor: pointer;
 }
@@ -1369,7 +1412,7 @@ $category-colors: (
     left: 0;
     right: 0;
     height: 2px;
-    background-color: #e0e0e0;
+    background-color: var(--controls-rule);
     transform: translateY(-50%);
     z-index: 1;
   }
@@ -1388,14 +1431,15 @@ $category-colors: (
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 2px solid #b0b0b0;
-  background-color: #ffffff;
+  border: 2px solid var(--control-edge-strong);
+  background-color: var(--surface);
   box-sizing: border-box;
   transition: all 0.2s ease;
 }
 
 /* Category-based Color Injection via SCSS Loop */
-@each $name, $color in $category-colors {
+@each $name in map-keys($category-colors) {
+  $color: var(--cat-#{$name});
   /* Vertical Dropdown Button Hover & Active States */
   .subway-station-btn[data-filter="#{$name}"] {
     &:hover {
@@ -1457,10 +1501,10 @@ $category-colors: (
     display: none;
     position: absolute;
     z-index: 100;
-    background-color: #ffffff;
-    border: 1px solid #e2e0d8;
+    background-color: var(--surface);
+    border: 1px solid var(--menu-edge);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px var(--shadow-strong);
     box-sizing: border-box;
   }
 
@@ -1513,10 +1557,10 @@ $category-colors: (
   }
 
   .sort-option-btn:hover {
-    background-color: #f4f2ea;
+    background-color: var(--menu-hover-warm);
   }
 
   .sort-option-btn.active {
     font-weight: 600;
-    background-color: #eae7dc;
+    background-color: var(--menu-active-warm);
   }

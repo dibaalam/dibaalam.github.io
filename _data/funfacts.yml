@@ -3,6 +3,7 @@
 - title: "ATHLETICS"
   icon: "swimmer" # We'll use FontAwesome or inline SVGs
   color: "#d7ebca" # Soft green circle tint
+  color_dark: "#466a2f" # Dark mode circle (the icon uses the light colour)
   description: "Former competitive swimmer and badminton player. Five years as intramurals badminton captain at UofT. I'm quick to pick up sports; I've trained in everything from Soccer to Track & Field to Archery!"
   link_url: # /athletics
   link_text: "Athletic History"
@@ -10,6 +11,7 @@
 - title: "MUSIC"
   icon: "music"
   color: "#c0d2ed" # Soft blue/purple tint
+  color_dark: "#2f476a" # Dark mode circle (the icon uses the light colour)
   description: "Graduated from the Royal Conservatory of Music with an ARCT Diploma in Piano Performance. There's always a rhythm in my head. I love singing — my favourite genres are Pop and Punk Rock!"
   link_url: # /music
   link_text: "Hear Repertoire"
@@ -17,6 +19,7 @@
 - title: "LANGUAGES"
   icon: "globe"
   color: "#fce4d6" # Soft orange tint
+  color_dark: "#6a452f" # Dark mode circle (the icon uses the light colour)
   description: "Bilingual in English and French (12 years studying + Certificate of Bilingualism in French Immersion) with intermediate Cantonese proficiency. Currently teaching myself basic German and Spanish."
   link_url: # /languages
   link_text: "Linguistic Journey"
@@ -24,6 +27,7 @@
 - title: "EXPLORATION"
   icon: "plane"
   color: "#fff2cc" # Soft yellow tint
+  color_dark: "#6a5b2f" # Dark mode circle (the icon uses the light colour)
   description: "As an avid traveler, I love exploring new cultures and sights. Ventured through 42 countries and counting, with many future plans! Documenting all my adventures in my interactive travel app."
   link_url: # /travel
   link_text: "Explore Travel App"
@@ -31,6 +35,7 @@
 - title: "VISION BOARD"
   icon: "feather"
   color: "#eb9999" # Soft red tint
+  color_dark: "#6a2f2f" # Dark mode circle (the icon uses the light colour)
   description: "A collection of lifelong bucket-list adventures and yearly goals, ranging from the achievable to the ambitious. Want to help make one happen? Shoot me a message and help me cross it off! (Coming soon.)"
   link_url: # /visionboard
   link_text: "View Vision Board"
@@ -38,6 +43,7 @@
 - title: "PHOTOGRAPHY"
   icon: "camera"
   color: "#bd8dc4" # Soft purple tint
+  color_dark: "#622f6a" # Dark mode circle (the icon uses the light colour)
   description: "I love capturing sights and little moments, though I'm far from a professional photographer. I like to think I know a thing or two about composition, but really, these snapshots are simply memories worth keeping!"
   link_url: # /gallery
   link_text: "Browse Gallery"

@@ -12,10 +12,10 @@
   transform-origin: center center;
 
   margin: 28px auto 45px;
-  background-color: #fff;
-  border: 6px solid #a47c03;
+  background-color: var(--passport-bg);
+  border: 6px solid var(--passport-gold);
   border-radius: 16px;
-  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.1);
+  box-shadow: 12px 12px 0px var(--shadow-strong);
   overflow: hidden;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -34,8 +34,8 @@
 // Left Section: The "ID" side
 .passport-left {
   flex: 0 0 40%;
-  background-color: #f9f9f9;
-  border-right: 1px dashed #ccc;
+  background-color: var(--passport-panel);
+  border-right: 1px dashed var(--passport-fold);
   padding: 40px 40px;
   display: flex;
   flex-direction: column;
@@ -45,7 +45,7 @@
   @media (max-width: 1000px) {
     order: 2; // Moves photo below the text on mobile
     border-right: none;
-    border-top: 1px dashed #ccc;
+    border-top: 1px dashed var(--passport-fold);
     flex: none;
     padding: 20px;
   }
@@ -56,7 +56,7 @@
   width: 100%;
   max-width: 400px;
   aspect-ratio: 1 / 1.2; 
-  background: #f0f0f0;
+  background: var(--passport-photo-bg);
   display: flex;
   overflow: hidden; // Clips the holographic sheen to the photo area
   cursor: pointer;
@@ -112,7 +112,7 @@
 
 .field-label {
   font-size: 9px;
-  color: #b59229c7;
+  color: var(--passport-label);
   letter-spacing: 1px;
   font-weight: bold;
   display: block;
@@ -131,7 +131,7 @@
 
 .passport-id-code {
   font-size: 10px;
-  color: #888;
+  color: var(--passport-mrz);
   letter-spacing: 2px;
   margin-top: 20px;
   text-align: center;
@@ -150,20 +150,20 @@
   font-size: clamp(2rem, 5vw, 3.5rem); 
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #222;
+  color: var(--passport-name);
   line-height: 1;
 }
 
 .passport-subtitle {
   font-size: 14px;
-  color: #a47c03;
+  color: var(--passport-gold);
   margin-bottom: 0px;
   font-weight: bold;
 }
 
 .passport-description-box {
-  background-color: rgba(245, 245, 245, 0.7);
-  border-left: 3px solid #333;
+  background-color: var(--passport-bio-bg);
+  border-left: 3px solid var(--ink);
   padding: 15px;
   font-size: clamp(0.7rem, 1.67vw, 15px);
   line-height: clamp(1.3, 1.6vw, 1.6);
@@ -197,7 +197,7 @@
   cursor: pointer;
   flex: 1 1 0;
   background: transparent;
-  border: 2px solid #333;
+  border: 2px solid var(--ink);
   padding: 8px 20px;
   font-size: 13px;
   font-weight: 800;
@@ -206,10 +206,20 @@
   font-family: 'JetBrains Mono', monospace;
 
   &:hover {
-    background-color: rgba(0, 51, 153, 0.05);
-    border: 2px solid #003399;
-    color: #003399;
-    box-shadow: 2px 2px 0px rgba(0, 51, 153, 0.2);
+    background-color: var(--stamp-btn-hover-bg);
+    border: 2px solid var(--stamp-btn-hover);
+    color: var(--stamp-btn-hover);
+    box-shadow: 2px 2px 0px var(--stamp-btn-hover-shadow);
+  }
+}
+
+// Dark mode: passport-gold button text and border (visited too, so it never falls back to the
+// link colours)
+[data-theme="dark"] .btn-stamp {
+  border-color: var(--passport-gold);
+
+  &, &:visited {
+    color: var(--passport-gold);
   }
 }
 
@@ -346,11 +356,16 @@
   width: 100%;
   z-index: 1;
   pointer-events: none;
-  padding: 1% 5%; 
+  padding: 1% 5%;
   box-sizing: border-box;
 
+  // Overrides the stroke="" attribute on the SVG in index.md so it can follow the theme
+  path {
+    stroke: var(--wavy-line);
+  }
+
   @media (max-width: 1300px) {
-    display: none; 
+    display: none;
   }
 }
 
@@ -471,6 +486,7 @@
   justify-content: center;
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
+  background-color: var(--fact-bg); // set per fact in _data/funfacts.yml (color / color_dark)
   color: #333;
   box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1); 
   transition: transform 0.3s ease;
@@ -490,6 +506,12 @@
   }
 }
 
+// Dark mode: deep circle, icon in the fact's light colour
+[data-theme="dark"] .icon-circle {
+  background-color: var(--fact-bg-dark);
+  color: var(--fact-bg);
+}
+
 // Row 2: Title
 .fact-title {
   font-family: $mono-font;
@@ -498,7 +520,7 @@
   font-weight: 700;
   text-transform: uppercase;
   margin: 0;
-  color: var(--text-color, #111);
+  color: var(--text-strong);
 
   @media (max-width: 639.9px) {
     grid-column: 1;
@@ -529,7 +551,7 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: #555;
+  color: var(--text-soft);
   max-width: 180px;
 
   @media (max-width: 639.9px) {
@@ -551,8 +573,8 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background-color: transparent;
-  border: 1px solid #2b2b2b;
-  color: #2b2b2b;
+  border: 1px solid var(--text);
+  color: var(--text);
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 600;
@@ -587,8 +609,8 @@
   }
 
   &:hover {
-    background-color: #2b2b2b;
-    color: #fff;
+    background-color: var(--text);
+    color: var(--text-inverse);
 
     i {
       transform: translate(2px, -2px);
@@ -601,9 +623,9 @@
   padding: 5rem 0;
   width: 100%;
   border-radius: 20px;
-  border-top: 1px solid #eee;
-  background-color: #fafafa;
-  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid var(--contact-edge);
+  background-color: var(--contact-bg);
+  box-shadow: 12px 12px 0px var(--shadow-strong);
   margin-bottom: 3rem; 
 
   @media (max-width: 768px) {
@@ -637,13 +659,13 @@
     font-size: 1.75rem;
     font-weight: 700;
     margin: 0 0 0.5rem 0;
-    color: #111;
+    color: var(--text-strong);
   }
 
   p {
     font-size: 1rem;
     line-height: 1.5;
-    color: #666;
+    color: var(--text-muted);
     margin: 0;
   }
 }
@@ -666,8 +688,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    background-color: #111;
-    color: #fff;
+    background-color: var(--button-bg);
+    color: var(--text-inverse);
     text-decoration: none;
     padding: 0.85rem 2rem;
     border-radius: 6px;
@@ -681,9 +703,9 @@
     }
 
     &:hover {
-      background-color: #5a5a5a;
+      background-color: var(--button-hover-bg);
       text-decoration: none;
-      color: #ffffff;
+      color: var(--text-inverse);
       
       i {
         transform: translateX(4px);
@@ -701,7 +723,7 @@
     }
 
     a {
-      color: #111;
+      color: var(--text-strong);
       font-size: 1.35rem;
       text-decoration: none;
       transition: opacity 0.15s ease, transform 0.15s ease;

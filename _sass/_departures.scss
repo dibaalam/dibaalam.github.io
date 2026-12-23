@@ -1,23 +1,4 @@
-/* --- Corrected Variable Definitions --- */
-:root {
-  --board-text: #222222;
-  --board-subtext: #555555;
-  --board-accent: #0066cc; /* Professional light mode blue */
-  --row-bg: rgba(255, 255, 255, 0.6); /* Translucent light background */
-  --logo-box-bg: #f4f7fb;
-  --logo-box-border: #dce6f6;
-}
-
-/* Explicitly target html/root to override the default :root block above */
-// :root[data-theme='dark'],
-// html[data-theme='dark'] {
-//   --board-text: #f0f4f8;
-//   --board-subtext: #a0aec0;
-//   --board-accent: #00f2ff; /* Cyan glow for dark mode */
-//   --row-bg: rgba(15, 23, 42, 0.75); /* Dark slate background */
-//   --logo-box-bg: #1a2130;
-//   --logo-box-border: #2a3447;
-// }
+// Colours (--board-*, --row-*, --logo-box-*) are defined for both themes in _theme.scss.
 
 .departure-board {
   margin-top: 20px;
@@ -48,23 +29,9 @@
 /* Flight Row Hover Animation */
 .flight-row:hover {
   transform: translateX(6px);
-  box-shadow: 0 4px 20px rgba(0, 102, 204, 0.12);
+  box-shadow: var(--row-hover-shadow);
+  background: var(--row-hover-bg);
 }
-
-// :root[data-theme='dark'] .flight-row:hover,
-// html[data-theme='dark'] .flight-row:hover {
-//   border-left-color: var(--board-accent);
-//   box-shadow: 
-//     0 0 12px rgba(0, 242, 255, 0.35),
-//     0 4px 24px rgba(0, 242, 255, 0.18);
-//   background: rgba(0, 242, 255, 0.06);
-// }
-
-// :root[data-theme='dark'] .flight-row:hover .logo-box,
-// html[data-theme='dark'] .flight-row:hover .logo-box {
-//   border-color: var(--board-accent);
-//   box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
-// }
 
 .time-col {
   flex: 0 0 200px;
@@ -133,6 +100,8 @@
 
 .flight-row:hover .logo-box {
   transform: scale(1.1);
+  border-color: var(--logo-box-hover-border);
+  box-shadow: var(--logo-box-hover-shadow);
 }
 
 .logo-img {

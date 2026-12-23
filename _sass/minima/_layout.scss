@@ -17,7 +17,7 @@
 
   &,
   &:visited {
-    color: $grey-color-dark;
+    color: var(--text-grey-dark);
   }
 }
 
@@ -35,7 +35,7 @@
   }
 
   .page-link {
-    color: $text-color;
+    color: var(--text-strong);
     line-height: $base-line-height;
     position: relative;
     text-decoration: none;
@@ -50,7 +50,7 @@
       left: 10px;
       width: 0;
       height: 1px;
-      background-color: #2a4d69;
+      background-color: var(--nav-underline);
       transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     }
     &:hover {
@@ -66,8 +66,8 @@
     position: absolute;
     top: 9px;
     right: $spacing-unit / 2;
-    background-color: $background-color;
-    border: 1px solid $grey-color-light;
+    background-color: var(--bg);
+    border: 1px solid var(--rule);
     border-radius: 5px;
     text-align: right;
 
@@ -90,7 +90,7 @@
       text-align: center;
 
       > svg {
-        fill: $grey-color-dark;
+        fill: var(--text-grey-dark);
       }
     }
 
@@ -122,7 +122,7 @@
  * Site footer
  */
 .site-footer {
-  border-top: 1px solid $grey-color-light;
+  border-top: 1px solid var(--rule);
   padding: $spacing-unit 0 $spacing-unit / 3 0;
 }
 
@@ -139,7 +139,7 @@
 
 .footer-col-wrapper {
   @include relative-font-size(0.9375);
-  color: $grey-color;
+  color: var(--text-grey);
   margin-left: -$spacing-unit / 2;
   @extend %clearfix;
 }
@@ -215,7 +215,7 @@
 
 .post-meta {
   font-size: $small-font-size;
-  color: $grey-color;
+  color: var(--text-grey);
 }
 
 .post-link {

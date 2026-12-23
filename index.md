@@ -284,7 +284,7 @@ destinations:
         {% for fact in site.data.funfacts %}
           <div class="funfact-item">
             <!-- Icon Circle Container -->
-            <div class="icon-circle" style="background-color: {{ fact.color }};">
+            <div class="icon-circle" style="--fact-bg: {{ fact.color }}; --fact-bg-dark: {{ fact.color_dark | default: fact.color }};">
               {% if fact.icon == 'swimmer' %}
                 <i class="fa-solid fa-person-swimming fa-lg"></i>
               {% elsif fact.icon == 'music' %}
@@ -350,6 +350,3 @@ destinations:
     </section>
   </section>
 </div>
-
-
-<script src="{{ '/assets/js/main.js' | relative_url }}"></script>

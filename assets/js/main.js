@@ -1,32 +1,5 @@
 // assets/js/main.js
-
-// Dark Mode Toggle Logic (not done) ----------------------------------------------------------
-(function () {
-  const savedTheme = localStorage.getItem('theme') || 
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  
-  document.documentElement.setAttribute('data-theme', savedTheme);
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const toggleBtn = document.getElementById('theme-toggle');
-    const icon = toggleBtn?.querySelector('.theme-icon');
-
-    const updateIcon = (theme) => {
-      if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
-    };
-
-    updateIcon(savedTheme);
-
-    toggleBtn?.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('theme', nextTheme);
-      updateIcon(nextTheme);
-    });
-  });
-})();
+// (Dark mode toggle lives in assets/js/theme.js, loaded on every page from _includes/head.html.)
 
 // Main JS Logic for Flight Indicator, Typewriter Effect, and Carousel --------------------------------
 

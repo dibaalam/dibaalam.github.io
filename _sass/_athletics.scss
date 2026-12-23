@@ -9,12 +9,12 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
-  color: #1e293b;
+  color: var(--detail-text);
 }
 
 .back-link {
   display: block;
-  color: #2563eb;
+  color: var(--link);
   text-decoration: none;
   font-size: 14px;
   margin-bottom: 25px;
@@ -42,7 +42,7 @@
   padding: 4px 8px;
   border-radius: 4px;
   letter-spacing: 0.5px;
-  background-color: #8c9284;
+  background-color: var(--athletics-tag);
   display: inline-block;
 }
 
@@ -50,13 +50,13 @@
   font-size: 36px;
   font-weight: 800;
   margin: 15px 0 15px 0;
-  color: #0f172a;
+  color: var(--detail-heading);
 }
 
 .project-intro-text {
   font-family: $body-font;
   font-size: 16px;
-  color: #334155;
+  color: var(--detail-body);
   line-height: 1.6;
   width: 100%;
 
@@ -71,12 +71,12 @@
 
 /* Base Card Style Sections */
 .detail-section {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 40px;
-  box-shadow: 5px 5px rgba(0, 0, 0, 0.05);
+  box-shadow: 5px 5px var(--shadow);
   // width: 100%; // remove this because same naming convention as portfolio pages and was overwriting
 
   /* Full Width Content Wrapper */
@@ -100,8 +100,8 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        background-color: rgba(140, 146, 132, 0.1);
-        color: #5c6254;
+        background-color: var(--athletics-icon-bg);
+        color: var(--athletics-icon);
 
         i {
           font-size: 20px;
@@ -114,7 +114,7 @@
         font-size: 18px;
         font-weight: 700;
         line-height: 1.3;
-        color: #0f172a;
+        color: var(--detail-heading);
       }
     }
 
@@ -122,7 +122,7 @@
     .card-description {
       font-family: $body-font;
       font-size: 13.5px;
-      color: #475569;
+      color: var(--detail-body-soft);
       line-height: 1.5;
       margin: 0 0 14px 0;
     }
@@ -130,7 +130,7 @@
     p, ul {
       font-family: $body-font;
       font-size: 16px;
-      color: #334155;
+      color: var(--detail-body);
       line-height: 1.6;
     }
   }
@@ -164,7 +164,7 @@
 
   li {
     padding: 0; /* Reset padding to allow .sport-summary to handle spacing */
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--detail-rule-soft);
 
     &:last-child {
       border-bottom: none;
@@ -178,7 +178,7 @@
 
     i {
       font-size: 16px;
-      color: #64748b;
+      color: var(--detail-meta);
       display: inline-block;
       line-height: 1;
       width: 16px; /* Fixed width prevents horizontal shifting */
@@ -187,7 +187,7 @@
   }
 
   .sport-duration {
-    color: #64748b;
+    color: var(--detail-meta);
     font-size: 13px;
     font-family: $mono-font;
     
@@ -224,7 +224,7 @@
         font-weight: 600;
       }
       .toggle-chevron {
-        color: #1e293b;
+        color: var(--detail-text);
       }
       .sport-duration {
       font-weight: 600;
@@ -240,7 +240,7 @@
 
   .toggle-chevron {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--detail-faint);
     transition: transform 0.2s ease, color 0.2s ease;
   }
 
@@ -253,7 +253,7 @@
       font-family: $body-font;
       font-size: 13px;
       line-height: 1.5;
-      color: #475569;
+      color: var(--detail-body-soft);
     }
   }
 
@@ -308,14 +308,14 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #64748b;
+    color: var(--detail-meta);
     margin-bottom: 4px;
   }
 
   .status-val {
     font-family: $body-font;
     font-size: 14px;
-    color: #334155;
+    color: var(--detail-body);
     margin: 0;
     line-height: 1.4;
   }
@@ -339,10 +339,10 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #49515c;
+    color: var(--athletics-sublabel);
     margin-bottom: 6px;
     padding-bottom: 4px;
-    border-bottom: 1px dashed #e2e8f0;
+    border-bottom: 1px dashed var(--border);
   }
 
   .sport-item-list li:last-child {
@@ -373,14 +373,14 @@
       font-family: $body-font;
       font-style: italic;
       font-size: 15px;
-      color: #334155;
+      color: var(--detail-body);
       margin: 0 0 8px 0;
       line-height: 1.5;
     }
 
     cite {
       font-size: 13px;
-      color: #64748b;
+      color: var(--detail-meta);
       font-style: normal;
       font-weight: 500;
     }
@@ -389,7 +389,7 @@
   .section-divider {
     width: 1px;
     height: 50px;
-    background-color: #e2e8f0;
+    background-color: var(--border);
 
     @media (max-width: 768px) {
       width: 100%;
@@ -403,7 +403,7 @@
     .people-names {
       font-family: $body-font;
       font-size: 14px;
-      color: #1e293b;
+      color: var(--detail-text);
       margin-top: 4px;
     }
   }

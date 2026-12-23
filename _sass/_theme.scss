@@ -1,0 +1,486 @@
+// THEME PALETTE ---------------------------------------------------------------------------------
+//
+// Every themeable colour on the site lives here. To change a colour, edit its value in the
+// `light` or `dark` map below; nothing else needs to change. Each key becomes a CSS custom
+// property, e.g. `bg` -> `var(--bg)`.
+//
+// The light values are the site's original colours (the comment shows where each is used).
+//
+// Colours that stay the same in both themes live next to the styles that use them:
+//   - Portfolio category colours: top of _portfolio.scss (with a darkened set for dark mode).
+//   - Blog series colours (.theme-pink etc.): _blog.scss and series_settings in _config.yml.
+//   - Fun-fact circle colours: _data/funfacts.yml.
+//   - Code syntax colours: _sass/minima/_syntax-highlighting.scss (has its own dark block).
+//
+// Notes for Ruby Sass (the compiler GitHub Pages uses):
+//   - Sass colour functions (darken, lighten, rgba($c, .5)) cannot read a CSS variable.
+//     Use `color-mix(in srgb, var(--x) 50%, transparent)` instead.
+//   - Do not add a trailing comma after the last entry of a map.
+//   - Quote keys that are also CSS colour names (e.g. gold, tan) or prefix them.
+
+$themes: (
+  light: (
+    // Page backgrounds
+    bg:               #fdfdfd,              // minima $background-color
+    bg-sky:           #e2f0ff,              // home page (.sky-theme, .home-section)
+    header-bg:        #d0e7ff,              // .site-header
+    header-flight-bg: #b1d7ff,              // .frozen-header (home page)
+
+    // Text
+    text:             #2b2b2b,              // body copy
+    text-strong:      #111111,              // headings, nav links, link hover
+    text-muted:       #666666,              // captions, subtitles
+    text-subtle:      #999999,              // placeholders, faint labels
+    text-grey:        #828282,              // post meta, footer, blockquotes, figcaptions
+    text-grey-dark:   #424242,              // site title, mobile menu icon
+
+    // Header and lines
+    nav-underline:    #2a4d69,              // nav link hover underline
+    header-line:      #4a4a4a,              // rule next to section titles (.header-line)
+    rule:             #e8e8e8,              // footer top border, blockquote bar, mobile menu border
+
+    // Links
+    brand:            #2a7ae2,              // default link colour
+    brand-visited:    #1756a9,              // visited links
+
+    // Code blocks and post images (each is mixed with the post's --accent colour)
+    code-bg:          #f8f9fa,              // plain <pre> blocks
+    code-edge:        #eeeeee,              // highlighted code block border
+    polaroid-edge:    #e1e4e6,              // polaroid figure border
+
+    // Tables
+    table-text:       #3f3f3f,
+    table-stripe:     #f7f7f7,              // even rows
+    table-head:       #f0f0f0,
+    table-head-edge:  #dedede,
+    table-head-rule:  #c9c9c9,              // line under the header row
+
+    // Cards and surfaces
+    surface:          #ffffff,              // white cards
+    surface-alt:      #f8fafc,              // footers, secondary panels
+    border:           #e2e8f0,              // card borders
+    ink:              #333333,              // outlined buttons, barcodes, strong borders
+
+    // Paper / ticket look
+    paper:            #fffdf0,              // blog boarding passes
+    paper-alt:        #fdfbf3,              // portfolio timeline tickets
+    paper-hover:      #f9f4dd,              // timeline ticket hover
+    paper-edge:       #b5ac86,              // timeline ticket border
+
+    // Accents
+    link:             #2563eb,
+    stamp-red:        #d32f2f,              // postcard stamps
+    passport-gold:    #a47c03,              // passport border + subtitle
+    route:            #ff4d4d,              // flight path in the header
+
+    // Shared extras
+    text-soft:        #555555,              // fun-fact descriptions
+    text-inverse:     #ffffff,              // text on a filled dark button
+    button-bg:        #111111,              // solid "Get in Touch" button
+    button-hover-bg:  #5a5a5a,
+
+    // Home: passport card
+    passport-bg:          #ffffff,          // right page of the card
+    passport-panel:       #f9f9f9,          // left (photo) page
+    passport-photo-bg:    #f0f0f0,          // behind the headshot
+    passport-fold:        #cccccc,          // dashed line between the pages
+    passport-label:       unquote("#b59229c7"), // "> NAME // SURNAME" labels
+    passport-mrz:         #888888,          // P<CAN<<< code under the photo
+    passport-name:        #222222,
+    passport-bio-bg:      rgba(245, 245, 245, 0.7),
+    stamp-btn-hover:      #003399,          // EXPLORE / ABOUT ME / CONTACT hover text + border
+    stamp-btn-hover-bg:   rgba(0, 51, 153, 0.05),
+    stamp-btn-hover-shadow: rgba(0, 51, 153, 0.2),
+
+    // Home: experience departure board
+    board-text:           #222222,
+    board-subtext:        #555555,
+    board-accent:         #0066cc,          // left bar, dates, typing caret
+    row-bg:               rgba(255, 255, 255, 0.6),
+    row-hover-bg:         rgba(255, 255, 255, 0.6),
+    row-hover-shadow:     0 4px 20px rgba(0, 102, 204, 0.12),
+    logo-box-bg:          #f4f7fb,
+    logo-box-border:      #dce6f6,
+    logo-box-hover-border: #dce6f6,
+    logo-box-hover-shadow: none,
+
+    // Home: project postcards
+    postcard-bg:          #ffffff,          // card + stamp background
+    postcard-edge:        rgba(0, 0, 0, 0.08),
+    postcard-meta:        #777777,          // location + date line
+    postcard-title:       #1a1a1a,
+    postcard-text:        #444444,
+    postcard-link:        #000000,          // "View Itinerary" link + underline
+
+    // Home: fun facts + contact box
+    wavy-line:            #bdbdbd,          // dotted path behind the fun facts
+    contact-bg:           #fafafa,
+    contact-edge:         #eeeeee,
+
+    // Blog: search, filters, sort menu
+    control-ink:          #000000,          // search icon/text, active filter + underline, sort menu frame
+    controls-rule:        #e0e0e0,          // long line under the filter bar
+    menu-hover:           #f5f5f5,          // sort option hover
+    menu-active:          #fcfcfc,          // selected sort option
+    divider:              #eeeeee,          // post header divider on narrow screens
+
+    // Blog: boarding-pass tickets (blog page + home "Logbook")
+    banner-text:          #333333,          // text on the coloured series banner
+    stub-tint:            rgba(0, 0, 0, 0.01), // right-hand stub of the ticket
+    photo-frame-edge:     #c9c9c9,          // dotted frame around the blog thumbnail
+    photo-placeholder-bg: #f3f0e9,
+    photo-placeholder-icon: #aaaaaa,
+    placeholder-bg:       #f5f3ef,          // "Coming soon" card
+    placeholder-edge:     #d5d0c7,
+    placeholder-banner:   #e9e5dc,
+    placeholder-title:    #888888,
+
+    // Portfolio: timeline list
+    timeline-ink:         #464646,          // year labels, dots and vertical line
+    notch:                #ffffff,          // ticket cut-out circles (should match the page background)
+    tab-icon:             #2b2b2b,          // icon on the coloured category tab
+    badge-edge:           #868686,          // skill badge border
+
+    // Portfolio: filter + sort controls
+    control-edge:         #dcdcdc,          // "Filter by category" / sort buttons
+    control-edge-strong:  #b0b0b0,          // button hover border, subway track nodes
+    menu-edge:            #e2e0d8,          // dropdown card border
+    menu-rule:            #e6e4dc,          // line above "Clear all"
+    menu-hover-warm:      #f4f2ea,          // sort option hover
+    menu-active-warm:     #eae7dc,          // selected sort option
+    subway-line:          #ced6d3,          // vertical line in the category dropdown
+    station-edge:         #a3b5af,
+    station-fill:         #f7f6f0,
+    station-text:         #3b5c53,
+    station-text-soft:    #5d756d,          // "Clear all"
+
+    // Portfolio detail + athletics pages (slate palette)
+    detail-heading:       #0f172a,          // page and section titles
+    detail-text:          #1e293b,          // default text, card titles
+    detail-body:          #334155,          // paragraphs and lists
+    detail-body-soft:     #475569,          // secondary paragraphs (athletics)
+    detail-meta:          #64748b,          // dates, locations, small labels
+    detail-faint:         #94a3b8,          // arrows, chevrons
+    detail-rule-soft:     #f1f5f9,          // rows in the athletics lists
+    detail-card-soft:     #fafafa,          // resource link cards
+    link-deep:            #1e3a8a,          // gallery arrows
+    link-ring:            rgba(37, 99, 235, 0.2), // selected thumbnail ring
+    athletics-tag:        #8c9284,
+    athletics-icon:       #5c6254,
+    athletics-icon-bg:    rgba(140, 146, 132, 0.1),
+    athletics-sublabel:   #49515c,
+
+    // Effects
+    hairline:         rgba(0, 0, 0, 0.1),   // dashed perforations, faint dividers
+    hairline-soft:    rgba(0, 0, 0, 0.08),  // line between ticket title and description
+    hairline-strong:  rgba(0, 0, 0, 0.15),  // dashed flight path on the ticket stub
+    shadow:           rgba(0, 0, 0, 0.05),
+    shadow-strong:    rgba(0, 0, 0, 0.1)    // offset "sticker" shadows (passport, contact box)
+  ),
+
+  dark: (
+    bg:               #182234,
+    bg-sky:           #1b2840,
+    header-bg:        #234a78,
+    header-flight-bg: #1f4370,
+
+    text:             #e4e7ec,
+    text-strong:      #f5f7fa,
+    text-muted:       #9aa6b8,
+    text-subtle:      #6b7789,
+    text-grey:        #8a94a6,
+    text-grey-dark:   #c9d1dc,
+
+    nav-underline:    #a9cdf5,
+    header-line:      #5a6577,
+    rule:             #33425e,
+
+    brand:            #6aa3ff,
+    brand-visited:    #a99cff,
+
+    code-bg:          #1d283b,
+    code-edge:        #33425e,
+    polaroid-edge:    #33425e,
+
+    table-text:       #c9d1dc,
+    table-stripe:     #151c29,
+    table-head:       #243049,
+    table-head-edge:  #33425e,
+    table-head-rule:  #3a4559,
+
+    surface:          #202c42,
+    surface-alt:      #243049,
+    border:           #33425e,
+    ink:              #d6dbe3,
+
+    paper:            #2b3b5b,              // blog boarding passes: same navy as postcard-bg
+    paper-alt:        #2b2921,
+    paper-hover:      #33302a,
+    paper-edge:       #6e6648,
+
+    link:             #7aa7ff,
+    stamp-red:        #ff6b6b,
+    passport-gold:    #cfa645,              // soft antique gold (was #d4a72c)
+    route:            #ff6b6b,
+
+    text-soft:        #b4bfcd,
+    text-inverse:     #0f1420,
+    button-bg:        #f5f7fa,
+    button-hover-bg:  #c9d1dc,
+
+    passport-bg:          #2c3468,          // deep indigo passport (picks up the board periwinkle)
+    passport-panel:       #262d5a,
+    passport-photo-bg:    #212850,
+    passport-fold:        #535da0,
+    passport-label:       rgba(200, 165, 90, 0.85),
+    passport-mrz:         #a3abd6,
+    passport-name:        #f2f4f8,
+    passport-bio-bg:      rgba(255, 255, 255, 0.04),
+    stamp-btn-hover:      #c8a55a,          // passport gold
+    stamp-btn-hover-bg:   rgba(200, 165, 90, 0.1),
+    stamp-btn-hover-shadow: rgba(200, 165, 90, 0.25),
+
+    board-text:           #f0f4f8,
+    board-subtext:        #a0aec0,
+    board-accent:         #9dbbff,          // periwinkle
+    row-bg:               rgba(42, 58, 88, 0.85),
+    row-hover-bg:         rgba(51, 68, 101, 0.9), // row-bg with a faint periwinkle tint
+    row-hover-shadow:     (0 0 10px rgba(157, 187, 255, 0.25), 0 4px 20px rgba(157, 187, 255, 0.12)),
+    logo-box-bg:          #eef2f8,          // kept light so dark logos stay visible
+    logo-box-border:      #33425e,
+    logo-box-hover-border: #9dbbff,
+    logo-box-hover-shadow: 0 0 8px rgba(157, 187, 255, 0.25),
+
+    postcard-bg:          #2b3b5b,          // lighter than the page so the cards stand out
+    postcard-edge:        rgba(255, 255, 255, 0.12),
+    postcard-meta:        #8a94a6,
+    postcard-title:       #f2f4f8,
+    postcard-text:        #b4bfcd,
+    postcard-link:        #f5f7fa,
+
+    wavy-line:            #3a4559,
+    contact-bg:           #2d3e60,          // lighter so the call to action stands out
+    contact-edge:         #44587e,
+
+    control-ink:          #f5f7fa,
+    controls-rule:        #33425e,
+    menu-hover:           #2a3650,
+    menu-active:          #243049,
+    divider:              #33425e,
+
+    banner-text:          #10151f,          // stays dark: banners keep their bright colours
+    stub-tint:            rgba(255, 255, 255, 0.02),
+    photo-frame-edge:     #3a4559,
+    photo-placeholder-bg: #22304a,
+    photo-placeholder-icon: #5a6a8a,
+    placeholder-bg:       #253350,          // "Coming soon" card, a step darker than the real cards
+    placeholder-edge:     #3a4c6e,
+    placeholder-banner:   #30416a,
+    placeholder-title:    #8a94a6,
+
+    timeline-ink:         #8a94a6,
+    notch:                #182234,          // = dark bg
+    tab-icon:             #10151f,          // stays dark: tabs keep their bright colours
+    badge-edge:           #4a5569,
+
+    control-edge:         #33425e,
+    control-edge-strong:  #4a5569,
+    menu-edge:            #33425e,
+    menu-rule:            #33425e,
+    menu-hover-warm:      #1f2838,
+    menu-active-warm:     #26304a,
+    subway-line:          #3a4559,
+    station-edge:         #5d6f69,
+    station-fill:         #243049,
+    station-text:         #a9c4bb,
+    station-text-soft:    #8fa89f,
+
+    detail-heading:       #f2f4f8,
+    detail-text:          #e4e7ec,
+    detail-body:          #c3ccd8,
+    detail-body-soft:     #a9b4c3,
+    detail-meta:          #8a94a6,
+    detail-faint:         #6b7789,
+    detail-rule-soft:     #1f2838,
+    detail-card-soft:     #243049,
+    link-deep:            #9dbbff,
+    link-ring:            rgba(122, 167, 255, 0.3),
+    athletics-tag:        #6b7363,
+    athletics-icon:       #b9c0ae,
+    athletics-icon-bg:    rgba(185, 192, 174, 0.12),
+    athletics-sublabel:   #9aa3b0,
+
+    hairline:         rgba(255, 255, 255, 0.12),
+    hairline-soft:    rgba(255, 255, 255, 0.08),
+    hairline-strong:  rgba(255, 255, 255, 0.2),
+    shadow:           rgba(0, 0, 0, 0.4),
+    shadow-strong:    rgba(0, 0, 0, 0.35)
+  )
+);
+
+@mixin emit-theme($name) {
+  @each $key, $value in map-get($themes, $name) {
+    --#{$key}: #{$value};
+  }
+}
+
+:root {
+  @include emit-theme(light);
+}
+
+[data-theme="dark"] {
+  @include emit-theme(dark);
+  color-scheme: dark; // dark scrollbars and native form controls
+}
+
+
+// THEME TOGGLE BUTTON ---------------------------------------------------------------------------
+// Markup: _includes/theme-toggle.html. Behaviour: assets/js/theme.js.
+
+// Colours for the switch itself. Light mode = day sky with a sun; dark mode = night sky with a moon.
+$tt-day-track:    #7cc0f5;
+$tt-day-edge:     rgba(0, 0, 0, 0.12);
+$tt-sun:          #ffc83d;
+$tt-night-track:  #0f1a2e;
+$tt-night-edge:   #3a4c6e;
+$tt-moon:         #e8e4d4;
+$tt-star:         #e4e7ec;
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  vertical-align: middle;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-strong);
+    outline-offset: 3px;
+  }
+
+  // The pill
+  .tt-track {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 24px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    border: 1px solid $tt-day-edge;
+    background: $tt-day-track;
+    overflow: hidden;
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.2s ease;
+  }
+
+  &:hover .tt-track {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-strong) 12%, transparent);
+  }
+
+  // Cloud (day, right side) and stars (night, left side)
+  .tt-cloud,
+  .tt-stars {
+    position: absolute;
+    display: block;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .tt-cloud {
+    right: 5px;
+    top: 6.5px;
+    width: 15px;
+    height: 9px;
+    fill: #ffffff;
+  }
+
+  .tt-stars {
+    left: 6px;
+    top: 5px;
+    width: 15px;
+    height: 11px;
+    fill: $tt-star;
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  // The knob: a sun on the left. In dark mode it slides right and a circle in the track colour
+  // moves over its top-right to carve a crescent moon.
+  .tt-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $tt-sun;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.35s ease,
+                box-shadow 0.35s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      right: -4px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: $tt-night-track;
+      transform: translate(10px, -10px);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  // Mobile: sits just left of the hamburger menu
+  @include media-query($on-palm) {
+    position: absolute;
+    top: 16px;
+    right: $spacing-unit / 2 + 48px; // hamburger box (38px) + 10px gap
+    margin-left: 0;
+    z-index: 1000; // just below the nav (1001) so an open menu covers it
+  }
+}
+
+[data-theme="dark"] .theme-toggle {
+  .tt-track {
+    background: $tt-night-track;
+    border-color: $tt-night-edge;
+  }
+
+  .tt-cloud {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .tt-stars {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  .tt-knob {
+    transform: translateX(24px); // 46px inside width - 16px knob - 3px gap each side
+    background: $tt-moon;
+    box-shadow: none;
+
+    &::after {
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    .tt-track,
+    .tt-cloud,
+    .tt-stars,
+    .tt-knob,
+    .tt-knob::after {
+      transition: none;
+    }
+  }
+}
