@@ -19,6 +19,16 @@
 # Link: To future project/blog post
 # Featured: T/F to be shown on main page
 
+- slug: engineerscanada
+  year: 2026
+  category: "ACHIEVEMENTS"
+  title: "Engineers Canada Leadership Scholarship"
+  company: "Engineers Canada"
+  date_range: "Dec 2026"
+  sort_date: 2026-12-15
+  skills: []
+  featured: false
+
 - slug: gtf26
   year: 2026
   category: "PUBLIC-SPEAKING"
