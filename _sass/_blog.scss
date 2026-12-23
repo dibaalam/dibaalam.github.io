@@ -317,7 +317,25 @@
   box-shadow: 8px 8px 0px var(--shadow);
   min-width: 0;
   min-height: 0;
-  transition: transform 0.2s ease;
+  // Hover: the ticket lifts up and to the left while its offset shadow grows, like a sticker
+  // being peeled off the page (blog page and the home page Logbook). Keyboard focus matches.
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover,
+  &:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0px var(--shadow-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
 
   &, &:hover, &:visited, &:active {
     text-decoration: none;

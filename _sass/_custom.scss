@@ -336,8 +336,10 @@ body.sky-theme {
     background: var(--placeholder-bg);
     border: 2px dashed var(--placeholder-edge);
     box-shadow: none;
-    &:hover {
+    &:hover,
+    &:focus-visible {
       transform: none;
+      box-shadow: none; // the "Coming soon" card stays flat
       background: var(--placeholder-bg);
     }
   }
