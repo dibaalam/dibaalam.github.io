@@ -2,7 +2,7 @@
 import { feature } from 'topojson-client';
 import { geoArea, geoAzimuthalEqualArea, geoCircle, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
-import { isVisit, legsOf } from './shared.js';
+import { isPlace, isVisit, legsOf } from './shared.js';
 import { sizeLabels, zoomable } from './svgmap.js';
 
 const W = 640;
@@ -18,7 +18,7 @@ export async function startCountry(section, stage, tools, { features, data, redu
   const around = [...features.filter((f) => f.id !== code && !beside.some((b) => b.id === f.id)), ...beside];
   const items = new Map([...document.querySelectorAll('[data-region]')].map((li) => [li.dataset.region, li]));
   const home = data.countries[code];
-  const inside = (stop) => stop.country === code && isVisit(stop);
+  const inside = (stop) => stop.country === code && isPlace(stop) && isVisit(stop);
   const myHome = data.home?.country === code ? data.home : null;
   const allStops = [...data.trips.flatMap((t) => t.stops).filter(inside), ...(myHome ? [myHome] : [])];
 

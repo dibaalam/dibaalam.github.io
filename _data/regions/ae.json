@@ -1,0 +1,52 @@
+{
+ "regions": [
+  {
+   "id": "emirate-of-abu-dhabi",
+   "name": "Emirate of Abu Dhabi"
+  },
+  {
+   "id": "emirate-of-ajman",
+   "name": "Emirate of Ajman"
+  },
+  {
+   "id": "emirate-of-dubai",
+   "name": "Emirate of Dubai"
+  },
+  {
+   "id": "emirate-of-fujairah",
+   "name": "Emirate of Fujairah"
+  },
+  {
+   "id": "emirate-of-ras-al-khaimah",
+   "name": "Emirate of Ras Al Khaimah"
+  },
+  {
+   "id": "emirate-of-sharjah",
+   "name": "Emirate of Sharjah"
+  },
+  {
+   "id": "emirate-of-umm-al-quwain",
+   "name": "Emirate of Umm Al Quwain"
+  },
+  {
+   "id": "fujairah",
+   "name": "Fujairah"
+  },
+  {
+   "id": "sayh-mudayrah",
+   "name": "Sayh Mudayrah"
+  }
+ ],
+ "places": {
+  "Dubai": "emirate-of-dubai"
+ },
+ "checked": [
+  [
+   "Dubai",
+   [
+    55.27,
+    25.2
+   ]
+  ]
+ ]
+}

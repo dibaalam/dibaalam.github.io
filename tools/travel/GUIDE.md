@@ -76,13 +76,27 @@ Each stop has:
 | `place` | The city. Spell it the same way in every trip, or it counts as two cities |
 | `country` | The two-letter code, in quotes. Look it up in `_data/countries.yml` or `_data/territories.yml` |
 | `lat`, `lng` | The coordinates. In Google Maps, right-click the city: the first number is `lat`, the second is `lng`. Two decimals is plenty |
-| `by` | How you got there: `flight`, `train`, `bus`, `car`, `ferry` or `cruise`. Every stop needs this except the first |
+| `by` | How you got there: `flight`, `train`, `bus`, `car`, `ferry` or `cruise`. Write `unknown` if you know the order but not the transport: the map draws a thin line. Leave it out if you don't know the order: no line is drawn |
+| `ship` | Optional. For a trip with more than one sailing: the ship you boarded at this stop, in quotes. The stops are then listed under each ship |
+| `side: true` | Optional. For a day trip, such as a bus tour from a cruise port. List it after the stop it set out from. The route carries on from that stop |
+| `city: false` | Optional. For a sight or area that isn't a city, such as Delos: it gets a pin, but isn't counted as a city |
 | `visit: false` | Optional. For a layover: the stop is drawn on the map but not counted |
 | `via` | Optional. Extra points that bend the line, so a cruise or ferry stays on water: `via: [[41.6, 3.6], [42.8, 4.9]]`. Each is `[lat, lng]` |
+
+If you only remember the country, write just that: `- { country: "JP" }`. The country counts and gets its page, with no pin or line until you add the cities.
 
 To keep an unfinished trip off the site, add the line `draft: true`. The file can still be read in the repo if the repo is public.
 
 Leave home out of your trips and start with the first place you visited. Home is set once in `_data/home.yml`: it gets a pin on the maps, and its city, region and country always count.
+
+What gets a pin: a real town gets one and counts as a city. A well-known sight away from any town gets one with `city: false`. A small place close to a bigger stop goes under `activities:` instead.
+
+To remember smaller things you did, add them above `stops:`. They show under the stops when the trip is chosen, with no pin:
+
+```yaml
+activities:
+  - "Whale watching by boat from Auke Bay, Juneau"
+```
 
 ## Add a landmark
 

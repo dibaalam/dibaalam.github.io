@@ -54,9 +54,33 @@
   }
  ],
  "places": {
+  "Vancouver": "british-columbia",
+  "Yukon": "yukon",
+  "Montreal": "quebec",
   "Toronto": "ontario"
  },
  "checked": [
+  [
+   "Vancouver",
+   [
+    -123.12,
+    49.28
+   ]
+  ],
+  [
+   "Yukon",
+   [
+    -134.71,
+    60.17
+   ]
+  ],
+  [
+   "Montreal",
+   [
+    -73.57,
+    45.5
+   ]
+  ],
   [
    "Toronto",
    [

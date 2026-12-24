@@ -189,16 +189,6 @@
    "name": "Yamanashi"
   }
  ],
- "places": {
-  "Tokyo": "tokyo"
- },
- "checked": [
-  [
-   "Tokyo",
-   [
-    139.69,
-    35.68
-   ]
-  ]
- ]
+ "places": {},
+ "checked": []
 }

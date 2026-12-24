@@ -54,38 +54,30 @@
   }
  ],
  "places": {
-  "Paris": "ile-de-france",
-  "Lyon": "auvergne-rhone-alpes",
   "Marseille": "provence-alpes-cote-d-azur",
-  "Calais": "hauts-de-france"
+  "Cannes": "provence-alpes-cote-d-azur",
+  "Nice": "provence-alpes-cote-d-azur"
  },
  "checked": [
   [
-   "Paris",
-   [
-    2.35,
-    48.86
-   ]
-  ],
-  [
-   "Lyon",
-   [
-    4.84,
-    45.76
-   ]
-  ],
-  [
    "Marseille",
    [
-    5.35,
+    5.37,
     43.3
    ]
   ],
   [
-   "Calais",
+   "Cannes",
    [
-    1.86,
-    50.95
+    7.02,
+    43.55
+   ]
+  ],
+  [
+   "Nice",
+   [
+    7.27,
+    43.7
    ]
   ]
  ]

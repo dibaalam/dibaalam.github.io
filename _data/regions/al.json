@@ -1,0 +1,72 @@
+{
+ "regions": [
+  {
+   "id": "berat",
+   "name": "Berat"
+  },
+  {
+   "id": "diber",
+   "name": "Dibër"
+  },
+  {
+   "id": "durres",
+   "name": "Durrës"
+  },
+  {
+   "id": "elbasan",
+   "name": "Elbasan"
+  },
+  {
+   "id": "fier",
+   "name": "Fier"
+  },
+  {
+   "id": "gjirokaster",
+   "name": "Gjirokastër"
+  },
+  {
+   "id": "korce",
+   "name": "Korçë"
+  },
+  {
+   "id": "kukes",
+   "name": "Kukës"
+  },
+  {
+   "id": "lezhe",
+   "name": "Lezhë"
+  },
+  {
+   "id": "shkoder",
+   "name": "Shkodër"
+  },
+  {
+   "id": "tirana",
+   "name": "Tirana"
+  },
+  {
+   "id": "vlore",
+   "name": "Vlorë"
+  }
+ ],
+ "places": {
+  "Sarandë": "vlore",
+  "Butrint": "vlore"
+ },
+ "checked": [
+  [
+   "Sarandë",
+   [
+    20.01,
+    39.87
+   ]
+  ],
+  [
+   "Butrint",
+   [
+    20.02,
+    39.75
+   ]
+  ]
+ ]
+}

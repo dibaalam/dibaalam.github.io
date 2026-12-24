@@ -90,7 +90,7 @@ hide_footer: true
         <li data-trip="{{ trip.id }}"><a class="travel-ticket" href="{{ '/travel/trips/' | relative_url }}?trip={{ trip.id }}">
           <span class="travel-ticket-date">{% include travel/dates.html trip=trip %}</span>
           <span class="travel-ticket-title">{{ trip.title | escape }}</span>
-          <span class="travel-ticket-places">{% assign first_place = true %}{% for stop in trip.stops %}{% if stop.country == code and stop.visit != false %}{% unless first_place %}, {% endunless %}{{ stop.place | escape }}{% assign first_place = false %}{% endif %}{% endfor %}</span>
+          <span class="travel-ticket-places">{% assign trip_places = "" | split: "" %}{% for stop in trip.stops %}{% if stop.place and stop.country == code and stop.visit != false %}{% assign trip_places = trip_places | push: stop.place %}{% endif %}{% endfor %}{{ trip_places | uniq | join: ", " | escape }}</span>
         </a></li>
         {% else %}
         <li>No trips logged here yet.</li>

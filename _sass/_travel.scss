@@ -163,6 +163,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   &.is-bus { stroke-dasharray: 6 4; }
   &.is-ferry { stroke-dasharray: 10 4 2 4; }
   &.is-cruise { stroke-dasharray: 14 4 2 4 2 4; }
+  &.is-unknown { stroke-width: 1.2; }
 }
 
 .travel-tip {
@@ -419,10 +420,13 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   font-size: 0.9rem;
   span { color: var(--text-muted); }
   li:not(:last-child)::after { content: "→"; margin: 0 0.45rem; color: var(--text-muted); }
+  li.is-loose:not(:last-child)::after { content: "·"; } // the way to the next stop, or the order, is not known
 }
-// The stops show once a trip is chosen. Without scripts, or if the map fails, nothing can be chosen, so they all show.
+.travel .travel-ship { margin: 0.8rem 0 -0.3rem 1rem; font-size: 0.9rem; font-weight: 700; color: var(--text-strong); }
+.travel .travel-activities { margin: 0.6rem 0 0 1rem; font-size: 0.9rem; color: var(--text-muted); }
+// The stops and activities show once a trip is chosen. Without scripts, or if the map fails, nothing can be chosen, so they all show.
 @media (scripting: enabled) {
-  .travel-split:not(:has(.is-failed)) .travel-trip:not(.is-selected) .travel-stops { display: none; }
+  .travel-split:not(:has(.is-failed)) .travel-trip:not(.is-selected) :is(.travel-ship, .travel-stops, .travel-activities) { display: none; }
 }
 
 // Country pages ---------------------------------------------------------------------------------

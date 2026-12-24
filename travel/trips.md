@@ -46,9 +46,35 @@ hide_footer: true
             </button>
             {% include travel/flags.html trip=trip link=true %}
           </div>
+          {%- comment -%} "ship" on a stop means a sailing starts there, and each sailing gets its own list {%- endcomment %}
+          {% if trip.stops.first.ship %}<p class="travel-ship">{{ trip.stops.first.ship | escape }}</p>{% endif %}
           <ol class="travel-stops">
-            {% for stop in trip.stops %}<li>{{ stop.place | escape }}{% if stop.by %} <span>by {{ stop.by }}</span>{% endif %}{% if stop.visit == false %} <span>(not counted)</span>{% endif %}</li>{% endfor %}
+            {%- comment -%} Day trips ("side: true") go in brackets after the stop they set out from {%- endcomment -%}
+            {% for stop in trip.stops %}{% if stop.side %}{% continue %}{% endif -%}
+            {%- assign stop_info = site.data.countries[stop.country] | default: site.data.territories[stop.country] -%}
+            {%- assign rest = forloop.index -%}
+            {%- assign next_stop = nil -%}
+            {%- assign side_by = "" -%}
+            {%- capture sides -%}
+              {%- for side in trip.stops offset: rest -%}
+                {%- unless side.side -%}{%- assign next_stop = side -%}{%- break -%}{%- endunless -%}
+                {%- if side_by == side.by %}, {% else -%}
+                  {%- if side_by != "" %}; {% endif -%}
+                  {%- if side.by and side.by != "unknown" %}{{ side.by }} to {% endif -%}
+                  {%- assign side_by = side.by -%}
+                {%- endif -%}
+                {{ side.place | escape }}
+              {%- endfor -%}
+            {%- endcapture -%}
+            <li{% unless next_stop.by %} class="is-loose"{% endunless %}>{{ stop.place | default: stop_info.name | escape }}{% if stop.by and stop.by != "unknown" %} <span>by {{ stop.by }}</span>{% endif %}{% if sides != "" %} <span>({{ sides }})</span>{% endif %}{% if stop.visit == false %} <span>(not counted)</span>{% endif %}</li>
+            {%- if stop.ship and rest > 1 %}
           </ol>
+          <p class="travel-ship">{{ stop.ship | escape }}</p>
+          <ol class="travel-stops">
+            <li{% unless next_stop.by %} class="is-loose"{% endunless %}>{{ stop.place | escape }}</li>
+            {%- endif %}{% endfor %}
+          </ol>
+          {% if trip.activities.size > 0 %}<p class="travel-activities"><strong>Activities:</strong> {{ trip.activities | join: "; " | escape }}</p>{% endif %}
         </li>
         {% endif %}{% endfor %}
       </ul>

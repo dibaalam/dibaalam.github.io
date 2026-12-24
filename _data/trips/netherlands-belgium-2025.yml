@@ -1,0 +1,13 @@
+# To add: more cities in the Netherlands, before and after Belgium; the order of the Belgian cities; transport
+id: netherlands-belgium-2025
+title: "Netherlands, Germany and Belgium"
+start: 2025-05
+end: 2025-05
+stops:
+  - { place: Amsterdam, country: "NL", lat: 52.37, lng: 4.9 }
+  - { place: Cologne, country: "DE", lat: 50.94, lng: 6.96, by: unknown }
+  - { place: Antwerp, country: "BE", lat: 51.22, lng: 4.4 }
+  - { place: Brussels, country: "BE", lat: 50.85, lng: 4.35 }
+  - { place: Bruges, country: "BE", lat: 51.21, lng: 3.22 }
+  - { place: Leiden, country: "NL", lat: 52.16, lng: 4.49 }
+  - { place: Amsterdam, country: "NL", lat: 52.37, lng: 4.9, by: unknown }

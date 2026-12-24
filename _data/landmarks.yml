@@ -22,6 +22,24 @@
 - { id: st-basils-cathedral, name: "St. Basil's Cathedral", country: "RU", unesco: true }
 - { id: tower-bridge, name: "Tower Bridge", country: "GB" }
 - { id: matterhorn, name: "Matterhorn", country: "CH" }
+- { id: rialto-bridge, name: "Rialto Bridge", country: "IT", unesco: true }
+- { id: st-marks-basilica, name: "St. Mark's Basilica", country: "IT", unesco: true }
+- { id: piazza-san-marco, name: "Piazza San Marco", country: "IT", unesco: true }
+- { id: cinque-terre, name: "Cinque Terre", country: "IT", unesco: true }
+- { id: florence-cathedral, name: "Florence Cathedral", country: "IT", unesco: true }
+- { id: pompeii, name: "Pompeii", country: "IT", unesco: true }
+- { id: amalfi-coast, name: "Amalfi Coast", country: "IT", unesco: true }
+- { id: grotte-di-castellana, name: "Grotte di Castellana", country: "IT" }
+- { id: sistine-chapel, name: "Sistine Chapel", country: "VA", unesco: true }
+- { id: st-peters-basilica, name: "St. Peter's Basilica", country: "VA", unesco: true }
+- { id: park-guell, name: "Park Güell", country: "ES", unesco: true }
+- { id: casa-batllo, name: "Casa Batlló", country: "ES", unesco: true }
+- { id: barcelona-cathedral, name: "Barcelona Cathedral", country: "ES" }
+- { id: montserrat, name: "Montserrat", country: "ES" }
+- { id: temple-of-hera, name: "Temple of Hera, Olympia", country: "GR", unesco: true }
+- { id: delos, name: "Delos", country: "GR", unesco: true }
+- { id: butrint, name: "Butrint", country: "AL", unesco: true }
+- { id: dubrovnik-old-town, name: "Dubrovnik Old Town", country: "HR", unesco: true }
 
 # Asia
 - { id: mount-fuji, name: "Mount Fuji", country: "JP", unesco: true }
@@ -50,6 +68,7 @@
 - { id: great-blue-hole, name: "Great Blue Hole", country: "BZ", unesco: true }
 - { id: golden-gate-bridge, name: "Golden Gate Bridge", country: "US" }
 - { id: empire-state-building, name: "Empire State Building", country: "US" }
+- { id: tracy-arm-fjord, name: "Tracy Arm Fjord", country: "US" }
 
 # Africa
 - { id: pyramids-of-giza, name: "Pyramids of Giza", country: "EG", unesco: true }

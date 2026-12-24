@@ -78,14 +78,38 @@
   }
  ],
  "places": {
-  "Barcelona": "catalonia"
+  "Barcelona": "catalonia",
+  "Palma de Mallorca": "balearic-islands",
+  "Montserrat": "catalonia",
+  "Ibiza": "balearic-islands"
  },
  "checked": [
   [
    "Barcelona",
    [
     2.17,
-    41.35
+    41.39
+   ]
+  ],
+  [
+   "Palma de Mallorca",
+   [
+    2.65,
+    39.57
+   ]
+  ],
+  [
+   "Montserrat",
+   [
+    1.84,
+    41.59
+   ]
+  ],
+  [
+   "Ibiza",
+   [
+    1.43,
+    38.91
    ]
   ]
  ]

@@ -1,0 +1,80 @@
+{
+ "regions": [
+  {
+   "id": "baden-wurttemberg",
+   "name": "Baden-Württemberg"
+  },
+  {
+   "id": "bavaria",
+   "name": "Bavaria"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin"
+  },
+  {
+   "id": "brandenburg",
+   "name": "Brandenburg"
+  },
+  {
+   "id": "free-hanseatic-bremen",
+   "name": "Free Hanseatic Bremen"
+  },
+  {
+   "id": "hamburg",
+   "name": "Hamburg"
+  },
+  {
+   "id": "hesse",
+   "name": "Hesse"
+  },
+  {
+   "id": "lower-saxony",
+   "name": "Lower Saxony"
+  },
+  {
+   "id": "mecklenburg-western-pomerania",
+   "name": "Mecklenburg-Western Pomerania"
+  },
+  {
+   "id": "north-rhine-westphalia",
+   "name": "North Rhine-Westphalia"
+  },
+  {
+   "id": "rhineland-palatinate",
+   "name": "Rhineland-Palatinate"
+  },
+  {
+   "id": "saarland",
+   "name": "Saarland"
+  },
+  {
+   "id": "saxony",
+   "name": "Saxony"
+  },
+  {
+   "id": "saxony-anhalt",
+   "name": "Saxony-Anhalt"
+  },
+  {
+   "id": "schleswig-holstein",
+   "name": "Schleswig-Holstein"
+  },
+  {
+   "id": "thuringia",
+   "name": "Thuringia"
+  }
+ ],
+ "places": {
+  "Cologne": "north-rhine-westphalia"
+ },
+ "checked": [
+  [
+   "Cologne",
+   [
+    6.96,
+    50.94
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "regions": [
+  {
+   "id": "busan",
+   "name": "Busan"
+  },
+  {
+   "id": "daegu",
+   "name": "Daegu"
+  },
+  {
+   "id": "daejeon",
+   "name": "Daejeon"
+  },
+  {
+   "id": "gangwon",
+   "name": "Gangwon"
+  },
+  {
+   "id": "gwangju",
+   "name": "Gwangju"
+  },
+  {
+   "id": "gyeonggi",
+   "name": "Gyeonggi"
+  },
+  {
+   "id": "incheon",
+   "name": "Incheon"
+  },
+  {
+   "id": "jeju",
+   "name": "Jeju"
+  },
+  {
+   "id": "north-chungcheong",
+   "name": "North Chungcheong"
+  },
+  {
+   "id": "north-gyeongsang",
+   "name": "North Gyeongsang"
+  },
+  {
+   "id": "north-jeolla",
+   "name": "North Jeolla"
+  },
+  {
+   "id": "sejong",
+   "name": "Sejong"
+  },
+  {
+   "id": "seoul",
+   "name": "Seoul"
+  },
+  {
+   "id": "south-chungcheong",
+   "name": "South Chungcheong"
+  },
+  {
+   "id": "south-gyeongsang",
+   "name": "South Gyeongsang"
+  },
+  {
+   "id": "south-jeolla",
+   "name": "South Jeolla"
+  },
+  {
+   "id": "ulsan",
+   "name": "Ulsan"
+  }
+ ],
+ "places": {},
+ "checked": []
+}

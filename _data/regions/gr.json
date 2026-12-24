@@ -1,0 +1,112 @@
+{
+ "regions": [
+  {
+   "id": "attica",
+   "name": "Attica"
+  },
+  {
+   "id": "central-greece",
+   "name": "Central Greece"
+  },
+  {
+   "id": "centre-macedonia",
+   "name": "Centre Macedonia"
+  },
+  {
+   "id": "crete",
+   "name": "Crete"
+  },
+  {
+   "id": "east-macedonia-and-thrace",
+   "name": "East Macedonia and Thrace"
+  },
+  {
+   "id": "epirus",
+   "name": "Epirus"
+  },
+  {
+   "id": "ionian-islands",
+   "name": "Ionian Islands"
+  },
+  {
+   "id": "mount-athos",
+   "name": "Mount Athos"
+  },
+  {
+   "id": "north-aegean",
+   "name": "North Aegean"
+  },
+  {
+   "id": "peloponnese",
+   "name": "Peloponnese"
+  },
+  {
+   "id": "south-aegean",
+   "name": "South Aegean"
+  },
+  {
+   "id": "thessalia",
+   "name": "Thessalia"
+  },
+  {
+   "id": "west-greece",
+   "name": "West Greece"
+  },
+  {
+   "id": "west-macedonia",
+   "name": "West Macedonia"
+  }
+ ],
+ "places": {
+  "Katakolon": "west-greece",
+  "Olympia": "west-greece",
+  "Mykonos": "south-aegean",
+  "Delos": "south-aegean",
+  "Piraeus": "attica",
+  "Athens": "attica"
+ },
+ "checked": [
+  [
+   "Katakolon",
+   [
+    21.32,
+    37.65
+   ]
+  ],
+  [
+   "Olympia",
+   [
+    21.63,
+    37.64
+   ]
+  ],
+  [
+   "Mykonos",
+   [
+    25.33,
+    37.45
+   ]
+  ],
+  [
+   "Delos",
+   [
+    25.27,
+    37.4
+   ]
+  ],
+  [
+   "Piraeus",
+   [
+    23.64,
+    37.94
+   ]
+  ],
+  [
+   "Athens",
+   [
+    23.73,
+    37.98
+   ]
+  ]
+ ]
+}

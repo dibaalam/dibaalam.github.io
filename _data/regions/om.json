@@ -1,0 +1,60 @@
+{
+ "regions": [
+  {
+   "id": "ad-dakhiliyah",
+   "name": "Ad Dakhiliyah"
+  },
+  {
+   "id": "ad-dhahirah",
+   "name": "Ad Dhahirah"
+  },
+  {
+   "id": "al-batinah-north",
+   "name": "Al Batinah North"
+  },
+  {
+   "id": "al-batinah-south",
+   "name": "Al Batinah South"
+  },
+  {
+   "id": "al-buraimi",
+   "name": "Al Buraimi"
+  },
+  {
+   "id": "al-wusta",
+   "name": "Al Wusta"
+  },
+  {
+   "id": "ash-sharqiyah",
+   "name": "Ash Sharqiyah"
+  },
+  {
+   "id": "ash-sharqiyah-north",
+   "name": "Ash Sharqiyah North"
+  },
+  {
+   "id": "dhofar",
+   "name": "Dhofar"
+  },
+  {
+   "id": "musandam",
+   "name": "Musandam"
+  },
+  {
+   "id": "muscat",
+   "name": "Muscat"
+  }
+ ],
+ "places": {
+  "Musandam": "musandam"
+ },
+ "checked": [
+  [
+   "Musandam",
+   [
+    56.25,
+    26.18
+   ]
+  ]
+ ]
+}

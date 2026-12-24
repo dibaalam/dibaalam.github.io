@@ -1,0 +1,72 @@
+{
+ "regions": [
+  {
+   "id": "drenthe",
+   "name": "Drenthe"
+  },
+  {
+   "id": "flevoland",
+   "name": "Flevoland"
+  },
+  {
+   "id": "friesland",
+   "name": "Friesland"
+  },
+  {
+   "id": "gelderland",
+   "name": "Gelderland"
+  },
+  {
+   "id": "groningen",
+   "name": "Groningen"
+  },
+  {
+   "id": "limburg",
+   "name": "Limburg"
+  },
+  {
+   "id": "north-brabant",
+   "name": "North Brabant"
+  },
+  {
+   "id": "north-holland",
+   "name": "North Holland"
+  },
+  {
+   "id": "overijssel",
+   "name": "Overijssel"
+  },
+  {
+   "id": "south-holland",
+   "name": "South Holland"
+  },
+  {
+   "id": "utrecht",
+   "name": "Utrecht"
+  },
+  {
+   "id": "zeeland",
+   "name": "Zeeland"
+  }
+ ],
+ "places": {
+  "Amsterdam": "north-holland",
+  "Leiden": "south-holland"
+ },
+ "checked": [
+  [
+   "Amsterdam",
+   [
+    4.9,
+    52.37
+   ]
+  ],
+  [
+   "Leiden",
+   [
+    4.49,
+    52.16
+   ]
+  ]
+ ]
+}

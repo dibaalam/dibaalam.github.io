@@ -3,7 +3,7 @@ import { geoArea, geoBounds, geoCircle, geoContains } from 'd3-geo';
 export const TINY = 4.7e-4; // steradians, about 19,000 square km (Fiji): smaller countries also get a dot
 
 // Same patterns as .route-line in _sass/_travel.scss
-export const DASH = { flight: [2, 5], train: [12, 4], bus: [6, 4], car: [], ferry: [10, 4, 2, 4], cruise: [14, 4, 2, 4, 2, 4] };
+export const DASH = { flight: [2, 5], train: [12, 4], bus: [6, 4], car: [], ferry: [10, 4, 2, 4], cruise: [14, 4, 2, 4, 2, 4], unknown: [] };
 
 export function colours() {
   const css = getComputedStyle(document.documentElement);
@@ -17,13 +17,18 @@ window.addEventListener('scroll', () => { scrolledAt = performance.now(); }, { p
 export const pageIsScrolling = () => performance.now() - scrolledAt < 250;
 
 export const isVisit = (stop) => stop.visit !== false;
+// A stop can be just a country, until its cities are known. It has no pin and no line.
+export const isPlace = (stop) => !!stop.place;
 
-// One leg per pair of stops. Points are [lng, lat], the order D3 expects.
+// One leg per pair of stops. A day trip ("side: true") goes out from the stop before it, and the route then carries on
+// from that stop. Points are [lng, lat], the order D3 expects.
 export function legsOf(trip) {
   const legs = [];
-  (trip.stops || []).forEach((stop, i, stops) => {
-    if (!i || !stop.by) return;
-    const from = stops[i - 1];
+  let base = null; // the last stop that was not a day trip
+  (trip.stops || []).forEach((stop) => {
+    const from = base;
+    if (!stop.side) base = stop;
+    if (!from || !stop.by || !isPlace(from) || !isPlace(stop)) return;
     const via = (stop.via || []).map(([lat, lng]) => [lng, lat]);
     legs.push({
       by: stop.by,
@@ -39,7 +44,7 @@ export function pinsOf(trips, includeLayovers) {
   const pins = new Map();
   for (const trip of trips) {
     for (const stop of trip.stops || []) {
-      if (isVisit(stop) || includeLayovers) pins.set(`${stop.country}|${stop.place}`, stop);
+      if (isPlace(stop) && (isVisit(stop) || includeLayovers)) pins.set(`${stop.country}|${stop.place}`, stop);
     }
   }
   return [...pins.values()];

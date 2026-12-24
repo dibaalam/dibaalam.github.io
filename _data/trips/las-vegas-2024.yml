@@ -1,0 +1,6 @@
+id: las-vegas-2024
+title: "Las Vegas"
+start: 2024-01
+end: 2024-01
+stops:
+  - { place: Las Vegas, country: "US", lat: 36.17, lng: -115.14 }

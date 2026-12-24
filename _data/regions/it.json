@@ -82,16 +82,67 @@
   }
  ],
  "places": {
-  "Milan": "lombardy",
+  "Venice": "veneto",
+  "Bari": "apulia",
+  "Polignano a Mare": "apulia",
+  "La Spezia": "liguria",
+  "Monterosso": "liguria",
+  "Civitavecchia": "lazio",
   "Rome": "lazio",
-  "Naples": "campania"
+  "Naples": "campania",
+  "Amalfi Coast": "campania",
+  "Pompeii": "campania",
+  "Livorno": "tuscany",
+  "Florence": "tuscany",
+  "Pisa": "tuscany",
+  "San Gimignano": "tuscany",
+  "Volterra": "tuscany",
+  "Civita di Bagnoregio": "lazio",
+  "Montefiascone": "lazio",
+  "Tuscania": "lazio",
+  "Capri": "campania"
  },
  "checked": [
   [
-   "Milan",
+   "Venice",
    [
-    9.19,
-    45.46
+    12.33,
+    45.44
+   ]
+  ],
+  [
+   "Bari",
+   [
+    16.87,
+    41.13
+   ]
+  ],
+  [
+   "Polignano a Mare",
+   [
+    17.22,
+    41
+   ]
+  ],
+  [
+   "La Spezia",
+   [
+    9.83,
+    44.1
+   ]
+  ],
+  [
+   "Monterosso",
+   [
+    9.65,
+    44.15
+   ]
+  ],
+  [
+   "Civitavecchia",
+   [
+    11.8,
+    42.09
    ]
   ],
   [
@@ -106,6 +157,83 @@
    [
     14.26,
     40.84
+   ]
+  ],
+  [
+   "Amalfi Coast",
+   [
+    14.6,
+    40.63
+   ]
+  ],
+  [
+   "Pompeii",
+   [
+    14.49,
+    40.75
+   ]
+  ],
+  [
+   "Livorno",
+   [
+    10.31,
+    43.55
+   ]
+  ],
+  [
+   "Florence",
+   [
+    11.26,
+    43.77
+   ]
+  ],
+  [
+   "Pisa",
+   [
+    10.4,
+    43.72
+   ]
+  ],
+  [
+   "San Gimignano",
+   [
+    11.04,
+    43.47
+   ]
+  ],
+  [
+   "Volterra",
+   [
+    10.86,
+    43.4
+   ]
+  ],
+  [
+   "Civita di Bagnoregio",
+   [
+    12.11,
+    42.63
+   ]
+  ],
+  [
+   "Montefiascone",
+   [
+    12.04,
+    42.54
+   ]
+  ],
+  [
+   "Tuscania",
+   [
+    11.87,
+    42.42
+   ]
+  ],
+  [
+   "Capri",
+   [
+    14.24,
+    40.55
    ]
   ]
  ]

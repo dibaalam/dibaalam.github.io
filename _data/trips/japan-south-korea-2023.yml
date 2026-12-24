@@ -1,0 +1,8 @@
+# To add: all the cities; transport
+id: japan-south-korea-2023
+title: "Japan and South Korea"
+start: 2023-08
+end: 2023-08
+stops:
+  - { country: "JP" }
+  - { country: "KR", by: unknown }

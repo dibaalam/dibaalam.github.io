@@ -1,0 +1,76 @@
+{
+ "regions": [
+  {
+   "id": "antwerp",
+   "name": "Antwerp"
+  },
+  {
+   "id": "brussels-capital",
+   "name": "Brussels Capital"
+  },
+  {
+   "id": "east-flanders",
+   "name": "East Flanders"
+  },
+  {
+   "id": "flemish-brabant",
+   "name": "Flemish Brabant"
+  },
+  {
+   "id": "hainaut",
+   "name": "Hainaut"
+  },
+  {
+   "id": "liege",
+   "name": "Liège"
+  },
+  {
+   "id": "limburg",
+   "name": "Limburg"
+  },
+  {
+   "id": "luxembourg",
+   "name": "Luxembourg"
+  },
+  {
+   "id": "namur",
+   "name": "Namur"
+  },
+  {
+   "id": "walloon-brabant",
+   "name": "Walloon Brabant"
+  },
+  {
+   "id": "west-flanders",
+   "name": "West Flanders"
+  }
+ ],
+ "places": {
+  "Antwerp": "antwerp",
+  "Brussels": "brussels-capital",
+  "Bruges": "west-flanders"
+ },
+ "checked": [
+  [
+   "Antwerp",
+   [
+    4.4,
+    51.22
+   ]
+  ],
+  [
+   "Brussels",
+   [
+    4.35,
+    50.85
+   ]
+  ],
+  [
+   "Bruges",
+   [
+    3.22,
+    51.21
+   ]
+  ]
+ ]
+}

@@ -5,7 +5,7 @@ import {
   PerspectiveCamera, Raycaster, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import { geoDistance, geoEquirectangular, geoPath } from 'd3-geo';
-import { colours, dot, finder, pageIsScrolling, tinyVisited } from './shared.js';
+import { colours, dot, finder, isPlace, pageIsScrolling, tinyVisited } from './shared.js';
 
 const RAD = Math.PI / 180;
 const FAR = 4; // the globe fills 96% of the stage: keep .travel-orb in step
@@ -201,7 +201,7 @@ export function createGlobe(stage, { features, data, cities, onPick, onHover, re
   let spinning = !reduced;
   let dragging = null;
   let glide = [0, 0];
-  const first = data.trips.flatMap((t) => t.stops || []).find((s) => s.visit !== false);
+  const first = data.trips.flatMap((t) => t.stops || []).find((s) => isPlace(s) && s.visit !== false);
   let view = { lng: first ? first.lng : 0, lat: first ? Math.max(-35, Math.min(35, first.lat)) : 15 };
 
   function turn(dLng, dLat) {

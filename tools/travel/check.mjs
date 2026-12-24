@@ -5,7 +5,7 @@ import { feature } from 'topojson-client';
 import { geoContains, geoDistance } from 'd3-geo';
 import { sync } from './sync.mjs';
 
-const TRANSPORT = ['flight', 'train', 'bus', 'car', 'ferry', 'cruise'];
+const TRANSPORT = ['flight', 'train', 'bus', 'car', 'ferry', 'cruise', 'unknown'];
 const world = JSON.parse(fs.readFileSync('assets/travel/world.json', 'utf8'));
 const shapes = new Map(feature(world, world.objects.countries).features.map((f) => [f.id, f]));
 const countries = yaml.load(fs.readFileSync('_data/countries.yml', 'utf8'));
@@ -46,6 +46,7 @@ for (const file of files) {
   if (!Array.isArray(trip.stops) || !trip.stops.length) { bad('needs at least one stop'); continue; }
   if (trip.landmarks && !Array.isArray(trip.landmarks)) bad('landmarks should be a list, like [eiffel-tower, colosseum]');
   else for (const id of trip.landmarks ?? []) if (!landmarkIds.includes(id)) bad(`landmark "${id}" is not in _data/landmarks.yml`);
+  if (trip.activities && !(Array.isArray(trip.activities) && trip.activities.every((a) => typeof a === 'string'))) bad('activities should be a list of short texts, each in quotes');
   if (trip.ships && !Array.isArray(trip.ships)) bad('ships should be a list, like ["MSC World Europa"]');
   else for (const ship of trip.ships ?? []) if (!allShips.includes(ship)) bad(`ship "${ship}" is not in _data/cruise_lines.yml; check the spelling, or add it there`);
   if (trip.ducks && !Array.isArray(trip.ducks)) bad('ducks should be a list');
@@ -65,10 +66,16 @@ for (const file of files) {
   if (!trip.draft) trips.push(trip);
   trip.stops.forEach((stop, i) => {
     const at = `stop ${i + 1}${stop.place ? ` (${stop.place})` : ''}`;
-    if (!stop.place) bad(`${at} needs a place`);
     if (stop.country === false) return bad(`${at}: write Norway as "NO", with quotes`);
+    if (stop.by && !TRANSPORT.includes(stop.by)) bad(`${at}: "by" should be one of ${TRANSPORT.join(', ')}`);
+    if (stop.ship && !trip.ships?.includes(stop.ship)) bad(`${at}: ship "${stop.ship}" is not in this trip's "ships"`);
+    if (stop.side && (!i || !stop.place)) bad(`${at} is a day trip, so it needs a place, and a stop before it`);
+    if (!stop.place) { // just a country, until its cities are known
+      if (stop.lat !== undefined || stop.lng !== undefined || stop.via) bad(`${at} needs a place`);
+      else if (!places[stop.country]) bad(`${at}: unknown country code "${stop.country}"`);
+      return;
+    }
     if (!(Math.abs(stop.lat) <= 90 && Math.abs(stop.lng) <= 180)) return bad(`${at} needs lat between -90 and 90, and lng between -180 and 180`);
-    if (i && !TRANSPORT.includes(stop.by)) bad(`${at}: "by" should be one of ${TRANSPORT.join(', ')}`);
     for (const p of stop.via || []) if (!(Array.isArray(p) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180)) bad(`${at}: each "via" point should be [lat, lng]`);
     if (!places[stop.country] && !shapes.has(stop.country)) return bad(`${at}: unknown country code "${stop.country}"`);
     if (!places[stop.country] && stop.country !== 'AQ' && stop.visit !== false) warnings.push(`${file}: ${at} is in ${stop.country}, which is not in _data/countries.yml or _data/territories.yml, so it is not counted`);

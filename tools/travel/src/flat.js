@@ -2,7 +2,7 @@
 import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoomIdentity } from 'd3-zoom';
-import { DASH, citiesOf, legsOf, pinsOf, tinyVisited } from './shared.js';
+import { DASH, citiesOf, isPlace, legsOf, pinsOf, tinyVisited } from './shared.js';
 import { sizeLabels, zoomable } from './svgmap.js';
 
 const W = 960;
@@ -50,7 +50,7 @@ export function createFlat(stage, { features, data, trips = data.trips, cities =
       .on('click', (e, d) => onPick(d));
     const lines = root.append('g').attr('class', 'routes').selectAll('g').data(legs).join('g');
     lines.append('path').attr('class', 'route-halo').attr('d', (l) => path(l.line));
-    lines.append('path').attr('class', 'route-line').attr('d', (l) => path(l.line)).attr('stroke-dasharray', (l) => (DASH[l.by] || []).join(' ') || null);
+    lines.append('path').attr('class', (l) => (l.by === 'unknown' ? 'route-line is-unknown' : 'route-line')).attr('d', (l) => path(l.line)).attr('stroke-dasharray', (l) => (DASH[l.by] || []).join(' ') || null);
     root.append('g').selectAll('circle').data(pins).join('circle')
       .attr('class', (p) => (p.visit === false ? 'pin is-layover' : 'pin'))
       .attr('cx', (p) => at([p.lng, p.lat])[0]).attr('cy', (p) => at([p.lng, p.lat])[1])
@@ -75,10 +75,15 @@ export function createFlat(stage, { features, data, trips = data.trips, cities =
     let to = zoomIdentity;
     if (shown.single && shown.trips[0]) {
       const lines = legsOf(shown.trips[0]).map((l) => l.line);
-      const points = { type: 'MultiPoint', coordinates: pinsOf(shown.trips, true).map((p) => [p.lng, p.lat]) };
+      // Without any cities, frame the middles of the countries. With only some, stay further out, as the rest of the trip is elsewhere.
+      const { stops } = shown.trips[0];
+      const pins = pinsOf(shown.trips, true);
+      const middles = stops.map((s) => data.countries[s.country]).filter(Boolean);
+      const points = { type: 'MultiPoint', coordinates: (pins.length ? pins : middles).map((p) => [p.lng, p.lat]) };
+      const closest = stops.every(isPlace) ? 40 : 8;
       const [[x0, y0], [x1, y1]] = path.bounds({ type: 'GeometryCollection', geometries: [points, ...lines] });
       const [[left, top], [right, bottom]] = view.box();
-      const k = Math.min(40, Math.max(1, 0.72 / Math.max((x1 - x0) / (right - left), (y1 - y0) / (bottom - top), 0.01)));
+      const k = Math.min(closest, Math.max(1, 0.72 / Math.max((x1 - x0) / (right - left), (y1 - y0) / (bottom - top), 0.01)));
       to = zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k);
     }
     view.to(to);

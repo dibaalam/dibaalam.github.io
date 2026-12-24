@@ -1,0 +1,8 @@
+# To add: the cities on the bus trip, between Dubai and Oman; the town in Musandam
+id: uae-oman-2024
+title: "UAE and Oman"
+start: 2024-05
+end: 2024-05
+stops:
+  - { place: Dubai, country: "AE", lat: 25.2, lng: 55.27 }
+  - { place: Musandam, country: "OM", lat: 26.18, lng: 56.25, city: false }

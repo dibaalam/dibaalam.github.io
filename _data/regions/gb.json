@@ -50,9 +50,7 @@
   }
  ],
  "places": {
-  "Southampton": "south-east",
-  "Dover": "south-east",
-  "London": "london"
+  "Southampton": "south-east"
  },
  "checked": [
   [
@@ -60,20 +58,6 @@
    [
     -1.412,
     50.896
-   ]
-  ],
-  [
-   "Dover",
-   [
-    1.31,
-    51.13
-   ]
-  ],
-  [
-   "London",
-   [
-    -0.13,
-    51.51
    ]
   ]
  ]

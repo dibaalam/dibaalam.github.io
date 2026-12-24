@@ -28,8 +28,11 @@
         {%- assign travel_countries = travel_countries | push: stop.country -%}
       {%- endif -%}
       {%- assign travel_continents = travel_continents | push: stop_info.continent -%}
-      {%- assign stop_city = stop.country | append: "|" | append: stop.place -%}
-      {%- assign travel_cities = travel_cities | push: stop_city -%}
+      {%- comment -%} A stop with no place is a country whose cities are not known yet. "city: false" is a sight, such as Delos {%- endcomment -%}
+      {%- if stop.place and stop.city != false -%}
+        {%- assign stop_city = stop.country | append: "|" | append: stop.place -%}
+        {%- assign travel_cities = travel_cities | push: stop_city -%}
+      {%- endif -%}
     {%- elsif stop.visit != false and stop.country == "AQ" -%}
       {%- comment -%} Antarctica: a continent, but not a country {%- endcomment -%}
       {%- assign travel_continents = travel_continents | push: "Antarctica" -%}

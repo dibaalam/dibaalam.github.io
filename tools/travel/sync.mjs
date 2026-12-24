@@ -138,7 +138,7 @@ export async function sync({ trips, home, countries, territories, world, warn })
   for (const stop of [...trips.flatMap((t) => t.stops), ...(home ? [home] : [])]) {
     if (stop.visit === false || !all[stop.country]) continue;
     if (!visited.has(stop.country)) visited.set(stop.country, new Map());
-    visited.get(stop.country).set(String(stop.place), [stop.lng, stop.lat]);
+    if (stop.place) visited.get(stop.country).set(String(stop.place), [stop.lng, stop.lat]);
   }
 
   fs.mkdirSync('_countries', { recursive: true });

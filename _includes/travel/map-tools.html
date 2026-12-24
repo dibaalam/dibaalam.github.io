@@ -33,6 +33,7 @@
   {%- for mode in modes %}
   <li><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" class="route-line is-{{ mode | downcase }}"/></svg>{{ mode }}</li>
   {%- endfor %}
+  <li><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" class="route-line is-unknown"/></svg>Not recorded</li>
 </ul>
 {% endif %}
 <noscript><p class="travel-note">The map needs JavaScript. Every country is also listed under Collections, and every trip under Trips.</p></noscript>

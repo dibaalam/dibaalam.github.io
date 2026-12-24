@@ -1,0 +1,96 @@
+{
+ "regions": [
+  {
+   "id": "bjelovar-bilogora",
+   "name": "Bjelovar-Bilogora"
+  },
+  {
+   "id": "brod-posavina",
+   "name": "Brod-Posavina"
+  },
+  {
+   "id": "dubrovnik-neretva",
+   "name": "Dubrovnik-Neretva"
+  },
+  {
+   "id": "istria",
+   "name": "Istria"
+  },
+  {
+   "id": "karlovac",
+   "name": "Karlovac"
+  },
+  {
+   "id": "koprivnica-krizevci",
+   "name": "Koprivnica-Križevci"
+  },
+  {
+   "id": "krapina-zagorje",
+   "name": "Krapina-Zagorje"
+  },
+  {
+   "id": "lika-senj",
+   "name": "Lika-Senj"
+  },
+  {
+   "id": "me-imurje",
+   "name": "Međimurje"
+  },
+  {
+   "id": "osijek-baranja",
+   "name": "Osijek-Baranja"
+  },
+  {
+   "id": "pozega-slavonia",
+   "name": "Požega-Slavonia"
+  },
+  {
+   "id": "primorje-gorski",
+   "name": "Primorje-Gorski"
+  },
+  {
+   "id": "sibenik-knin",
+   "name": "Šibenik-Knin"
+  },
+  {
+   "id": "sisak-moslavina",
+   "name": "Sisak-Moslavina"
+  },
+  {
+   "id": "split-dalmatia",
+   "name": "Split-Dalmatia"
+  },
+  {
+   "id": "varazdin",
+   "name": "Varaždin"
+  },
+  {
+   "id": "virovitica-podravina",
+   "name": "Virovitica-Podravina"
+  },
+  {
+   "id": "vukovar-syrmia",
+   "name": "Vukovar-Syrmia"
+  },
+  {
+   "id": "zadar",
+   "name": "Zadar"
+  },
+  {
+   "id": "zagreb",
+   "name": "Zagreb"
+  }
+ ],
+ "places": {
+  "Dubrovnik": "dubrovnik-neretva"
+ },
+ "checked": [
+  [
+   "Dubrovnik",
+   [
+    18.09,
+    42.65
+   ]
+  ]
+ ]
+}

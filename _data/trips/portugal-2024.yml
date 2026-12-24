@@ -1,0 +1,7 @@
+# To add: the other cities, after Lisbon
+id: portugal-2024
+title: "Portugal"
+start: 2024-12
+end: 2025-01
+stops:
+  - { place: Lisbon, country: "PT", lat: 38.72, lng: -9.14 }
