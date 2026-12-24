@@ -45,11 +45,11 @@ export function pinsOf(trips, includeLayovers) {
   return [...pins.values()];
 }
 
-// Small dots for visited countries too small to see. Natural Earth's shape can even be empty (Vatican City).
+// Small dots for visited places too small to see. The world map's shape can be empty (Vatican City) or missing (Gibraltar).
 export function tinyVisited(features, countries) {
-  return features
-    .filter((f) => countries[f.id] && !(geoArea(f) > TINY))
-    .map((f) => ({ id: f.id, point: [countries[f.id].lng, countries[f.id].lat] }));
+  const large = new Set(features.filter((f) => countries[f.id] && geoArea(f) > TINY).map((f) => f.id));
+  return Object.keys(countries).filter((id) => !large.has(id))
+    .map((id) => ({ id, point: [countries[id].lng, countries[id].lat] }));
 }
 
 export const dot = (point, degrees) => geoCircle().center(point).radius(degrees)();

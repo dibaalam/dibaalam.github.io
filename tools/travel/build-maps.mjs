@@ -6,7 +6,7 @@
 // Each shape's id is its ISO 3166 two-letter code (GF for French Guiana, FR for mainland France).
 //
 // It also creates, only if missing, the two things you can edit freely afterwards:
-//   _data/countries.yml          the 193 UN members plus 2 observer states
+//   _data/countries.yml          193 UN members, 2 observer states, Taiwan and Kosovo
 //   assets/images/flags/*.svg    temporary flags (flag-icons, MIT) for you to replace
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +17,7 @@ import { topology } from 'topojson-server';
 import { mergeArcs } from 'topojson-client';
 import { presimplify, simplify, sphericalTriangleArea } from 'topojson-simplify';
 import { quantize } from 'topojson-client';
+import * as yaml from 'js-yaml';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const cache = path.join(root, 'tools/travel/.cache/units50.json');
@@ -28,7 +29,7 @@ CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ
 GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT
 MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PA PG PY PE PH PL PT QA RO RU RW KN LC
 VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB
-US UY UZ VU VE VN YE ZM ZW VA PS`.split(/\s+/);
+US UY UZ VU VE VN YE ZM ZW VA PS TW XK`.split(/\s+/);
 
 if (!fs.existsSync(cache)) {
   const res = await fetch(SOURCE);
@@ -84,8 +85,9 @@ const list = path.join(root, '_data/countries.yml');
 if (!fs.existsSync(list)) {
   const rows = STATES.map((c) => ({ ...label[c], c, name: nameOf(c), continent: icon[c].continent }))
     .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  fs.writeFileSync(list, `# Countries that count towards the travel log: 193 UN members plus 2 observer states
-# (Vatican City and Palestine). Edit freely: add a line and it counts everywhere.
+  fs.writeFileSync(list, `# Countries that count towards the travel log: 193 UN members, 2 observer states (Vatican City and
+# Palestine), Taiwan and Kosovo. Edit freely: add a line and it counts everywhere.
+# Territories such as Aruba are counted separately, in territories.yml.
 # Keep the quotes around each code, because YAML reads a bare NO (Norway) as "false".
 # lat and lng are where the country's marker or label goes on a map.
 
@@ -97,7 +99,8 @@ ${rows.map((r) => `"${r.c}": { name: ${JSON.stringify(r.name)}, continent: ${r.c
 const flags = path.join(root, 'assets/images/flags');
 fs.mkdirSync(flags, { recursive: true });
 let added = 0;
-for (const code of STATES.map((c) => c.toLowerCase())) {
+const territories = Object.keys(yaml.load(fs.readFileSync(path.join(root, '_data/territories.yml'), 'utf8')));
+for (const code of [...STATES, ...territories].map((c) => c.toLowerCase())) {
   const to = path.join(flags, `${code}.svg`);
   if (fs.existsSync(to)) continue; // never overwrite a hand-drawn flag
   fs.copyFileSync(path.join(root, `node_modules/flag-icons/flags/4x3/${code}.svg`), to);

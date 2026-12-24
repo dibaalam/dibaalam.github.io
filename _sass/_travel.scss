@@ -14,7 +14,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
     outline-offset: 3px;
   }
   [hidden] { display: none !important; }
-  a, button, select { scroll-margin-top: $travel-top; } // keyboard focus never hides behind the tabs
+  a, button, select, [id] { scroll-margin-top: $travel-top; } // keyboard focus never hides behind the tabs
 }
 
 .travel-nav {
@@ -87,8 +87,8 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
 
 .travel-stats {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 1rem;
+  grid-template-columns: repeat(4, auto);
+  gap: 1rem 0.75rem;
   margin: 0 0 2rem;
   padding: 1rem 0;
   border-top: 2px dashed var(--control-edge);

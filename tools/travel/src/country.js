@@ -14,6 +14,8 @@ export async function startCountry(section, stage, tools, { features, data, redu
   if (!response.ok) throw new Error(`Region data: ${response.status}`);
   const shapes = await response.json();
   const regions = feature(shapes, shapes.objects.regions).features;
+  const beside = shapes.objects.beside ? feature(shapes, shapes.objects.beside).features : []; // the other half of a shared island
+  const around = [...features.filter((f) => f.id !== code && !beside.some((b) => b.id === f.id)), ...beside];
   const items = new Map([...document.querySelectorAll('[data-region]')].map((li) => [li.dataset.region, li]));
   const home = data.countries[code];
   const inside = (stop) => stop.country === code && isVisit(stop);
@@ -39,7 +41,7 @@ export async function startCountry(section, stage, tools, { features, data, redu
     .attr('aria-label', 'Map of regions and cities visited. Use plus and minus to zoom and the arrow keys to move. They are also listed on this page.');
   const root = svg.append('g');
   root.append('path').attr('class', 'sea').attr('d', path({ type: 'Sphere' }));
-  root.append('g').selectAll('path').data(features.filter((f) => f.id !== code)).join('path').attr('class', 'land is-neighbour').attr('d', path);
+  root.append('g').selectAll('path').data(around).join('path').attr('class', 'land is-neighbour').attr('d', path);
   const areas = root.append('g').selectAll('path').data(regions).join('path').attr('d', path)
     .on('pointerenter pointermove', (e, f) => showTip(items.get(f.id)?.firstChild.textContent ?? '', e)).on('pointerleave', () => showTip(''));
   const marks = root.append('g');

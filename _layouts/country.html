@@ -2,11 +2,12 @@
 layout: default
 hide_footer: true
 ---
-{%- comment -%} A country page. The text comes from _countries/<name>.md; everything else is worked out from the trips. {%- endcomment -%}
+{%- comment -%} A country or territory page. The text comes from _countries/<name>.md; everything else is worked out from the trips. {%- endcomment -%}
 {% include travel/collect.html %}
 {%- assign code = page.code -%}
 {%- assign key = code | downcase -%}
-{%- assign info = site.data.countries[code] -%}
+{%- assign territory = site.data.territories[code] -%}
+{%- assign info = site.data.countries[code] | default: territory -%}
 {%- assign facts = site.data.country_facts[code] -%}
 {%- assign areas = site.data.regions[key] -%}
 {%- comment -%} Trips that visited this country, and "|region@trip" for each region visited {%- endcomment -%}
@@ -37,6 +38,7 @@ hide_footer: true
         <img src="{{ '/assets/images/flags/' | append: key | append: '.svg' | relative_url }}" alt="Flag of {{ info.name | escape }}" width="96" height="72">
         <div>
           <h1 class="travel-headline">{{ page.title | escape }}</h1>
+          {% if territory %}<p class="travel-count">{{ territory.status | escape }}</p>{% endif %}
           <p class="travel-count">{{ info.continent }} · {{ here.size }} {% if here.size == 1 %}trip{% else %}trips{% endif %}</p>
         </div>
       </header>
@@ -58,6 +60,8 @@ hide_footer: true
         <div><dt>Language</dt><dd>{{ facts.language | escape }}</dd></div>
       </dl>
 
+      {%- comment -%} The map reads this list, so it stays (unseen) for a territory that is all one region {%- endcomment %}
+      <div{% if territory and areas.regions.size < 2 %} hidden{% endif %}>
       <h2 class="travel-subhead">Regions <span class="travel-count" data-region-count role="status"></span></h2>
       <ul class="travel-regions">
         {% for region in areas.regions %}
@@ -73,6 +77,7 @@ hide_footer: true
         <li data-region="{{ region.id }}" data-trips="{{ region_trips | strip }}"{% if region_trips != "" %} class="is-visited"{% endif %}>{{ region.name | escape }}<span class="travel-sr">{% if region_trips != "" %}, visited{% endif %}</span></li>
         {% endfor %}
       </ul>
+      </div>
 
       <h2 class="travel-subhead">Trips here</h2>
       <ul class="travel-latest">
@@ -92,7 +97,7 @@ hide_footer: true
       <ul class="travel-tips">{% for tip in page.tips %}<li>{{ tip | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul>
       {% endif %}
       {%- comment -%} Keep the World Bank credit: its CC BY 4.0 licence requires it {%- endcomment %}
-      <p class="travel-note">Population: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Currency and languages: Unicode CLDR.</p>
+      <p class="travel-note">Population: {% unless facts.population contains "(20" %}Unicode CLDR{% else %}<a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>){% endunless %}. Currency and languages: Unicode CLDR.</p>
     </div>
   </div>
 </div>

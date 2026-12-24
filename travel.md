@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Travel
-description: Diba Alam's travel log, with a 3D globe of the countries visited and the latest trips.
+description: Diba Alam's travel log, with a 3D globe of the countries and territories visited and the latest trips.
 permalink: /travel/
 hide_footer: true
 ---
@@ -20,6 +20,7 @@ hide_footer: true
 
       <dl class="travel-stats">
         <div class="travel-stat-link"><dt><a href="{{ '/travel/collections/countries/' | relative_url }}">Countries</a></dt><dd>{{ travel_countries.size }}<span>/{{ site.data.countries.size }}</span></dd></div>
+        <div{% if travel_territories.size > 0 %} class="travel-stat-link"{% endif %}><dt>{% if travel_territories.size > 0 %}<a href="{{ '/travel/collections/countries/' | relative_url }}#territories">{% endif %}{% if travel_territories.size == 1 %}Territory{% else %}Territories{% endif %}{% if travel_territories.size > 0 %}</a>{% endif %}</dt><dd>{{ travel_territories.size }}</dd></div>
         <div><dt>{% if travel_cities.size == 1 %}City{% else %}Cities{% endif %}</dt><dd>{{ travel_cities.size }}</dd></div>
         <div><dt>Continents</dt><dd>{{ travel_continents.size }}<span>/7</span></dd></div>
       </dl>

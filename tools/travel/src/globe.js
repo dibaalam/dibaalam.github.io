@@ -122,8 +122,8 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
   function countryAt(e) {
     const point = pointAt(e);
     if (!point) return null;
-    const near = tiny.find((t) => geoDistance(t.point, point) < 0.9 * RAD);
-    return (near && features.find((f) => f.id === near.id)) || (find ??= finder(features))(point) || null;
+    const near = tiny.map((t) => ({ id: t.id, away: geoDistance(t.point, point) })).filter((t) => t.away < 0.9 * RAD).sort((a, b) => a.away - b.away)[0];
+    return near || (find ??= finder(features))(point) || null;
   }
 
   let hoverFrame = 0;

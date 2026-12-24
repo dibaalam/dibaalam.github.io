@@ -1,0 +1,54 @@
+# Territories: counted on their own, never among the countries in countries.yml.
+# Edit freely. "status" is the line under the name on the territory's page.
+# Keep the quotes around each code. lat and lng are where its dot goes on a map.
+
+"AX": { name: "Åland Islands", continent: Europe, status: "Autonomous region of Finland", lat: 60.16, lng: 19.87 }
+"AS": { name: "American Samoa", continent: Oceania, status: "Territory of the United States", lat: -14.33, lng: -170.75 }
+"AI": { name: "Anguilla", continent: North America, status: "Overseas territory of the United Kingdom", lat: 18.24, lng: -63.03 }
+"AW": { name: "Aruba", continent: North America, status: "Part of the Kingdom of the Netherlands", lat: 12.52, lng: -69.97 }
+"BM": { name: "Bermuda", continent: North America, status: "Overseas territory of the United Kingdom", lat: 32.3, lng: -64.76 }
+"BQ": { name: "Bonaire, Sint Eustatius and Saba", continent: North America, status: "Special municipalities of the Netherlands", lat: 12.18, lng: -68.27 }
+"IO": { name: "British Indian Ocean Territory", continent: Asia, status: "Overseas territory of the United Kingdom", lat: -6.19, lng: 71.35 }
+"VG": { name: "British Virgin Islands", continent: North America, status: "Overseas territory of the United Kingdom", lat: 18.43, lng: -64.64 }
+"KY": { name: "Cayman Islands", continent: North America, status: "Overseas territory of the United Kingdom", lat: 19.32, lng: -81.24 }
+"CX": { name: "Christmas Island", continent: Oceania, status: "External territory of Australia", lat: -10.49, lng: 105.67 }
+"CC": { name: "Cocos (Keeling) Islands", continent: Oceania, status: "External territory of Australia", lat: -12.16, lng: 96.83 }
+"CK": { name: "Cook Islands", continent: Oceania, status: "Self-governing, in free association with New Zealand", lat: -21.22, lng: -159.79 }
+"CW": { name: "Curaçao", continent: North America, status: "Part of the Kingdom of the Netherlands", lat: 12.15, lng: -68.92 }
+"FK": { name: "Falkland Islands", continent: South America, status: "Overseas territory of the United Kingdom", lat: -51.61, lng: -58.74 }
+"FO": { name: "Faroe Islands", continent: Europe, status: "Self-governing part of the Kingdom of Denmark", lat: 62.19, lng: -7.06 }
+"GF": { name: "French Guiana", continent: South America, status: "Overseas region of France", lat: 4, lng: -53.07 }
+"PF": { name: "French Polynesia", continent: Oceania, status: "Overseas collectivity of France", lat: -17.63, lng: -149.46 }
+"TF": { name: "French Southern Territories", continent: Africa, status: "Overseas territory of France", lat: -49.3, lng: 69.12 }
+"GI": { name: "Gibraltar", continent: Europe, status: "Overseas territory of the United Kingdom", lat: 36.14, lng: -5.35 }
+"GL": { name: "Greenland", continent: North America, status: "Self-governing part of the Kingdom of Denmark", lat: 74.32, lng: -39.34 }
+"GP": { name: "Guadeloupe", continent: North America, status: "Overseas region of France", lat: 16.3, lng: -61.43 }
+"GU": { name: "Guam", continent: Oceania, status: "Territory of the United States", lat: 13.35, lng: 144.7 }
+"GG": { name: "Guernsey", continent: Europe, status: "Crown Dependency of the United Kingdom", lat: 49.46, lng: -2.56 }
+"HM": { name: "Heard Island and McDonald Islands", continent: Oceania, status: "External territory of Australia", lat: -53.1, lng: 73.51 }
+"HK": { name: "Hong Kong", continent: Asia, status: "Special administrative region of China", lat: 22.45, lng: 114.1 }
+"IM": { name: "Isle of Man", continent: Europe, status: "Crown Dependency of the United Kingdom", lat: 54.22, lng: -4.53 }
+"JE": { name: "Jersey", continent: Europe, status: "Crown Dependency of the United Kingdom", lat: 49.22, lng: -2.09 }
+"MO": { name: "Macau", continent: Asia, status: "Special administrative region of China", lat: 22.13, lng: 113.56 }
+"MQ": { name: "Martinique", continent: North America, status: "Overseas region of France", lat: 14.71, lng: -61.06 }
+"YT": { name: "Mayotte", continent: Africa, status: "Overseas region of France", lat: -12.77, lng: 45.15 }
+"MS": { name: "Montserrat", continent: North America, status: "Overseas territory of the United Kingdom", lat: 16.74, lng: -62.19 }
+"NC": { name: "New Caledonia", continent: Oceania, status: "Special collectivity of France", lat: -21.06, lng: 165.08 }
+"NU": { name: "Niue", continent: Oceania, status: "Self-governing, in free association with New Zealand", lat: -19.05, lng: -169.86 }
+"NF": { name: "Norfolk Island", continent: Oceania, status: "External territory of Australia", lat: -29.03, lng: 167.95 }
+"MP": { name: "Northern Mariana Islands", continent: Oceania, status: "Territory of the United States", lat: 15.19, lng: 145.73 }
+"PN": { name: "Pitcairn Islands", continent: Oceania, status: "Overseas territory of the United Kingdom", lat: -24.36, lng: -128.32 }
+"PR": { name: "Puerto Rico", continent: North America, status: "Territory of the United States", lat: 18.23, lng: -66.48 }
+"RE": { name: "Réunion", continent: Africa, status: "Overseas region of France", lat: -21.11, lng: 55.54 }
+"BL": { name: "Saint Barthélemy", continent: North America, status: "Overseas collectivity of France", lat: 17.9, lng: -62.83 }
+"SH": { name: "Saint Helena, Ascension and Tristan da Cunha", continent: Africa, status: "Overseas territory of the United Kingdom", lat: -15.95, lng: -5.71 }
+"PM": { name: "Saint Pierre and Miquelon", continent: North America, status: "Overseas collectivity of France", lat: 47.04, lng: -56.33 }
+"GS": { name: "South Georgia and the South Sandwich Islands", continent: South America, status: "Overseas territory of the United Kingdom", lat: -55.68, lng: -31.06 }
+"SX": { name: "St. Maarten", continent: North America, status: "Part of the Kingdom of the Netherlands", lat: 18.04, lng: -63.07 }
+"MF": { name: "St. Martin", continent: North America, status: "Overseas collectivity of France", lat: 18.08, lng: -63.05 }
+"SJ": { name: "Svalbard and Jan Mayen", continent: Europe, status: "Part of the Kingdom of Norway", lat: 78.78, lng: 18.08 }
+"TK": { name: "Tokelau", continent: Oceania, status: "Territory of New Zealand", lat: -8.56, lng: -172.49 }
+"TC": { name: "Turks and Caicos Islands", continent: North America, status: "Overseas territory of the United Kingdom", lat: 21.82, lng: -71.75 }
+"VI": { name: "U.S. Virgin Islands", continent: North America, status: "Territory of the United States", lat: 17.75, lng: -64.78 }
+"WF": { name: "Wallis and Futuna", continent: Oceania, status: "Overseas collectivity of France", lat: -14.29, lng: -178.14 }
+"EH": { name: "Western Sahara", continent: Africa, status: "Disputed territory", lat: 23.97, lng: -12.63 }

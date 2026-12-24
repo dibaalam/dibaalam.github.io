@@ -1,5 +1,6 @@
-# Countries that count towards the travel log: 193 UN members plus 2 observer states
-# (Vatican City and Palestine). Edit freely: add a line and it counts everywhere.
+# Countries that count towards the travel log: 193 UN members, 2 observer states (Vatican City and
+# Palestine), Taiwan and Kosovo. Edit freely: add a line and it counts everywhere.
+# Territories such as Aruba are counted separately, in territories.yml.
 # Keep the quotes around each code, because YAML reads a bare NO (Norway) as "false".
 # lat and lng are where the country's marker or label goes on a map.
 
@@ -92,6 +93,7 @@
 "KZ": { name: "Kazakhstan", continent: Asia, lat: 49.05, lng: 68.69 }
 "KE": { name: "Kenya", continent: Africa, lat: 0.55, lng: 37.91 }
 "KI": { name: "Kiribati", continent: Oceania, lat: 1.82, lng: -157.38 }
+"XK": { name: "Kosovo", continent: Europe, lat: 42.59, lng: 20.86 }
 "KW": { name: "Kuwait", continent: Asia, lat: 29.41, lng: 47.31 }
 "KG": { name: "Kyrgyzstan", continent: Asia, lat: 41.67, lng: 74.53 }
 "LA": { name: "Laos", continent: Asia, lat: 19.43, lng: 102.53 }
@@ -173,6 +175,7 @@
 "SE": { name: "Sweden", continent: Europe, lat: 65.86, lng: 19.02 }
 "CH": { name: "Switzerland", continent: Europe, lat: 46.72, lng: 7.46 }
 "SY": { name: "Syria", continent: Asia, lat: 35.01, lng: 38.28 }
+"TW": { name: "Taiwan", continent: Asia, lat: 23.65, lng: 120.87 }
 "TJ": { name: "Tajikistan", continent: Asia, lat: 38.2, lng: 72.59 }
 "TZ": { name: "Tanzania", continent: Africa, lat: -6.05, lng: 34.96 }
 "TH": { name: "Thailand", continent: Asia, lat: 15.46, lng: 101.07 }

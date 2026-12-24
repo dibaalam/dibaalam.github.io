@@ -1,14 +1,16 @@
-{%- comment -%} The flags of the countries visited on one trip. Use: include travel/flags.html trip=trip
+{%- comment -%} The flags of the countries and territories visited on one trip. Use: include travel/flags.html trip=trip
   Add link=true to link each flag to its country page (not inside another link or button). {%- endcomment -%}
 {%- assign f_codes = "" | split: "" -%}
 {%- for stop in include.trip.stops -%}
-  {%- if stop.visit != false and site.data.countries[stop.country] -%}{%- assign f_codes = f_codes | push: stop.country -%}{%- endif -%}
+  {%- assign f_info = site.data.countries[stop.country] | default: site.data.territories[stop.country] -%}
+  {%- if stop.visit != false and f_info -%}{%- assign f_codes = f_codes | push: stop.country -%}{%- endif -%}
 {%- endfor -%}
 {%- assign f_codes = f_codes | uniq -%}
 <span class="travel-flags">
   {%- for code in f_codes -%}
+  {%- assign f_info = site.data.countries[code] | default: site.data.territories[code] -%}
   {%- if include.link %}{% include travel/country-url.html code=code %}<a href="{{ country_url }}">{% endif -%}
-  <img src="{{ '/assets/images/flags/' | append: code | append: '.svg' | downcase | relative_url }}" alt="{{ site.data.countries[code].name | escape }}" title="{{ site.data.countries[code].name | escape }}" width="24" height="18" loading="lazy">
+  <img src="{{ '/assets/images/flags/' | append: code | append: '.svg' | downcase | relative_url }}" alt="{{ f_info.name | escape }}" title="{{ f_info.name | escape }}" width="24" height="18" loading="lazy">
   {%- if include.link %}</a>{% endif -%}
   {%- endfor -%}
 </span>

@@ -16,10 +16,11 @@ hide_footer: true
 
     <div class="travel-list">
       <form class="travel-filters" data-filters hidden>
-        <label>Country
+        <label>{% if travel_territories.size > 0 %}Country or territory{% else %}Country{% endif %}
           <select name="country">
-            <option value="">All countries</option>
+            <option value="">{% if travel_territories.size > 0 %}All places{% else %}All countries{% endif %}</option>
             {% for entry in site.data.countries %}{% if travel_countries contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}
+            {% if travel_territories.size > 0 %}<optgroup label="Territories">{% for entry in site.data.territories %}{% if travel_territories contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}</optgroup>{% endif %}
           </select>
         </label>
         <label>Year

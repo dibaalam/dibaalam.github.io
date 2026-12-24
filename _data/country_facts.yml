@@ -1,4 +1,4 @@
-# Facts shown on country pages. Edit freely: this file is only created once.
+# Facts shown on country and territory pages. Edit freely: existing lines are never changed.
 # Population: World Bank (CC BY 4.0). Currency and official languages: Unicode CLDR. Capitals: flag-icons.
 
 "AF": { capital: "Kabul", population: "43.8 million (2025)", currency: "Afghan Afghani (AFN)", language: "Persian, Pashto" }
@@ -196,3 +196,55 @@
 "YE": { capital: "Sana'a", population: "41.8 million (2025)", currency: "Yemeni Rial (YER)", language: "Arabic" }
 "ZM": { capital: "Lusaka", population: "21.9 million (2025)", currency: "Zambian Kwacha (ZMW)", language: "English" }
 "ZW": { capital: "Harare", population: "17.0 million (2025)", currency: "Zimbabwean Gold (ZWG), US Dollar (USD)", language: "English, North Ndebele, Shona" }
+"XK": { capital: "Pristina", population: "1.6 million (2025)", currency: "Euro (EUR)", language: "Albanian, Serbian" }
+"TW": { capital: "Taipei", population: "about 23.6 million", currency: "New Taiwan Dollar (TWD)", language: "Mandarin Chinese, Taiwanese Hokkien, Hakka" }
+"AX": { capital: "Mariehamn", population: "about 26,200", currency: "Euro (EUR)", language: "Swedish" }
+"AS": { capital: "Pago Pago", population: "46,029 (2025)", currency: "US Dollar (USD)", language: "English, Samoan" }
+"AI": { capital: "The Valley", population: "about 19,416", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"AW": { capital: "Oranjestad", population: "109,545 (2025)", currency: "Aruban Florin (AWG)", language: "Dutch, Papiamento" }
+"BM": { capital: "Hamilton", population: "64,555 (2025)", currency: "Bermudan Dollar (BMD)", language: "English" }
+"BQ": { capital: "Kralendijk", population: "about 20,000", currency: "US Dollar (USD)", language: "Dutch, Papiamento, English" }
+"IO": { capital: "Diego Garcia", population: "about 3,500", currency: "US Dollar (USD)", language: "English" }
+"VG": { capital: "Road Town", population: "39,732 (2025)", currency: "US Dollar (USD)", language: "English" }
+"KY": { capital: "George Town", population: "75,844 (2025)", currency: "Cayman Islands Dollar (KYD)", language: "English" }
+"CX": { capital: "Flying Fish Cove", population: "about 1,692", currency: "Australian Dollar (AUD)", language: "English" }
+"CC": { capital: "West Island", population: "about 593", currency: "Australian Dollar (AUD)", language: "English" }
+"CK": { capital: "Avarua", population: "about 7,761", currency: "New Zealand Dollar (NZD)", language: "English" }
+"CW": { capital: "Willemstad", population: "157,060 (2025)", currency: "Caribbean guilder (XCG)", language: "Dutch, Papiamento" }
+"FK": { capital: "Stanley", population: "about 3,662", currency: "Falkland Islands Pound (FKP)", language: "English" }
+"FO": { capital: "Tórshavn", population: "54,862 (2025)", currency: "Danish Krone (DKK)", language: "Faroese" }
+"GF": { capital: "Cayenne", population: "about 199,509", currency: "Euro (EUR)", language: "French" }
+"PF": { capital: "Papeete", population: "282,465 (2025)", currency: "CFP Franc (XPF)", language: "French, Tahitian" }
+"TF": { capital: "None (run from Réunion)", population: "about 140", currency: "Euro (EUR)", language: "French" }
+"GI": { capital: "Gibraltar", population: "40,126 (2025)", currency: "Gibraltar Pound (GIP)", language: "English" }
+"GL": { capital: "Nuuk", population: "56,831 (2025)", currency: "Danish Krone (DKK)", language: "Greenlandic" }
+"GP": { capital: "Basse-Terre", population: "about 452,776", currency: "Euro (EUR)", language: "French" }
+"GU": { capital: "Hagåtña", population: "168,999 (2025)", currency: "US Dollar (USD)", language: "Chamorro, English" }
+"GG": { capital: "Saint Peter Port", population: "about 67,787", currency: "British Pound (GBP)", language: "English" }
+"HM": { capital: "", population: "Uninhabited", currency: "Australian Dollar (AUD)", language: "None" }
+"HK": { capital: "Hong Kong", population: "7.5 million (2025)", currency: "Hong Kong Dollar (HKD)", language: "Chinese (Cantonese), English" }
+"IM": { capital: "Douglas", population: "84,118 (2025)", currency: "British Pound (GBP)", language: "English, Manx" }
+"JE": { capital: "Saint Helier", population: "about 103,387", currency: "British Pound (GBP)", language: "English" }
+"MO": { capital: "Macau", population: "685,900 (2025)", currency: "Macanese Pataca (MOP)", language: "Chinese (Cantonese), Portuguese" }
+"MQ": { capital: "Fort-de-France", population: "about 436,131", currency: "Euro (EUR)", language: "French" }
+"YT": { capital: "Mamoudzou", population: "about 194,000", currency: "Euro (EUR)", language: "French" }
+"MS": { capital: "Plymouth (abandoned); Brades in practice", population: "about 5,468", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"NC": { capital: "Nouméa", population: "295,333 (2025)", currency: "CFP Franc (XPF)", language: "French" }
+"NU": { capital: "Alofi", population: "about 2,000", currency: "New Zealand Dollar (NZD)", language: "English, Niuean" }
+"NF": { capital: "Kingston", population: "about 1,748", currency: "Australian Dollar (AUD)", language: "English" }
+"MP": { capital: "Saipan", population: "43,541 (2025)", currency: "US Dollar (USD)", language: "English, Chamorro, Carolinian" }
+"PN": { capital: "Adamstown", population: "about 50", currency: "New Zealand Dollar (NZD)", language: "English" }
+"PR": { capital: "San Juan", population: "3.2 million (2025)", currency: "US Dollar (USD)", language: "Spanish, English" }
+"RE": { capital: "Saint-Denis", population: "about 787,584", currency: "Euro (EUR)", language: "French" }
+"BL": { capital: "Gustavia", population: "about 7,086", currency: "Euro (EUR)", language: "French" }
+"SH": { capital: "Jamestown", population: "about 7,943", currency: "St. Helena Pound (SHP)", language: "English" }
+"PM": { capital: "Saint-Pierre", population: "about 5,132", currency: "Euro (EUR)", language: "French" }
+"GS": { capital: "King Edward Point", population: "about 20", currency: "British Pound (GBP)", language: "English" }
+"SX": { capital: "Philipsburg", population: "43,923 (2025)", currency: "Caribbean guilder (XCG)", language: "English, Dutch" }
+"MF": { capital: "Marigot", population: "24,941 (2025)", currency: "Euro (EUR)", language: "French" }
+"SJ": { capital: "Longyearbyen", population: "about 2,926", currency: "Norwegian Krone (NOK)", language: "Norwegian Bokmål" }
+"TK": { capital: "None", population: "about 1,647", currency: "New Zealand Dollar (NZD)", language: "Tokelauan, English" }
+"TC": { capital: "Cockburn Town", population: "46,855 (2025)", currency: "US Dollar (USD)", language: "English" }
+"VI": { capital: "Charlotte Amalie", population: "103,792 (2025)", currency: "US Dollar (USD)", language: "English" }
+"WF": { capital: "Mata-Utu", population: "about 15,964", currency: "CFP Franc (XPF)", language: "French" }
+"EH": { capital: "Laayoune", population: "about 652,271", currency: "Moroccan Dirham (MAD)", language: "Arabic" }

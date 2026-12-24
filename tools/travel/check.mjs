@@ -9,6 +9,8 @@ const TRANSPORT = ['flight', 'train', 'bus', 'car', 'ferry', 'cruise'];
 const world = JSON.parse(fs.readFileSync('assets/travel/world.json', 'utf8'));
 const shapes = new Map(feature(world, world.objects.countries).features.map((f) => [f.id, f]));
 const countries = yaml.load(fs.readFileSync('_data/countries.yml', 'utf8'));
+const territories = yaml.load(fs.readFileSync('_data/territories.yml', 'utf8')) ?? {};
+const places = { ...countries, ...territories };
 const files = fs.existsSync('_data/trips') ? fs.readdirSync('_data/trips').filter((f) => /\.ya?ml$/.test(f)) : [];
 const errors = [];
 const warnings = [];
@@ -36,17 +38,18 @@ for (const file of files) {
     if (!(Math.abs(stop.lat) <= 90 && Math.abs(stop.lng) <= 180)) return bad(`${at} needs lat between -90 and 90, and lng between -180 and 180`);
     if (i && !TRANSPORT.includes(stop.by)) bad(`${at}: "by" should be one of ${TRANSPORT.join(', ')}`);
     for (const p of stop.via || []) if (!(Array.isArray(p) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180)) bad(`${at}: each "via" point should be [lat, lng]`);
-    if (!countries[stop.country] && !shapes.has(stop.country)) return bad(`${at}: unknown country code "${stop.country}"`);
-    if (!countries[stop.country] && stop.country !== 'AQ' && stop.visit !== false) warnings.push(`${file}: ${at} is in ${stop.country}, which is not in _data/countries.yml, so it is not counted`);
+    if (!places[stop.country] && !shapes.has(stop.country)) return bad(`${at}: unknown country code "${stop.country}"`);
+    if (!places[stop.country] && stop.country !== 'AQ' && stop.visit !== false) warnings.push(`${file}: ${at} is in ${stop.country}, which is not in _data/countries.yml or _data/territories.yml, so it is not counted`);
     // Catches swapped or mistyped coordinates: a stop should be in its country, or within about 60 km of its coast
     const here = [stop.lng, stop.lat];
     const shape = shapes.get(stop.country);
     const near = shape && (geoContains(shape, here) || JSON.stringify(shape.geometry.coordinates ?? []).match(/-?[\d.]+,-?[\d.]+/g)?.some((c) => geoDistance(c.split(',').map(Number), here) < 0.0095));
-    const home = countries[stop.country];
+    const home = places[stop.country];
     if (!near && !(home && geoDistance([home.lng, home.lat], here) < 0.0095)) warnings.push(`${file}: ${at} does not look like it is in ${home?.name ?? stop.country}; check lat and lng`);
   });
 }
-if (!errors.length) await sync({ trips, countries, world: [...shapes.values()], warn: (text) => warnings.push(text) });
+for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);
+if (!errors.length) await sync({ trips, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });
 for (const w of warnings) console.log(`Warning  ${w}`);
 for (const e of errors) console.log(`Error    ${e}`);
 console.log(`${files.length} trip files checked: ${errors.length} errors, ${warnings.length} warnings.`);

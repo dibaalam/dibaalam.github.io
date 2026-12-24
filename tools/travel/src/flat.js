@@ -43,7 +43,8 @@ export function createFlat(stage, { features, data, trips = data.trips, onPick, 
     const at = (point) => projection(point) || [-99, -99];
     root.append('g').selectAll('circle').data(tiny).join('circle').attr('class', 'tiny')
       .attr('cx', (d) => at(d.point)[0]).attr('cy', (d) => at(d.point)[1])
-      .on('click', (e, d) => onPick({ id: d.id }));
+      .on('pointerenter pointermove', (e, d) => onHover(d, e)).on('pointerleave', () => onHover(null))
+      .on('click', (e, d) => onPick(d));
     const lines = root.append('g').attr('class', 'routes').selectAll('g').data(legs).join('g');
     lines.append('path').attr('class', 'route-halo').attr('d', (l) => path(l.line));
     lines.append('path').attr('class', 'route-line').attr('d', (l) => path(l.line)).attr('stroke-dasharray', (l) => (DASH[l.by] || []).join(' ') || null);

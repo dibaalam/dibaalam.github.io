@@ -1,10 +1,12 @@
 {%- comment -%}
   Works out everything the travel pages show from the trip files in _data/trips.
-  Sets: travel_trips (newest first), travel_countries (codes), travel_cities, travel_continents, travel_years.
+  Sets: travel_trips (newest first), travel_countries (codes), travel_territories (codes),
+  travel_cities, travel_continents, travel_years.
   A stop with "visit: false" (a layover, or home) is drawn on maps but never counted.
 {%- endcomment -%}
 {%- assign travel_trips = "" | split: "" -%}
 {%- assign travel_countries = "" | split: "" -%}
+{%- assign travel_territories = "" | split: "" -%}
 {%- assign travel_cities = "" | split: "" -%}
 {%- assign travel_continents = "" | split: "" -%}
 {%- assign travel_years = "" | split: "" -%}
@@ -16,10 +18,14 @@
   {%- assign trip_year = trip.start | date: "%Y" -%}
   {%- assign travel_years = travel_years | push: trip_year -%}
   {%- for stop in trip.stops -%}
-    {%- assign stop_country = site.data.countries[stop.country] -%}
-    {%- if stop.visit != false and stop_country -%}
-      {%- assign travel_countries = travel_countries | push: stop.country -%}
-      {%- assign travel_continents = travel_continents | push: stop_country.continent -%}
+    {%- assign stop_info = site.data.countries[stop.country] | default: site.data.territories[stop.country] -%}
+    {%- if stop.visit != false and stop_info -%}
+      {%- if site.data.territories[stop.country] -%}
+        {%- assign travel_territories = travel_territories | push: stop.country -%}
+      {%- else -%}
+        {%- assign travel_countries = travel_countries | push: stop.country -%}
+      {%- endif -%}
+      {%- assign travel_continents = travel_continents | push: stop_info.continent -%}
       {%- assign stop_city = stop.country | append: "|" | append: stop.place -%}
       {%- assign travel_cities = travel_cities | push: stop_city -%}
     {%- elsif stop.visit != false and stop.country == "AQ" -%}
@@ -29,6 +35,7 @@
   {%- endfor -%}
 {%- endfor -%}
 {%- assign travel_countries = travel_countries | uniq -%}
+{%- assign travel_territories = travel_territories | uniq -%}
 {%- assign travel_continents = travel_continents | uniq -%}
 {%- assign travel_cities = travel_cities | uniq -%}
 {%- assign travel_years = travel_years | uniq -%}
