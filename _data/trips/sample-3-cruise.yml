@@ -5,6 +5,11 @@ sample: true
 landmarks: [sagrada-familia]
 start: 2024-09-07
 end: 2024-09-14
+ships: ["MSC World Europa"]
+ducks:
+  - { name: "Sample: Captain Quack", got: found, where: "Deck 8, by the stairs", look: captain, colour: yellow }
+  - { name: "Sample: Sir Waddles", got: found, where: "Library", look: crown, colour: blue }
+  - { name: "Sample: Shades", got: hid, where: "Pool deck", look: sunglasses, colour: pink }
 stops:
   - { place: Barcelona, country: ES, lat: 41.35, lng: 2.17 }
   - { place: Marseille, country: FR, lat: 43.3, lng: 5.35, by: cruise, via: [[41.6, 3.6], [42.8, 4.9]] }

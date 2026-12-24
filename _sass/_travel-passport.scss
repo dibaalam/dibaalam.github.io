@@ -1,7 +1,7 @@
 // The landmarks passport (/travel/collections/landmarks/). Scrolling turns the pages: tools/travel/src/book.js.
 // Without JavaScript, or in a very short window, the pages are a plain list instead (the first block below).
 
-.travel-passport {
+.travel-passport, .travel-cruises {
   // Badge inks: each has a contrast of at least 4.5 to 1 with the page
   --ink-1: #b3261e;
   --ink-2: #1f4e9c;
@@ -10,7 +10,7 @@
   --cover: #22305c; // the cover looks the same in both themes, like a real one
   --cover-gold: #e3c16a;
 }
-[data-theme="dark"] .travel-passport { --ink-1: #ff9a91; --ink-2: #9dbbff; --ink-3: #93d3a7; --ink-4: #d4b0ef; }
+[data-theme="dark"] .travel-passport, [data-theme="dark"] .travel-cruises { --ink-1: #ff9a91; --ink-2: #9dbbff; --ink-3: #93d3a7; --ink-4: #d4b0ef; }
 
 .travel-book { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
 .travel-page {
