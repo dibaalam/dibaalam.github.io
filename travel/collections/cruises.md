@@ -26,14 +26,12 @@ hide_footer: true
       {%- assign mine = mine | plus: 1 -%}
       {%- assign latest = nil -%}
       {%- assign years = "" -%}
-      {%- assign is_sample = false -%}
       {%- for trip in travel_trips -%}{%- if trip.ships contains ship -%}
         {%- unless latest -%}{%- assign latest = trip -%}{%- endunless -%}
-        {%- if trip.sample -%}{%- assign is_sample = true -%}{%- endif -%}
         {%- assign year = trip.start | slice: 0, 4 -%}
         {%- if years == "" -%}{%- assign years = year -%}{%- else -%}{%- assign years = year | append: ", " | append: years -%}{%- endif -%}
       {%- endif -%}{%- endfor %}
-        <li><a href="{{ '/travel/trips/' | relative_url }}?trip={{ latest.id }}"><strong>{{ ship | escape }}</strong> <small>{% if is_sample %}Sample · {% endif %}{{ years }}</small></a></li>
+        <li><a href="{{ '/travel/trips/' | relative_url }}?trip={{ latest.id }}"><strong>{{ ship | escape }}</strong> <small>{{ years }}</small></a></li>
     {%- endif -%}{%- endfor -%}
   {%- endcapture -%}
   {%- capture card %}
@@ -88,7 +86,6 @@ hide_footer: true
         <div><dt>Ship</dt><dd><a href="{{ '/travel/trips/' | relative_url }}?trip={{ trip.id }}">{{ duck.ship | default: trip.ships.first | escape }}</a></dd></div>
         <div><dt>Size</dt><dd>{{ duck.size | capitalize }}</dd></div>
         <div><dt>Colour</dt><dd>{{ duck.colour | capitalize }}</dd></div>
-        {% if trip.sample %}<div><dt>Note</dt><dd>Sample</dd></div>{% endif %}
       </dl>
     </li>
     {% endfor %}{% endfor %}

@@ -117,7 +117,7 @@ for (const [i, a] of airports.entries()) {
   if (!a.city) errors.push(`${which} needs a city`);
   if (a.tag && !AIRPORT_TAGS.includes(a.tag)) errors.push(`${which}: "tag" should be one of ${AIRPORT_TAGS.join(', ')}`);
   if (a.colour && !AIRPORT_COLOURS.includes(a.colour)) errors.push(`${which}: "colour" should be one of ${AIRPORT_COLOURS.join(', ')}`);
-  for (const key of Object.keys(a)) if (!['code', 'city', 'tag', 'colour', 'sample'].includes(key)) errors.push(`${which}: "${key}" is not used. Keep dates and flights out of this file, for privacy`);
+  for (const key of Object.keys(a)) if (!['code', 'city', 'tag', 'colour'].includes(key)) errors.push(`${which}: "${key}" is not used. Keep dates and flights out of this file, for privacy`);
 }
 for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);
 if (!errors.length) await sync({ trips, home, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });

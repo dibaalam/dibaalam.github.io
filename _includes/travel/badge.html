@@ -20,6 +20,6 @@
     </svg>
     <strong>{{ b.name | escape }}</strong>
     <span>{{ b_place.name | default: b.continent | escape }}</span>
-    {% if b_trip %}<small>{% if b_trip.sample %}Sample · {% endif %}{% include travel/dates.html trip=b_trip %}</small>{% else %}<span class="travel-sr">Not visited yet</span>{% endif %}
+    {% if b_trip %}<small>{% include travel/dates.html trip=b_trip %}</small>{% else %}<span class="travel-sr">Not visited yet</span>{% endif %}
   {% if b_trip %}</a>{% else %}</div>{% endif %}
 </li>
