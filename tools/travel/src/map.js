@@ -1,5 +1,6 @@
 // Entry point for every travel map. The 3D code is only downloaded on pages that show the globe.
 import { feature } from 'topojson-client';
+import { createMenu } from './menu.js';
 import { createFlat } from './flat.js';
 import { startCountry } from './country.js';
 
@@ -84,6 +85,7 @@ function startTrips(options) {
   const cards = [...document.querySelectorAll('[data-trip]')];
   const button = (card) => card.querySelector('button');
   const stacked = matchMedia('(max-width: 900px)'); // the map sits above the list, as in _travel.scss
+  const menus = [filters.country, filters.year].map(createMenu);
   let selected = null;
 
   const flat = createFlat(stage, {
@@ -92,6 +94,7 @@ function startTrips(options) {
   });
 
   function update(remember = true) {
+    menus.forEach((sync) => sync());
     const { country, year } = { country: filters.country.value, year: filters.year.value };
     const matches = cards.filter((c) => (!country || c.dataset.countries.split(' ').includes(country)) && (!year || c.dataset.year === year));
     if (!matches.some((c) => c.dataset.trip === selected)) selected = null;
@@ -117,7 +120,7 @@ function startTrips(options) {
   }));
   filters.addEventListener('change', () => update());
   filters.addEventListener('submit', (e) => e.preventDefault());
-  reset.addEventListener('click', () => { filters.reset(); selected = null; update(); filters.country.focus(); });
+  reset.addEventListener('click', () => { filters.reset(); selected = null; update(); filters.querySelector('button').focus(); });
   tools.querySelector('[data-reset-view]').addEventListener('click', flat.reset);
 
   const query = new URLSearchParams(location.search);
