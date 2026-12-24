@@ -19,7 +19,10 @@ sort.addEventListener('click', (e) => {
     const name = 'territory' in li.dataset ? 'Territories' : groupOf[button.dataset.by](li);
     groups.set(name, [...(groups.get(name) ?? []), li]);
   }
-  const rank = (name) => ['Visited', 'Territories', 'Not yet'].indexOf(name) + (name === 'Territories' && !groups.has('Not yet') ? 9 : 0); // last, or before "Not yet"
+  // Territories come last in every order. Under "Visited", the visited ones lead their group.
+  const got = (li) => li.classList.contains('is-visited');
+  if (button.dataset.by === 'visited') groups.get('Territories')?.sort((a, b) => got(b) - got(a));
+  const rank = (name) => ['Visited', 'Not yet', 'Territories'].indexOf(name) + (name === 'Territories' ? 9 : 0);
   const names = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   box.replaceChildren(...names.flatMap((name) => {
     const list = document.createElement('ul');
@@ -29,8 +32,9 @@ sort.addEventListener('click', (e) => {
     const heading = document.createElement('h2');
     heading.className = 'travel-subhead';
     if (name === 'Territories') heading.id = 'territories';
-    const got = groups.get(name).filter((li) => li.classList.contains('is-visited')).length;
-    heading.textContent = button.dataset.by === 'region' && name !== 'Territories' ? `${name} (${got} of ${groups.get(name).length})` : `${name} (${groups.get(name).length})`;
+    const all = groups.get(name).length;
+    const partial = button.dataset.by === 'region' || name === 'Territories';
+    heading.textContent = `${name} (${partial ? `${groups.get(name).filter(got).length} of ` : ''}${all})`;
     return [heading, list];
   }));
 });

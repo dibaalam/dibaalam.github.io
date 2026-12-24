@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Countries
-description: Every country's flag. The ones Diba Alam has visited are in colour, and the rest are waiting.
+description: Every country's and territory's flag. The ones Diba Alam has visited are in colour, and the rest are waiting.
 permalink: /travel/collections/countries/
 hide_footer: true
 ---
@@ -32,8 +32,16 @@ hide_footer: true
       {% endif %}{% endfor %}
     </ul>
     {% endif %}
-    {% if travel_territories.size > 0 %}
-    <h2 class="travel-subhead" id="territories">Territories ({{ travel_territories.size }})</h2>
+    <h2 class="travel-subhead">Not yet ({{ site.data.countries.size | minus: travel_countries.size }})</h2>
+    <ul class="travel-flag-grid">
+      {% for entry in site.data.countries %}{% unless travel_countries contains entry[0] %}
+      <li data-continent="{{ entry[1].continent }}">
+        <img src="{{ '/assets/images/flags/' | append: entry[0] | append: '.svg' | downcase | relative_url }}" alt="" width="120" height="90" loading="lazy">
+        <span>{{ entry[1].name | escape }}</span>
+      </li>
+      {% endunless %}{% endfor %}
+    </ul>
+    <h2 class="travel-subhead" id="territories">Territories ({{ travel_territories.size }} of {{ site.data.territories.size }})</h2>
     <ul class="travel-flag-grid">
       {% for entry in site.data.territories %}{% if travel_territories contains entry[0] %}{% assign code = entry[0] %}{% include travel/country-url.html code=code %}
       <li class="is-visited" data-territory><a href="{{ country_url }}">
@@ -42,12 +50,8 @@ hide_footer: true
         <small>Visited</small>
       </a></li>
       {% endif %}{% endfor %}
-    </ul>
-    {% endif %}
-    <h2 class="travel-subhead">Not yet ({{ site.data.countries.size | minus: travel_countries.size }})</h2>
-    <ul class="travel-flag-grid">
-      {% for entry in site.data.countries %}{% unless travel_countries contains entry[0] %}
-      <li data-continent="{{ entry[1].continent }}">
+      {% for entry in site.data.territories %}{% unless travel_territories contains entry[0] %}
+      <li data-territory>
         <img src="{{ '/assets/images/flags/' | append: entry[0] | append: '.svg' | downcase | relative_url }}" alt="" width="120" height="90" loading="lazy">
         <span>{{ entry[1].name | escape }}</span>
       </li>
