@@ -75,7 +75,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 3rem;
-  align-items: start; // the top of the map lines up with the title
+  align-items: start;
 }
 
 .travel-headline { margin: 0 0 0.5rem; font-size: 2.6rem; line-height: 1.1; letter-spacing: -1px; color: var(--text-strong); }
@@ -489,6 +489,16 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
 // Desktop: the map stays in place while the other column scrolls. It has to fit in the window, or it
 // would slide away at the end: $travel-top + about 60px legend + 48px space below the page.
 @media (min-width: 901px) {
+  // Map page: the globe and title sit midway between the tabs and the bottom of the window, and fit without scrolling.
+  .travel-hero {
+    --gap: 24px; // least space above and below
+    --room: calc(100vh - #{$travel-top - 16px} - 2 * var(--gap));
+    min-height: var(--room);
+    margin-top: var(--gap);
+    margin-bottom: calc(var(--gap) - 3rem); // takes back the usual space below the page
+    align-items: center;
+    .travel-stage { max-height: var(--room); }
+  }
   .travel-split .travel-stage {
     max-height: calc(100vh - #{$travel-top + 110px});
     min-height: 260px;
@@ -497,6 +507,18 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   .travel-split [data-travel-map="trips"] .travel-stage {
     aspect-ratio: auto;
     height: calc(100vh - #{$travel-top + 110px});
+  }
+}
+
+// Short desktop windows, such as small laptops: a tighter column, so the Map page still fits
+@media (min-width: 901px) and (max-height: 720px) {
+  .travel-hero {
+    --gap: 16px;
+    .travel-headline { font-size: 2.1rem; }
+    .travel-lede { margin-bottom: 1rem; }
+    .travel-stats { margin-bottom: 1.25rem; padding: 0.7rem 0; }
+    .travel-latest li + li { margin-top: 0.6rem; }
+    .travel-ticket { padding-top: 0.5rem; padding-bottom: 0.5rem; }
   }
 }
 
