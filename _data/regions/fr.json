@@ -1,0 +1,92 @@
+{
+ "regions": [
+  {
+   "id": "auvergne-rhone-alpes",
+   "name": "Auvergne-Rhône-Alpes"
+  },
+  {
+   "id": "bourgogne-franche-comte",
+   "name": "Bourgogne-Franche-Comté"
+  },
+  {
+   "id": "brittany",
+   "name": "Brittany"
+  },
+  {
+   "id": "centre-val-de-loire",
+   "name": "Centre-Val de Loire"
+  },
+  {
+   "id": "corsica",
+   "name": "Corsica"
+  },
+  {
+   "id": "grand-est",
+   "name": "Grand Est"
+  },
+  {
+   "id": "hauts-de-france",
+   "name": "Hauts-de-France"
+  },
+  {
+   "id": "ile-de-france",
+   "name": "Île-de-France"
+  },
+  {
+   "id": "normandy",
+   "name": "Normandy"
+  },
+  {
+   "id": "nouvelle-aquitaine",
+   "name": "Nouvelle-Aquitaine"
+  },
+  {
+   "id": "occitanie",
+   "name": "Occitanie"
+  },
+  {
+   "id": "pays-de-la-loire",
+   "name": "Pays de la Loire"
+  },
+  {
+   "id": "provence-alpes-cote-d-azur",
+   "name": "Provence-Alpes-Côte-d'Azur"
+  }
+ ],
+ "places": {
+  "Paris": "ile-de-france",
+  "Lyon": "auvergne-rhone-alpes",
+  "Marseille": "provence-alpes-cote-d-azur",
+  "Calais": "hauts-de-france"
+ },
+ "checked": [
+  [
+   "Paris",
+   [
+    2.35,
+    48.86
+   ]
+  ],
+  [
+   "Lyon",
+   [
+    4.84,
+    45.76
+   ]
+  ],
+  [
+   "Marseille",
+   [
+    5.35,
+    43.3
+   ]
+  ],
+  [
+   "Calais",
+   [
+    1.86,
+    50.95
+   ]
+  ]
+ ]
+}

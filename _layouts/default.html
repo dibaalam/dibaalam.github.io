@@ -21,7 +21,7 @@
       {% endif %}
     </main>
 
-    {% unless page.hide_footer %}
+    {% unless page.hide_footer or layout.hide_footer %}
       {% include footer.html %}
     {% endunless %}
 

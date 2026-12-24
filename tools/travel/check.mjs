@@ -1,0 +1,53 @@
+// Checks every trip file, then creates anything a newly visited country needs. Run before you publish: npm run travel
+import fs from 'node:fs';
+import * as yaml from 'js-yaml';
+import { feature } from 'topojson-client';
+import { geoContains, geoDistance } from 'd3-geo';
+import { sync } from './sync.mjs';
+
+const TRANSPORT = ['flight', 'train', 'bus', 'car', 'ferry', 'cruise'];
+const world = JSON.parse(fs.readFileSync('assets/travel/world.json', 'utf8'));
+const shapes = new Map(feature(world, world.objects.countries).features.map((f) => [f.id, f]));
+const countries = yaml.load(fs.readFileSync('_data/countries.yml', 'utf8'));
+const files = fs.existsSync('_data/trips') ? fs.readdirSync('_data/trips').filter((f) => /\.ya?ml$/.test(f)) : [];
+const errors = [];
+const warnings = [];
+const trips = [];
+
+for (const file of files) {
+  const bad = (text) => errors.push(`${file}: ${text}`);
+  let trip;
+  try { trip = yaml.load(fs.readFileSync(`_data/trips/${file}`, 'utf8')); } catch (e) { bad(e.message); continue; }
+  if (!trip || typeof trip !== 'object') { bad('is empty'); continue; }
+  if (trip.id !== file.replace(/\.ya?ml$/, '')) bad(`id should be "${file.replace(/\.ya?ml$/, '')}", the same as the file name`);
+  if (!trip.title) bad('needs a title');
+  const day = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
+  for (const key of ['start', 'end']) {
+    if (key === 'end' && !trip.end) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day(trip[key])) || Number.isNaN(Date.parse(day(trip[key])))) bad(`${key} should look like 2024-09-07`);
+  }
+  if (trip.end && day(trip.end) < day(trip.start)) bad('ends before it starts');
+  if (!Array.isArray(trip.stops) || !trip.stops.length) { bad('needs at least one stop'); continue; }
+  if (!trip.draft) trips.push(trip);
+  trip.stops.forEach((stop, i) => {
+    const at = `stop ${i + 1}${stop.place ? ` (${stop.place})` : ''}`;
+    if (!stop.place) bad(`${at} needs a place`);
+    if (stop.country === false) return bad(`${at}: write Norway as "NO", with quotes`);
+    if (!(Math.abs(stop.lat) <= 90 && Math.abs(stop.lng) <= 180)) return bad(`${at} needs lat between -90 and 90, and lng between -180 and 180`);
+    if (i && !TRANSPORT.includes(stop.by)) bad(`${at}: "by" should be one of ${TRANSPORT.join(', ')}`);
+    for (const p of stop.via || []) if (!(Array.isArray(p) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180)) bad(`${at}: each "via" point should be [lat, lng]`);
+    if (!countries[stop.country] && !shapes.has(stop.country)) return bad(`${at}: unknown country code "${stop.country}"`);
+    if (!countries[stop.country] && stop.country !== 'AQ' && stop.visit !== false) warnings.push(`${file}: ${at} is in ${stop.country}, which is not in _data/countries.yml, so it is not counted`);
+    // Catches swapped or mistyped coordinates: a stop should be in its country, or within about 60 km of its coast
+    const here = [stop.lng, stop.lat];
+    const shape = shapes.get(stop.country);
+    const near = shape && (geoContains(shape, here) || JSON.stringify(shape.geometry.coordinates ?? []).match(/-?[\d.]+,-?[\d.]+/g)?.some((c) => geoDistance(c.split(',').map(Number), here) < 0.0095));
+    const home = countries[stop.country];
+    if (!near && !(home && geoDistance([home.lng, home.lat], here) < 0.0095)) warnings.push(`${file}: ${at} does not look like it is in ${home?.name ?? stop.country}; check lat and lng`);
+  });
+}
+if (!errors.length) await sync({ trips, countries, world: [...shapes.values()], warn: (text) => warnings.push(text) });
+for (const w of warnings) console.log(`Warning  ${w}`);
+for (const e of errors) console.log(`Error    ${e}`);
+console.log(`${files.length} trip files checked: ${errors.length} errors, ${warnings.length} warnings.`);
+process.exitCode = errors.length ? 1 : 0;

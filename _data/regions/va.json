@@ -1,0 +1,20 @@
+{
+ "regions": [
+  {
+   "id": "vatican-city",
+   "name": "Vatican City"
+  }
+ ],
+ "places": {
+  "Vatican City": "vatican-city"
+ },
+ "checked": [
+  [
+   "Vatican City",
+   [
+    12.453,
+    41.903
+   ]
+  ]
+ ]
+}

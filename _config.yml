@@ -54,6 +54,15 @@ collections:
     permalink: /portfolio/:path/
   personal:
     output: true
+  countries: # travel log country pages
+    output: true
+    permalink: /travel/countries/:path/
+
+defaults:
+  - scope:
+      type: countries
+    values:
+      layout: country
 
 # Build settings
 markdown: kramdown
@@ -72,3 +81,16 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Left out of the published site: Jekyll's own defaults, plus the local travel tools
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - package.json
+  - package-lock.json
+  - tools

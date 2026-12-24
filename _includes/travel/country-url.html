@@ -1,0 +1,4 @@
+{%- comment -%} Sets country_url: the country's page, or its trips until "npm run travel" has made that page {%- endcomment -%}
+{%- assign country_page = site.countries | where: "code", include.code | first -%}
+{%- if country_page -%}{%- assign country_url = country_page.url | relative_url -%}
+{%- else -%}{%- assign country_url = "/travel/trips/?country=" | append: include.code | relative_url -%}{%- endif -%}

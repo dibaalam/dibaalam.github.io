@@ -1,0 +1,5 @@
+<nav class="travel-nav" aria-label="Travel log">
+  <a href="{{ '/travel/' | relative_url }}"{% if page.url == "/travel/" %} aria-current="page"{% endif %}>Map</a>
+  <a href="{{ '/travel/trips/' | relative_url }}"{% if page.url == "/travel/trips/" %} aria-current="page"{% endif %}>Trips</a>
+  <a href="{{ '/travel/collections/countries/' | relative_url }}"{% if page.url contains "/travel/collections/" or page.url contains "/travel/countries/" %} aria-current="true"{% endif %}>Collections</a>
+</nav>

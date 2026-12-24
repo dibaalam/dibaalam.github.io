@@ -1,0 +1,28 @@
+{
+ "regions": [
+  {
+   "id": "gozo",
+   "name": "Gozo"
+  },
+  {
+   "id": "north-west-malta",
+   "name": "North West Malta"
+  },
+  {
+   "id": "south-east-malta",
+   "name": "South East Malta"
+  }
+ ],
+ "places": {
+  "Valletta": "south-east-malta"
+ },
+ "checked": [
+  [
+   "Valletta",
+   [
+    14.52,
+    35.9
+   ]
+  ]
+ ]
+}

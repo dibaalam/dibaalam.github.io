@@ -1,0 +1,80 @@
+// Flat map (SVG): the alternative to the globe on /travel/, and the map on /travel/trips/.
+import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoomIdentity } from 'd3-zoom';
+import { DASH, legsOf, pinsOf, tinyVisited } from './shared.js';
+import { sizeLabels, zoomable } from './svgmap.js';
+
+const W = 960;
+const H = 500;
+
+export function createFlat(stage, { features, data, trips = data.trips, onPick, onHover, reduced }) {
+  const svg = select(stage).append('svg').attr('class', 'travel-flat').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMin')
+    .attr('aria-label', 'Flat world map. Use plus and minus to zoom and the arrow keys to move. Every country is also listed under Collections, and every trip under Trips.');
+  const root = svg.append('g');
+  const projection = geoNaturalEarth1();
+  const path = geoPath(projection);
+  const tiny = tinyVisited(features, data.countries);
+  let shown = { trips, single: false };
+
+  const view = zoomable(stage, svg, root, reduced, 40, () => size());
+
+  function size() {
+    const px = view.px();
+    root.selectAll('.pin').attr('r', (shown.single ? 5 : 3.5) * px).attr('stroke-width', 1.5 * px);
+    root.selectAll('.tiny').attr('r', 4 * px).attr('stroke-width', 1.2 * px);
+    sizeLabels(root, px);
+  }
+
+  function draw() {
+    const pins = pinsOf(shown.trips, shown.single);
+    const legs = shown.trips.flatMap(legsOf);
+    projection.rotate([0, 0]).fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
+    if (shown.single && legs.some(({ line }) => line.coordinates.some((c, i, all) => i && Math.abs(c[0] - all[i - 1][0]) > 180))) {
+      // Centre the map on the trip so a Pacific route is one line, not two halves
+      projection.rotate([-geoCentroid({ type: 'MultiPoint', coordinates: pins.map((p) => [p.lng, p.lat]) })[0], 0]);
+    }
+    root.selectAll('*').remove();
+    root.append('path').attr('class', 'sea').attr('d', path({ type: 'Sphere' }));
+    root.append('g').selectAll('path').data(features).join('path')
+      .attr('class', (f) => (data.countries[f.id] ? 'land is-visited' : 'land')).attr('d', path)
+      .on('pointerenter pointermove', (e, f) => onHover(f, e)).on('pointerleave', () => onHover(null))
+      .on('click', (e, f) => onPick(f));
+    const at = (point) => projection(point) || [-99, -99];
+    root.append('g').selectAll('circle').data(tiny).join('circle').attr('class', 'tiny')
+      .attr('cx', (d) => at(d.point)[0]).attr('cy', (d) => at(d.point)[1])
+      .on('click', (e, d) => onPick({ id: d.id }));
+    const lines = root.append('g').attr('class', 'routes').selectAll('g').data(legs).join('g');
+    lines.append('path').attr('class', 'route-halo').attr('d', (l) => path(l.line));
+    lines.append('path').attr('class', 'route-line').attr('d', (l) => path(l.line)).attr('stroke-dasharray', (l) => (DASH[l.by] || []).join(' ') || null);
+    root.append('g').selectAll('circle').data(pins).join('circle')
+      .attr('class', (p) => (p.visit === false ? 'pin is-layover' : 'pin'))
+      .attr('cx', (p) => at([p.lng, p.lat])[0]).attr('cy', (p) => at([p.lng, p.lat])[1])
+      .append('title').text((p) => p.place);
+    if (shown.single) {
+      root.append('g').selectAll('text').data(pins).join('text')
+        .attr('x', (p) => at([p.lng, p.lat])[0]).attr('y', (p) => at([p.lng, p.lat])[1]).text((p) => p.place);
+    }
+    size();
+  }
+
+  function frame() {
+    let to = zoomIdentity;
+    if (shown.single && shown.trips[0]) {
+      const lines = legsOf(shown.trips[0]).map((l) => l.line);
+      const points = { type: 'MultiPoint', coordinates: pinsOf(shown.trips, true).map((p) => [p.lng, p.lat]) };
+      const [[x0, y0], [x1, y1]] = path.bounds({ type: 'GeometryCollection', geometries: [points, ...lines] });
+      const k = Math.min(40, Math.max(1, 0.72 / Math.max((x1 - x0) / W, (y1 - y0) / H, 0.01)));
+      to = zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k);
+    }
+    view.to(to);
+  }
+
+  draw();
+  new ResizeObserver(size).observe(stage);
+  return {
+    show(trips, single = false) { shown = { trips, single }; draw(); frame(); },
+    reset: view.reset,
+    setVisible(on) { svg.style('display', on ? null : 'none'); if (on) { size(); stage.classList.toggle('is-moved', view.moved()); } }
+  };
+}

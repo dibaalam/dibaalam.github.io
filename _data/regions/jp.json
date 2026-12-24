@@ -1,0 +1,204 @@
+{
+ "regions": [
+  {
+   "id": "aichi",
+   "name": "Aichi"
+  },
+  {
+   "id": "akita",
+   "name": "Akita"
+  },
+  {
+   "id": "aomori",
+   "name": "Aomori"
+  },
+  {
+   "id": "chiba",
+   "name": "Chiba"
+  },
+  {
+   "id": "ehime",
+   "name": "Ehime"
+  },
+  {
+   "id": "fukui",
+   "name": "Fukui"
+  },
+  {
+   "id": "fukuoka",
+   "name": "Fukuoka"
+  },
+  {
+   "id": "fukushima",
+   "name": "Fukushima"
+  },
+  {
+   "id": "gifu",
+   "name": "Gifu"
+  },
+  {
+   "id": "gunma",
+   "name": "Gunma"
+  },
+  {
+   "id": "hiroshima",
+   "name": "Hiroshima"
+  },
+  {
+   "id": "hokkaido",
+   "name": "Hokkaidō"
+  },
+  {
+   "id": "hyogo",
+   "name": "Hyōgo"
+  },
+  {
+   "id": "ibaraki",
+   "name": "Ibaraki"
+  },
+  {
+   "id": "ishikawa",
+   "name": "Ishikawa"
+  },
+  {
+   "id": "iwate",
+   "name": "Iwate"
+  },
+  {
+   "id": "kagawa",
+   "name": "Kagawa"
+  },
+  {
+   "id": "kagoshima",
+   "name": "Kagoshima"
+  },
+  {
+   "id": "kanagawa",
+   "name": "Kanagawa"
+  },
+  {
+   "id": "kochi",
+   "name": "Kōchi"
+  },
+  {
+   "id": "kumamoto",
+   "name": "Kumamoto"
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyōto"
+  },
+  {
+   "id": "mie",
+   "name": "Mie"
+  },
+  {
+   "id": "miyagi",
+   "name": "Miyagi"
+  },
+  {
+   "id": "miyazaki",
+   "name": "Miyazaki"
+  },
+  {
+   "id": "nagano",
+   "name": "Nagano"
+  },
+  {
+   "id": "nagasaki",
+   "name": "Nagasaki"
+  },
+  {
+   "id": "nara",
+   "name": "Nara"
+  },
+  {
+   "id": "niigata",
+   "name": "Niigata"
+  },
+  {
+   "id": "oita",
+   "name": "Ōita"
+  },
+  {
+   "id": "okayama",
+   "name": "Okayama"
+  },
+  {
+   "id": "okinawa",
+   "name": "Okinawa"
+  },
+  {
+   "id": "osaka",
+   "name": "Ōsaka"
+  },
+  {
+   "id": "saga",
+   "name": "Saga"
+  },
+  {
+   "id": "saitama",
+   "name": "Saitama"
+  },
+  {
+   "id": "shiga",
+   "name": "Shiga"
+  },
+  {
+   "id": "shimane",
+   "name": "Shimane"
+  },
+  {
+   "id": "shizuoka",
+   "name": "Shizuoka"
+  },
+  {
+   "id": "tochigi",
+   "name": "Tochigi"
+  },
+  {
+   "id": "tokushima",
+   "name": "Tokushima"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo"
+  },
+  {
+   "id": "tottori",
+   "name": "Tottori"
+  },
+  {
+   "id": "toyama",
+   "name": "Toyama"
+  },
+  {
+   "id": "wakayama",
+   "name": "Wakayama"
+  },
+  {
+   "id": "yamagata",
+   "name": "Yamagata"
+  },
+  {
+   "id": "yamaguchi",
+   "name": "Yamaguchi"
+  },
+  {
+   "id": "yamanashi",
+   "name": "Yamanashi"
+  }
+ ],
+ "places": {
+  "Tokyo": "tokyo"
+ },
+ "checked": [
+  [
+   "Tokyo",
+   [
+    139.69,
+    35.68
+   ]
+  ]
+ ]
+}

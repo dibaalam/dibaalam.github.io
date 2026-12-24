@@ -1,0 +1,25 @@
+{
+  "name": "dibaalam-site-tools",
+  "private": true,
+  "description": "Local tools for the travel log. The website itself is built by Jekyll and does not need this.",
+  "type": "module",
+  "scripts": {
+    "travel": "node tools/travel/check.mjs",
+    "travel:js": "node tools/travel/build-js.mjs",
+    "travel:maps": "node tools/travel/build-maps.mjs"
+  },
+  "devDependencies": {
+    "cldr-core": "^49.0.0",
+    "d3-geo": "^3.1.2",
+    "d3-geo-projection": "^4.0.1",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "esbuild": "^0.28.2",
+    "flag-icons": "^7.9.0",
+    "js-yaml": "^5.6.1",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3"
+  }
+}

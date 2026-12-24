@@ -1,0 +1,11 @@
+# SAMPLE TRIP: shows a route crossing the 180 degree meridian and a layover that does not count.
+id: sample-2-pacific
+title: "Sample: Across the Pacific"
+sample: true
+start: 2023-02-10
+end: 2023-02-26
+stops:
+  - { place: Tokyo, country: JP, lat: 35.68, lng: 139.69 }
+  - { place: Nadi, country: FJ, lat: -17.8, lng: 177.42, by: flight }
+  - { place: Los Angeles, country: US, lat: 33.94, lng: -118.41, by: flight, visit: false }
+  - { place: Mexico City, country: MX, lat: 19.43, lng: -99.13, by: flight }

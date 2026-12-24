@@ -1,0 +1,198 @@
+# Facts shown on country pages. Edit freely: this file is only created once.
+# Population: World Bank (CC BY 4.0). Currency and official languages: Unicode CLDR. Capitals: flag-icons.
+
+"AF": { capital: "Kabul", population: "43.8 million (2025)", currency: "Afghan Afghani (AFN)", language: "Persian, Pashto" }
+"AL": { capital: "Tirana", population: "2.3 million (2025)", currency: "Albanian Lek (ALL)", language: "Albanian" }
+"DZ": { capital: "Algiers", population: "47.4 million (2025)", currency: "Algerian Dinar (DZD)", language: "Arabic, French" }
+"AD": { capital: "Andorra la Vella", population: "82,904 (2025)", currency: "Euro (EUR)", language: "Catalan" }
+"AO": { capital: "Luanda", population: "39.0 million (2025)", currency: "Angolan Kwanza (AOA)", language: "Portuguese" }
+"AG": { capital: "St. John's", population: "94,209 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"AR": { capital: "Buenos Aires", population: "45.9 million (2025)", currency: "Argentine Peso (ARS)", language: "Spanish" }
+"AM": { capital: "Yerevan", population: "3.1 million (2025)", currency: "Armenian Dram (AMD)", language: "Armenian" }
+"AU": { capital: "Canberra", population: "27.6 million (2025)", currency: "Australian Dollar (AUD)", language: "English" }
+"AT": { capital: "Vienna", population: "9.2 million (2025)", currency: "Euro (EUR)", language: "German" }
+"AZ": { capital: "Baku", population: "10.2 million (2025)", currency: "Azerbaijani Manat (AZN)", language: "Azerbaijani, Azerbaijani (Cyrillic)" }
+"BS": { capital: "Nassau", population: "403,033 (2025)", currency: "Bahamian Dollar (BSD)", language: "English" }
+"BH": { capital: "Manama", population: "1.6 million (2025)", currency: "Bahraini Dinar (BHD)", language: "Arabic" }
+"BD": { capital: "Dhaka", population: "175.7 million (2025)", currency: "Bangladeshi Taka (BDT)", language: "Bangla" }
+"BB": { capital: "Bridgetown", population: "282,623 (2025)", currency: "Barbadian Dollar (BBD)", language: "English" }
+"BY": { capital: "Minsk", population: "9.1 million (2025)", currency: "Belarusian Ruble (BYN)", language: "Belarusian, Russian" }
+"BE": { capital: "Brussels", population: "11.9 million (2025)", currency: "Euro (EUR)", language: "German, French, Dutch" }
+"BZ": { capital: "Belmopan", population: "422,924 (2025)", currency: "Belize Dollar (BZD)", language: "English" }
+"BJ": { capital: "Porto-Novo", population: "14.8 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"BT": { capital: "Thimphu", population: "796,682 (2025)", currency: "Bhutanese Ngultrum (BTN), Indian Rupee (INR)", language: "Dzongkha" }
+"BO": { capital: "Sucre", population: "12.6 million (2025)", currency: "Bolivian Boliviano (BOB)", language: "Aymara, Spanish, Quechua" }
+"BA": { capital: "Sarajevo", population: "3.1 million (2025)", currency: "Bosnia-Herzegovina Convertible Mark (BAM)", language: "Bosnian, Bosnian (Cyrillic), Croatian, Serbian, Serbian (Latin)" }
+"BW": { capital: "Gaborone", population: "2.6 million (2025)", currency: "Botswanan Pula (BWP)", language: "English, Tswana" }
+"BR": { capital: "Brasília", population: "212.8 million (2025)", currency: "Brazilian Real (BRL)", language: "Portuguese" }
+"BN": { capital: "Bandar Seri Begawan", population: "466,330 (2025)", currency: "Brunei Dollar (BND)", language: "Malay, Malay (Arabic)" }
+"BG": { capital: "Sofia", population: "6.4 million (2025)", currency: "Euro (EUR)", language: "Bulgarian" }
+"BF": { capital: "Ouagadougou", population: "24.1 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"BI": { capital: "Bujumbura", population: "14.4 million (2025)", currency: "Burundian Franc (BIF)", language: "English, French, Rundi" }
+"CV": { capital: "Praia", population: "527,326 (2025)", currency: "Cape Verdean Escudo (CVE)", language: "Portuguese" }
+"KH": { capital: "Phnom Penh", population: "17.8 million (2025)", currency: "Cambodian Riel (KHR)", language: "Khmer" }
+"CM": { capital: "Yaoundé", population: "29.9 million (2025)", currency: "Central African CFA Franc (XAF)", language: "English, French" }
+"CA": { capital: "Ottawa", population: "41.7 million (2025)", currency: "Canadian Dollar (CAD)", language: "English, French" }
+"CF": { capital: "Bangui", population: "5.5 million (2025)", currency: "Central African CFA Franc (XAF)", language: "French, Sango" }
+"TD": { capital: "N'Djamena", population: "21.0 million (2025)", currency: "Central African CFA Franc (XAF)", language: "Arabic, French" }
+"CL": { capital: "Santiago", population: "19.9 million (2025)", currency: "Chilean Peso (CLP)", language: "Spanish" }
+"CN": { capital: "Beijing", population: "1.41 billion (2025)", currency: "Chinese Yuan (CNY)", language: "Chinese" }
+"CO": { capital: "Bogotá", population: "53.4 million (2025)", currency: "Colombian Peso (COP)", language: "Spanish" }
+"KM": { capital: "Moroni", population: "882,847 (2025)", currency: "Comorian Franc (KMF)", language: "Arabic, French, wni, zdj" }
+"CR": { capital: "San José", population: "5.2 million (2025)", currency: "Costa Rican Colón (CRC)", language: "Spanish" }
+"CI": { capital: "Yamoussoukro", population: "32.7 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"HR": { capital: "Zagreb", population: "3.9 million (2025)", currency: "Euro (EUR)", language: "Croatian" }
+"CU": { capital: "Havana", population: "10.9 million (2025)", currency: "Cuban Peso (CUP)", language: "Spanish" }
+"CY": { capital: "Nicosia", population: "1.4 million (2025)", currency: "Euro (EUR)", language: "Greek, Turkish" }
+"CZ": { capital: "Prague", population: "10.9 million (2025)", currency: "Czech Koruna (CZK)", language: "Czech" }
+"CD": { capital: "Kinshasa", population: "112.8 million (2025)", currency: "Congolese Franc (CDF)", language: "French" }
+"DK": { capital: "Copenhagen", population: "6.0 million (2025)", currency: "Danish Krone (DKK)", language: "Danish" }
+"DJ": { capital: "Djibouti", population: "1.2 million (2025)", currency: "Djiboutian Franc (DJF)", language: "Arabic, French" }
+"DM": { capital: "Roseau", population: "65,871 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"DO": { capital: "Santo Domingo", population: "11.5 million (2025)", currency: "Dominican Peso (DOP)", language: "Spanish" }
+"EC": { capital: "Quito", population: "18.3 million (2025)", currency: "US Dollar (USD)", language: "Spanish, Quechua" }
+"EG": { capital: "Cairo", population: "118.4 million (2025)", currency: "Egyptian Pound (EGP)", language: "Arabic" }
+"SV": { capital: "San Salvador", population: "6.4 million (2025)", currency: "US Dollar (USD)", language: "Spanish" }
+"GQ": { capital: "Malabo", population: "1.9 million (2025)", currency: "Central African CFA Franc (XAF)", language: "Spanish, French, Portuguese" }
+"ER": { capital: "Asmara", population: "3.6 million (2025)", currency: "Eritrean Nakfa (ERN)", language: "Arabic, English, Tigrinya" }
+"EE": { capital: "Tallinn", population: "1.4 million (2025)", currency: "Euro (EUR)", language: "Estonian" }
+"SZ": { capital: "Lobamba, Mbabane", population: "1.3 million (2025)", currency: "Swazi Lilangeni (SZL)", language: "English, Swati" }
+"ET": { capital: "Addis Ababa", population: "135.5 million (2025)", currency: "Ethiopian Birr (ETB)", language: "Amharic" }
+"FM": { capital: "Palikir", population: "113,683 (2025)", currency: "US Dollar (USD)", language: "English" }
+"FJ": { capital: "Suva", population: "933,154 (2025)", currency: "Fijian Dollar (FJD)", language: "English, Fijian, Fiji Hindi" }
+"FI": { capital: "Helsinki", population: "5.6 million (2025)", currency: "Euro (EUR)", language: "Finnish, Swedish" }
+"FR": { capital: "Paris", population: "69.0 million (2025)", currency: "Euro (EUR)", language: "French" }
+"GA": { capital: "Libreville", population: "2.6 million (2025)", currency: "Central African CFA Franc (XAF)", language: "French" }
+"GM": { capital: "Banjul", population: "2.8 million (2025)", currency: "Gambian Dalasi (GMD)", language: "English" }
+"GE": { capital: "Tbilisi", population: "3.9 million (2025)", currency: "Georgian Lari (GEL)", language: "Georgian" }
+"DE": { capital: "Berlin", population: "83.5 million (2025)", currency: "Euro (EUR)", language: "German" }
+"GH": { capital: "Accra", population: "35.1 million (2025)", currency: "Ghanaian Cedi (GHS)", language: "English" }
+"GR": { capital: "Athens", population: "10.4 million (2025)", currency: "Euro (EUR)", language: "Greek" }
+"GD": { capital: "St. George's", population: "117,303 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"GT": { capital: "Guatemala City", population: "18.7 million (2025)", currency: "Guatemalan Quetzal (GTQ)", language: "Spanish" }
+"GN": { capital: "Conakry", population: "15.1 million (2025)", currency: "Guinean Franc (GNF)", language: "French" }
+"GW": { capital: "Bissau", population: "2.2 million (2025)", currency: "West African CFA Franc (XOF)", language: "Portuguese" }
+"GY": { capital: "Georgetown", population: "835,986 (2025)", currency: "Guyanaese Dollar (GYD)", language: "English" }
+"HT": { capital: "Port-au-Prince", population: "11.9 million (2025)", currency: "Haitian Gourde (HTG), US Dollar (USD)", language: "French, Haitian Creole" }
+"HN": { capital: "Tegucigalpa", population: "11.0 million (2025)", currency: "Honduran Lempira (HNL)", language: "Spanish" }
+"HU": { capital: "Budapest", population: "9.5 million (2025)", currency: "Hungarian Forint (HUF)", language: "Hungarian" }
+"IS": { capital: "Reykjavik", population: "391,884 (2025)", currency: "Icelandic Króna (ISK)", language: "Icelandic" }
+"IN": { capital: "New Delhi", population: "1.46 billion (2025)", currency: "Indian Rupee (INR)", language: "English, Hindi" }
+"ID": { capital: "Jakarta", population: "285.7 million (2025)", currency: "Indonesian Rupiah (IDR)", language: "Indonesian" }
+"IR": { capital: "Tehran", population: "92.4 million (2025)", currency: "Iranian Rial (IRR)", language: "Persian" }
+"IQ": { capital: "Baghdad", population: "47.0 million (2025)", currency: "Iraqi Dinar (IQD)", language: "Arabic" }
+"IE": { capital: "Dublin", population: "5.5 million (2025)", currency: "Euro (EUR)", language: "English, Irish" }
+"IL": { capital: "Jerusalem", population: "10.1 million (2025)", currency: "Israeli New Shekel (ILS)", language: "Arabic, Hebrew" }
+"IT": { capital: "Rome", population: "58.9 million (2025)", currency: "Euro (EUR)", language: "Italian" }
+"JM": { capital: "Kingston", population: "2.8 million (2025)", currency: "Jamaican Dollar (JMD)", language: "English" }
+"JP": { capital: "Tokyo", population: "123.4 million (2025)", currency: "Japanese Yen (JPY)", language: "Japanese" }
+"JO": { capital: "Amman", population: "11.5 million (2025)", currency: "Jordanian Dinar (JOD)", language: "Arabic" }
+"KZ": { capital: "Astana", population: "20.8 million (2025)", currency: "Kazakhstani Tenge (KZT)", language: "Kazakh, Russian" }
+"KE": { capital: "Nairobi", population: "57.5 million (2025)", currency: "Kenyan Shilling (KES)", language: "English, Swahili" }
+"KI": { capital: "South Tarawa", population: "136,488 (2025)", currency: "Australian Dollar (AUD)", language: "English, Gilbertese" }
+"KW": { capital: "Kuwait City", population: "4.9 million (2025)", currency: "Kuwaiti Dinar (KWD)", language: "Arabic" }
+"KG": { capital: "Bishkek", population: "7.3 million (2025)", currency: "Kyrgystani Som (KGS)", language: "Kyrgyz, Russian" }
+"LA": { capital: "Vientiane", population: "7.9 million (2025)", currency: "Laotian Kip (LAK)", language: "Lao" }
+"LV": { capital: "Riga", population: "1.9 million (2025)", currency: "Euro (EUR)", language: "Latvian" }
+"LB": { capital: "Beirut", population: "5.8 million (2025)", currency: "Lebanese Pound (LBP)", language: "Arabic" }
+"LS": { capital: "Maseru", population: "2.4 million (2025)", currency: "South African Rand (ZAR), Lesotho Loti (LSL)", language: "English, Southern Sotho" }
+"LR": { capital: "Monrovia", population: "5.7 million (2025)", currency: "Liberian Dollar (LRD)", language: "English" }
+"LY": { capital: "Tripoli", population: "7.5 million (2025)", currency: "Libyan Dinar (LYD)", language: "Arabic" }
+"LI": { capital: "Vaduz", population: "41,057 (2025)", currency: "Swiss Franc (CHF)", language: "German, Swiss German" }
+"LT": { capital: "Vilnius", population: "2.9 million (2025)", currency: "Euro (EUR)", language: "Lithuanian" }
+"LU": { capital: "Luxembourg City", population: "686,466 (2025)", currency: "Euro (EUR)", language: "German, French, Luxembourgish" }
+"MG": { capital: "Antananarivo", population: "32.7 million (2025)", currency: "Malagasy Ariary (MGA)", language: "English, French, Malagasy" }
+"MW": { capital: "Lilongwe", population: "22.2 million (2025)", currency: "Malawian Kwacha (MWK)", language: "English, Nyanja" }
+"MY": { capital: "Kuala Lumpur", population: "36.0 million (2025)", currency: "Malaysian Ringgit (MYR)", language: "Malay" }
+"MV": { capital: "Malé", population: "529,676 (2025)", currency: "Maldivian Rufiyaa (MVR)", language: "Divehi" }
+"ML": { capital: "Bamako", population: "25.2 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"MT": { capital: "Valletta", population: "581,252 (2025)", currency: "Euro (EUR)", language: "English, Maltese" }
+"MH": { capital: "Majuro", population: "36,282 (2025)", currency: "US Dollar (USD)", language: "English, Marshallese" }
+"MR": { capital: "Nouakchott", population: "5.3 million (2025)", currency: "Mauritanian Ouguiya (MRU)", language: "Arabic" }
+"MU": { capital: "Port Louis", population: "1.2 million (2025)", currency: "Mauritian Rupee (MUR)", language: "English, French" }
+"MX": { capital: "Mexico City", population: "131.9 million (2025)", currency: "Mexican Peso (MXN)", language: "Spanish" }
+"MD": { capital: "Chișinău", population: "2.4 million (2025)", currency: "Moldovan Leu (MDL)", language: "Romanian" }
+"MC": { capital: "Monaco", population: "38,341 (2025)", currency: "Euro (EUR)", language: "French" }
+"MN": { capital: "Ulaanbaatar", population: "3.6 million (2025)", currency: "Mongolian Tugrik (MNT)", language: "Mongolian" }
+"ME": { capital: "Podgorica", population: "623,115 (2025)", currency: "Euro (EUR)", language: "Serbian (Latin)" }
+"MA": { capital: "Rabat", population: "38.4 million (2025)", currency: "Moroccan Dirham (MAD)", language: "Arabic, French, Central Atlas Tamazight" }
+"MZ": { capital: "Maputo", population: "35.6 million (2025)", currency: "Mozambican Metical (MZN)", language: "Portuguese" }
+"MM": { capital: "Naypyidaw", population: "54.9 million (2025)", currency: "Myanmar Kyat (MMK)", language: "Burmese" }
+"NA": { capital: "Windhoek", population: "3.1 million (2025)", currency: "Namibian Dollar (NAD), South African Rand (ZAR)", language: "English" }
+"NR": { capital: "Yaren District", population: "12,025 (2025)", currency: "Australian Dollar (AUD)", language: "English, Nauru" }
+"NP": { capital: "Kathmandu", population: "29.6 million (2025)", currency: "Nepalese Rupee (NPR)", language: "Nepali" }
+"NL": { capital: "Amsterdam", population: "18.1 million (2025)", currency: "Euro (EUR)", language: "Dutch" }
+"NZ": { capital: "Wellington", population: "5.3 million (2025)", currency: "New Zealand Dollar (NZD)", language: "English, Māori" }
+"NI": { capital: "Managua", population: "7.0 million (2025)", currency: "Nicaraguan Córdoba (NIO)", language: "Spanish" }
+"NE": { capital: "Niamey", population: "27.9 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"NG": { capital: "Abuja", population: "237.5 million (2025)", currency: "Nigerian Naira (NGN)", language: "English, Yoruba" }
+"KP": { capital: "Pyongyang", population: "26.6 million (2025)", currency: "North Korean Won (KPW)", language: "Korean" }
+"MK": { capital: "Skopje", population: "1.8 million (2025)", currency: "Macedonian Denar (MKD)", language: "Macedonian" }
+"NO": { capital: "Oslo", population: "5.6 million (2025)", currency: "Norwegian Krone (NOK)", language: "Norwegian Bokmål, Norwegian Nynorsk, Norwegian" }
+"OM": { capital: "Muscat", population: "5.5 million (2025)", currency: "Omani Rial (OMR)", language: "Arabic" }
+"PK": { capital: "Islamabad", population: "255.2 million (2025)", currency: "Pakistani Rupee (PKR)", language: "English, Urdu" }
+"PW": { capital: "Ngerulmud", population: "17,663 (2025)", currency: "US Dollar (USD)", language: "English, Palauan" }
+"PS": { capital: "Ramallah", population: "5.4 million (2025)", currency: "Israeli New Shekel (ILS), Jordanian Dinar (JOD)", language: "Arabic" }
+"PA": { capital: "Panama City", population: "4.6 million (2025)", currency: "Panamanian Balboa (PAB), US Dollar (USD)", language: "Spanish" }
+"PG": { capital: "Port Moresby", population: "10.8 million (2025)", currency: "Papua New Guinean Kina (PGK)", language: "English, Hiri Motu, Tok Pisin" }
+"PY": { capital: "Asunción", population: "7.0 million (2025)", currency: "Paraguayan Guarani (PYG)", language: "Spanish, Guarani" }
+"PE": { capital: "Lima", population: "34.6 million (2025)", currency: "Peruvian Sol (PEN)", language: "Spanish, Quechua" }
+"PH": { capital: "Manila", population: "116.8 million (2025)", currency: "Philippine Peso (PHP)", language: "English, Filipino" }
+"PL": { capital: "Warsaw", population: "36.4 million (2025)", currency: "Polish Zloty (PLN)", language: "Polish" }
+"PT": { capital: "Lisbon", population: "11.4 million (2025)", currency: "Euro (EUR)", language: "Portuguese" }
+"QA": { capital: "Doha", population: "2.9 million (2025)", currency: "Qatari Riyal (QAR)", language: "Arabic" }
+"CG": { capital: "Brazzaville", population: "6.5 million (2025)", currency: "Central African CFA Franc (XAF)", language: "French" }
+"RO": { capital: "Bucharest", population: "19.0 million (2025)", currency: "Romanian Leu (RON)", language: "Romanian" }
+"RU": { capital: "Moscow", population: "143.5 million (2025)", currency: "Russian Ruble (RUB)", language: "Russian" }
+"RW": { capital: "Kigali", population: "14.6 million (2025)", currency: "Rwandan Franc (RWF)", language: "English, French, Kinyarwanda" }
+"KN": { capital: "Basseterre", population: "46,922 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"LC": { capital: "Castries", population: "180,149 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"VC": { capital: "Kingstown", population: "99,924 (2025)", currency: "East Caribbean Dollar (XCD)", language: "English" }
+"WS": { capital: "Apia", population: "219,306 (2025)", currency: "Samoan Tala (WST)", language: "English, Samoan" }
+"SM": { capital: "San Marino", population: "34,109 (2025)", currency: "Euro (EUR)", language: "Italian" }
+"ST": { capital: "São Tomé", population: "240,254 (2025)", currency: "São Tomé & Príncipe Dobra (STN)", language: "Portuguese" }
+"SA": { capital: "Riyadh", population: "37.0 million (2025)", currency: "Saudi Riyal (SAR)", language: "Arabic" }
+"SN": { capital: "Dakar", population: "18.9 million (2025)", currency: "West African CFA Franc (XOF)", language: "French, Wolof" }
+"RS": { capital: "Belgrade", population: "6.5 million (2025)", currency: "Serbian Dinar (RSD)", language: "Serbian, Serbian (Latin)" }
+"SC": { capital: "Victoria", population: "122,730 (2025)", currency: "Seychellois Rupee (SCR)", language: "English, French" }
+"SL": { capital: "Freetown", population: "8.8 million (2025)", currency: "Sierra Leonean Leone (SLE)", language: "English" }
+"SG": { capital: "Singapore", population: "6.1 million (2025)", currency: "Singapore Dollar (SGD)", language: "English, Malay, Tamil, Chinese" }
+"SK": { capital: "Bratislava", population: "5.4 million (2025)", currency: "Euro (EUR)", language: "Slovak" }
+"SI": { capital: "Ljubljana", population: "2.1 million (2025)", currency: "Euro (EUR)", language: "Slovenian" }
+"SB": { capital: "Honiara", population: "838,645 (2025)", currency: "Solomon Islands Dollar (SBD)", language: "English" }
+"SO": { capital: "Mogadishu", population: "19.7 million (2025)", currency: "Somali Shilling (SOS)", language: "Arabic, Somali" }
+"ZA": { capital: "Pretoria", population: "64.7 million (2025)", currency: "South African Rand (ZAR)", language: "12 official languages, including Zulu, Xhosa, Afrikaans and English" }
+"KR": { capital: "Seoul", population: "51.7 million (2025)", currency: "South Korean Won (KRW)", language: "Korean" }
+"SS": { capital: "Juba", population: "12.2 million (2025)", currency: "South Sudanese Pound (SSP)", language: "English" }
+"ES": { capital: "Madrid", population: "49.4 million (2025)", currency: "Euro (EUR)", language: "Spanish" }
+"LK": { capital: "Sri Jayawardenepura Kotte, Colombo", population: "21.8 million (2025)", currency: "Sri Lankan Rupee (LKR)", language: "Sinhala, Tamil" }
+"SD": { capital: "Khartoum", population: "51.7 million (2025)", currency: "Sudanese Pound (SDG)", language: "Arabic, English" }
+"SR": { capital: "Paramaribo", population: "639,850 (2025)", currency: "Surinamese Dollar (SRD)", language: "Dutch" }
+"SE": { capital: "Stockholm", population: "10.6 million (2025)", currency: "Swedish Krona (SEK)", language: "Swedish" }
+"CH": { capital: "Bern", population: "9.1 million (2025)", currency: "Swiss Franc (CHF)", language: "German, French, Italian, Romansh" }
+"SY": { capital: "Damascus", population: "25.7 million (2025)", currency: "Syrian Pound (SYP)", language: "Arabic" }
+"TJ": { capital: "Dushanbe", population: "10.8 million (2025)", currency: "Tajikistani Somoni (TJS)", language: "Tajik" }
+"TZ": { capital: "Dodoma", population: "70.5 million (2025)", currency: "Tanzanian Shilling (TZS)", language: "English, Swahili" }
+"TH": { capital: "Bangkok", population: "71.6 million (2025)", currency: "Thai Baht (THB)", language: "Thai" }
+"TL": { capital: "Dili", population: "1.4 million (2025)", currency: "US Dollar (USD)", language: "Portuguese, Tetum" }
+"TG": { capital: "Lomé", population: "8.6 million (2025)", currency: "West African CFA Franc (XOF)", language: "French" }
+"TO": { capital: "Nukuʻalofa", population: "103,742 (2025)", currency: "Tongan Paʻanga (TOP)", language: "English, Tongan" }
+"TT": { capital: "Port of Spain", population: "1.4 million (2025)", currency: "Trinidad & Tobago Dollar (TTD)", language: "English" }
+"TN": { capital: "Tunis", population: "12.3 million (2025)", currency: "Tunisian Dinar (TND)", language: "Arabic, French" }
+"TR": { capital: "Ankara", population: "85.9 million (2025)", currency: "Turkish Lira (TRY)", language: "Turkish" }
+"TM": { capital: "Ashgabat", population: "7.6 million (2025)", currency: "Turkmenistani Manat (TMT)", language: "Turkmen" }
+"TV": { capital: "Funafuti", population: "9,492 (2025)", currency: "Australian Dollar (AUD)", language: "English, Tuvalu" }
+"UG": { capital: "Kampala", population: "51.4 million (2025)", currency: "Ugandan Shilling (UGX)", language: "English, Swahili" }
+"UA": { capital: "Kyiv", population: "39.0 million (2025)", currency: "Ukrainian Hryvnia (UAH)", language: "Russian, Ukrainian" }
+"AE": { capital: "Abu Dhabi", population: "11.5 million (2025)", currency: "United Arab Emirates Dirham (AED)", language: "Arabic" }
+"GB": { capital: "London", population: "69.5 million (2025)", currency: "British Pound (GBP)", language: "English" }
+"US": { capital: "Washington, D.C.", population: "341.8 million (2025)", currency: "US Dollar (USD)", language: "English" }
+"UY": { capital: "Montevideo", population: "3.4 million (2025)", currency: "Uruguayan Peso (UYU)", language: "Spanish" }
+"UZ": { capital: "Tashkent", population: "37.1 million (2025)", currency: "Uzbekistani Som (UZS)", language: "Uzbek, Uzbek (Cyrillic)" }
+"VU": { capital: "Port Vila", population: "335,169 (2025)", currency: "Vanuatu Vatu (VUV)", language: "Bislama, English, French" }
+"VA": { capital: "Vatican City", population: "about 1,000", currency: "Euro (EUR)", language: "Italian" }
+"VE": { capital: "Caracas", population: "28.5 million (2025)", currency: "Venezuelan Bolívar (VES)", language: "Spanish" }
+"VN": { capital: "Hanoi", population: "101.6 million (2025)", currency: "Vietnamese Dong (VND)", language: "Vietnamese" }
+"YE": { capital: "Sana'a", population: "41.8 million (2025)", currency: "Yemeni Rial (YER)", language: "Arabic" }
+"ZM": { capital: "Lusaka", population: "21.9 million (2025)", currency: "Zambian Kwacha (ZMW)", language: "English" }
+"ZW": { capital: "Harare", population: "17.0 million (2025)", currency: "Zimbabwean Gold (ZWG), US Dollar (USD)", language: "English, North Ndebele, Shona" }

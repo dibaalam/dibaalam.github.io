@@ -1,0 +1,92 @@
+{
+ "regions": [
+  {
+   "id": "andalusia",
+   "name": "Andalusia"
+  },
+  {
+   "id": "aragon",
+   "name": "Aragon"
+  },
+  {
+   "id": "asturias",
+   "name": "Asturias"
+  },
+  {
+   "id": "balearic-islands",
+   "name": "Balearic Islands"
+  },
+  {
+   "id": "basque-country",
+   "name": "Basque Country"
+  },
+  {
+   "id": "canary-islands",
+   "name": "Canary Islands"
+  },
+  {
+   "id": "cantabria",
+   "name": "Cantabria"
+  },
+  {
+   "id": "castile-and-leon",
+   "name": "Castile and León"
+  },
+  {
+   "id": "castilla-la-mancha",
+   "name": "Castilla–La Mancha"
+  },
+  {
+   "id": "catalonia",
+   "name": "Catalonia"
+  },
+  {
+   "id": "ceuta",
+   "name": "Ceuta"
+  },
+  {
+   "id": "extremadura",
+   "name": "Extremadura"
+  },
+  {
+   "id": "galicia",
+   "name": "Galicia"
+  },
+  {
+   "id": "la-rioja",
+   "name": "La Rioja"
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid"
+  },
+  {
+   "id": "melilla",
+   "name": "Melilla"
+  },
+  {
+   "id": "murcia",
+   "name": "Murcia"
+  },
+  {
+   "id": "navarre",
+   "name": "Navarre"
+  },
+  {
+   "id": "valencian-community",
+   "name": "Valencian Community"
+  }
+ ],
+ "places": {
+  "Barcelona": "catalonia"
+ },
+ "checked": [
+  [
+   "Barcelona",
+   [
+    2.17,
+    41.35
+   ]
+  ]
+ ]
+}

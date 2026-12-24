@@ -1,0 +1,200 @@
+# Countries that count towards the travel log: 193 UN members plus 2 observer states
+# (Vatican City and Palestine). Edit freely: add a line and it counts everywhere.
+# Keep the quotes around each code, because YAML reads a bare NO (Norway) as "false".
+# lat and lng are where the country's marker or label goes on a map.
+
+"AF": { name: "Afghanistan", continent: Asia, lat: 34.16, lng: 66.5 }
+"AL": { name: "Albania", continent: Europe, lat: 40.65, lng: 20.11 }
+"DZ": { name: "Algeria", continent: Africa, lat: 27.4, lng: 2.81 }
+"AD": { name: "Andorra", continent: Europe, lat: 42.55, lng: 1.54 }
+"AO": { name: "Angola", continent: Africa, lat: -12.18, lng: 17.98 }
+"AG": { name: "Antigua and Barbuda", continent: North America, lat: 17.08, lng: -61.81 }
+"AR": { name: "Argentina", continent: South America, lat: -33.5, lng: -64.17 }
+"AM": { name: "Armenia", continent: Asia, lat: 40.46, lng: 44.8 }
+"AU": { name: "Australia", continent: Oceania, lat: -24.13, lng: 134.05 }
+"AT": { name: "Austria", continent: Europe, lat: 47.52, lng: 14.13 }
+"AZ": { name: "Azerbaijan", continent: Asia, lat: 40.4, lng: 47.21 }
+"BS": { name: "Bahamas", continent: North America, lat: 26.4, lng: -77.15 }
+"BH": { name: "Bahrain", continent: Asia, lat: 26.06, lng: 50.55 }
+"BD": { name: "Bangladesh", continent: Asia, lat: 24.21, lng: 89.68 }
+"BB": { name: "Barbados", continent: North America, lat: 13.16, lng: -59.57 }
+"BY": { name: "Belarus", continent: Europe, lat: 53.82, lng: 28.42 }
+"BE": { name: "Belgium", continent: Europe, lat: 50.26, lng: 5.37 }
+"BZ": { name: "Belize", continent: North America, lat: 17.2, lng: -88.71 }
+"BJ": { name: "Benin", continent: Africa, lat: 10.32, lng: 2.35 }
+"BT": { name: "Bhutan", continent: Asia, lat: 27.54, lng: 90.04 }
+"BO": { name: "Bolivia", continent: South America, lat: -16.67, lng: -64.59 }
+"BA": { name: "Bosnia and Herzegovina", continent: Europe, lat: 43.79, lng: 17.67 }
+"BW": { name: "Botswana", continent: Africa, lat: -22.1, lng: 24.18 }
+"BR": { name: "Brazil", continent: South America, lat: -12.1, lng: -49.56 }
+"BN": { name: "Brunei Darussalam", continent: Asia, lat: 4.45, lng: 114.55 }
+"BG": { name: "Bulgaria", continent: Europe, lat: 42.51, lng: 25.16 }
+"BF": { name: "Burkina Faso", continent: Africa, lat: 12.67, lng: -1.36 }
+"BI": { name: "Burundi", continent: Africa, lat: -3.33, lng: 29.92 }
+"CV": { name: "Cabo Verde", continent: Africa, lat: 15.07, lng: -23.64 }
+"KH": { name: "Cambodia", continent: Asia, lat: 12.65, lng: 104.5 }
+"CM": { name: "Cameroon", continent: Africa, lat: 4.59, lng: 12.47 }
+"CA": { name: "Canada", continent: North America, lat: 60.32, lng: -101.91 }
+"CF": { name: "Central African Republic", continent: Africa, lat: 6.99, lng: 20.91 }
+"TD": { name: "Chad", continent: Africa, lat: 15.14, lng: 18.65 }
+"CL": { name: "Chile", continent: South America, lat: -38.15, lng: -72.32 }
+"CN": { name: "China", continent: Asia, lat: 32.5, lng: 106.34 }
+"CO": { name: "Colombia", continent: South America, lat: 3.37, lng: -73.17 }
+"KM": { name: "Comoros", continent: Africa, lat: -11.73, lng: 43.32 }
+"CR": { name: "Costa Rica", continent: North America, lat: 10.07, lng: -84.08 }
+"CI": { name: "Côte d'Ivoire", continent: Africa, lat: 7.49, lng: -5.57 }
+"HR": { name: "Croatia", continent: Europe, lat: 45.81, lng: 16.37 }
+"CU": { name: "Cuba", continent: North America, lat: 21.33, lng: -77.98 }
+"CY": { name: "Cyprus", continent: Asia, lat: 34.91, lng: 33.08 }
+"CZ": { name: "Czechia", continent: Europe, lat: 49.88, lng: 15.38 }
+"CD": { name: "Democratic Republic of the Congo", continent: Africa, lat: -1.86, lng: 23.46 }
+"DK": { name: "Denmark", continent: Europe, lat: 55.97, lng: 9.02 }
+"DJ": { name: "Djibouti", continent: Africa, lat: 11.98, lng: 42.5 }
+"DM": { name: "Dominica", continent: North America, lat: 15.46, lng: -61.34 }
+"DO": { name: "Dominican Republic", continent: North America, lat: 19.1, lng: -70.65 }
+"EC": { name: "Ecuador", continent: South America, lat: -1.26, lng: -78.19 }
+"EG": { name: "Egypt", continent: Africa, lat: 26.19, lng: 29.45 }
+"SV": { name: "El Salvador", continent: North America, lat: 13.69, lng: -88.89 }
+"GQ": { name: "Equatorial Guinea", continent: Africa, lat: 2.33, lng: 8.99 }
+"ER": { name: "Eritrea", continent: Africa, lat: 15.79, lng: 38.29 }
+"EE": { name: "Estonia", continent: Europe, lat: 58.72, lng: 25.87 }
+"SZ": { name: "Eswatini", continent: Africa, lat: -26.53, lng: 31.47 }
+"ET": { name: "Ethiopia", continent: Africa, lat: 8.03, lng: 39.09 }
+"FM": { name: "Federated States of Micronesia", continent: Oceania, lat: 6.89, lng: 158.23 }
+"FJ": { name: "Fiji", continent: Oceania, lat: -17.83, lng: 177.98 }
+"FI": { name: "Finland", continent: Europe, lat: 63.25, lng: 27.28 }
+"FR": { name: "France", continent: Europe, lat: 46.7, lng: 2.55 }
+"GA": { name: "Gabon", continent: Africa, lat: -0.44, lng: 11.84 }
+"GM": { name: "Gambia", continent: Africa, lat: 13.64, lng: -15 }
+"GE": { name: "Georgia", continent: Asia, lat: 41.87, lng: 43.74 }
+"DE": { name: "Germany", continent: Europe, lat: 50.96, lng: 9.68 }
+"GH": { name: "Ghana", continent: Africa, lat: 7.72, lng: -1.04 }
+"GR": { name: "Greece", continent: Europe, lat: 39.49, lng: 21.73 }
+"GD": { name: "Grenada", continent: North America, lat: 12.11, lng: -61.68 }
+"GT": { name: "Guatemala", continent: North America, lat: 14.98, lng: -90.5 }
+"GN": { name: "Guinea", continent: Africa, lat: 10.62, lng: -10.02 }
+"GW": { name: "Guinea-Bissau", continent: Africa, lat: 12.16, lng: -14.52 }
+"GY": { name: "Guyana", continent: South America, lat: 5.12, lng: -58.94 }
+"HT": { name: "Haiti", continent: North America, lat: 19.26, lng: -72.22 }
+"HN": { name: "Honduras", continent: North America, lat: 14.79, lng: -86.89 }
+"HU": { name: "Hungary", continent: Europe, lat: 47.09, lng: 19.45 }
+"IS": { name: "Iceland", continent: Europe, lat: 64.78, lng: -18.67 }
+"IN": { name: "India", continent: Asia, lat: 22.69, lng: 79.36 }
+"ID": { name: "Indonesia", continent: Asia, lat: -0.95, lng: 101.89 }
+"IR": { name: "Iran", continent: Asia, lat: 32.17, lng: 54.93 }
+"IQ": { name: "Iraq", continent: Asia, lat: 33.09, lng: 43.26 }
+"IE": { name: "Ireland", continent: Europe, lat: 53.08, lng: -7.8 }
+"IL": { name: "Israel", continent: Asia, lat: 30.91, lng: 34.85 }
+"IT": { name: "Italy", continent: Europe, lat: 44.73, lng: 11.08 }
+"JM": { name: "Jamaica", continent: North America, lat: 18.14, lng: -77.32 }
+"JP": { name: "Japan", continent: Asia, lat: 36.14, lng: 138.44 }
+"JO": { name: "Jordan", continent: Asia, lat: 30.81, lng: 36.38 }
+"KZ": { name: "Kazakhstan", continent: Asia, lat: 49.05, lng: 68.69 }
+"KE": { name: "Kenya", continent: Africa, lat: 0.55, lng: 37.91 }
+"KI": { name: "Kiribati", continent: Oceania, lat: 1.82, lng: -157.38 }
+"KW": { name: "Kuwait", continent: Asia, lat: 29.41, lng: 47.31 }
+"KG": { name: "Kyrgyzstan", continent: Asia, lat: 41.67, lng: 74.53 }
+"LA": { name: "Laos", continent: Asia, lat: 19.43, lng: 102.53 }
+"LV": { name: "Latvia", continent: Europe, lat: 57.07, lng: 25.46 }
+"LB": { name: "Lebanon", continent: Asia, lat: 34.13, lng: 35.99 }
+"LS": { name: "Lesotho", continent: Africa, lat: -29.48, lng: 28.25 }
+"LR": { name: "Liberia", continent: Africa, lat: 6.45, lng: -9.46 }
+"LY": { name: "Libya", continent: Africa, lat: 26.64, lng: 18.01 }
+"LI": { name: "Liechtenstein", continent: Europe, lat: 47.11, lng: 9.56 }
+"LT": { name: "Lithuania", continent: Europe, lat: 55.1, lng: 24.09 }
+"LU": { name: "Luxembourg", continent: Europe, lat: 49.73, lng: 6.08 }
+"MG": { name: "Madagascar", continent: Africa, lat: -18.63, lng: 46.7 }
+"MW": { name: "Malawi", continent: Africa, lat: -13.39, lng: 33.61 }
+"MY": { name: "Malaysia", continent: Asia, lat: 2.53, lng: 113.84 }
+"MV": { name: "Maldives", continent: Asia, lat: 4.17, lng: 73.51 }
+"ML": { name: "Mali", continent: Africa, lat: 18.69, lng: -2.04 }
+"MT": { name: "Malta", continent: Europe, lat: 35.89, lng: 14.43 }
+"MH": { name: "Marshall Islands", continent: Oceania, lat: 7.08, lng: 171.19 }
+"MR": { name: "Mauritania", continent: Africa, lat: 19.59, lng: -9.74 }
+"MU": { name: "Mauritius", continent: Africa, lat: -20.3, lng: 57.57 }
+"MX": { name: "Mexico", continent: North America, lat: 23.92, lng: -102.29 }
+"MD": { name: "Moldova", continent: Europe, lat: 47.43, lng: 28.49 }
+"MC": { name: "Monaco", continent: Europe, lat: 43.74, lng: 7.4 }
+"MN": { name: "Mongolia", continent: Asia, lat: 46, lng: 104.15 }
+"ME": { name: "Montenegro", continent: Europe, lat: 42.8, lng: 19.14 }
+"MA": { name: "Morocco", continent: Africa, lat: 31.65, lng: -7.19 }
+"MZ": { name: "Mozambique", continent: Africa, lat: -13.94, lng: 37.84 }
+"MM": { name: "Myanmar", continent: Asia, lat: 21.57, lng: 95.8 }
+"NA": { name: "Namibia", continent: Africa, lat: -20.58, lng: 17.11 }
+"NR": { name: "Nauru", continent: Oceania, lat: -0.52, lng: 166.93 }
+"NP": { name: "Nepal", continent: Asia, lat: 28.3, lng: 83.64 }
+"NL": { name: "Netherlands", continent: Europe, lat: 52.42, lng: 5.61 }
+"NZ": { name: "New Zealand", continent: Oceania, lat: -39.76, lng: 172.79 }
+"NI": { name: "Nicaragua", continent: North America, lat: 12.67, lng: -85.07 }
+"NE": { name: "Niger", continent: Africa, lat: 17.45, lng: 9.5 }
+"NG": { name: "Nigeria", continent: Africa, lat: 9.44, lng: 7.5 }
+"KP": { name: "North Korea", continent: Asia, lat: 39.89, lng: 126.44 }
+"MK": { name: "North Macedonia", continent: Europe, lat: 41.56, lng: 21.56 }
+"NO": { name: "Norway", continent: Europe, lat: 61.36, lng: 9.68 }
+"OM": { name: "Oman", continent: Asia, lat: 22.12, lng: 57.34 }
+"PK": { name: "Pakistan", continent: Asia, lat: 29.33, lng: 68.55 }
+"PW": { name: "Palau", continent: Oceania, lat: 7.52, lng: 134.58 }
+"PS": { name: "Palestine", continent: Asia, lat: 32.23, lng: 35.28 }
+"PA": { name: "Panama", continent: North America, lat: 8.72, lng: -80.35 }
+"PG": { name: "Papua New Guinea", continent: Oceania, lat: -5.7, lng: 143.91 }
+"PY": { name: "Paraguay", continent: South America, lat: -21.67, lng: -60.15 }
+"PE": { name: "Peru", continent: South America, lat: -12.98, lng: -72.9 }
+"PH": { name: "Philippines", continent: Asia, lat: 11.2, lng: 122.47 }
+"PL": { name: "Poland", continent: Europe, lat: 51.99, lng: 19.49 }
+"PT": { name: "Portugal", continent: Europe, lat: 39.61, lng: -8.27 }
+"QA": { name: "Qatar", continent: Asia, lat: 25.24, lng: 51.14 }
+"CG": { name: "Republic of the Congo", continent: Africa, lat: 0.14, lng: 15.9 }
+"RO": { name: "Romania", continent: Europe, lat: 45.73, lng: 24.97 }
+"RU": { name: "Russia", continent: Europe, lat: 58.25, lng: 44.69 }
+"RW": { name: "Rwanda", continent: Africa, lat: -1.9, lng: 30.1 }
+"KN": { name: "Saint Kitts and Nevis", continent: North America, lat: 17.34, lng: -62.76 }
+"LC": { name: "Saint Lucia", continent: North America, lat: 13.89, lng: -60.98 }
+"VC": { name: "Saint Vincent and the Grenadines", continent: North America, lat: 13.09, lng: -61.34 }
+"WS": { name: "Samoa", continent: Oceania, lat: -13.64, lng: -172.44 }
+"SM": { name: "San Marino", continent: Europe, lat: 43.93, lng: 12.44 }
+"ST": { name: "Sao Tome and Principe", continent: Africa, lat: 0.97, lng: 7.02 }
+"SA": { name: "Saudi Arabia", continent: Asia, lat: 23.81, lng: 44.7 }
+"SN": { name: "Senegal", continent: Africa, lat: 15.14, lng: -14.78 }
+"RS": { name: "Serbia", continent: Europe, lat: 43.85, lng: 21.42 }
+"SC": { name: "Seychelles", continent: Africa, lat: -4.68, lng: 55.48 }
+"SL": { name: "Sierra Leone", continent: Africa, lat: 8.62, lng: -11.76 }
+"SG": { name: "Singapore", continent: Asia, lat: 1.37, lng: 103.82 }
+"SK": { name: "Slovakia", continent: Europe, lat: 48.73, lng: 19.05 }
+"SI": { name: "Slovenia", continent: Europe, lat: 46.06, lng: 14.92 }
+"SB": { name: "Solomon Islands", continent: Oceania, lat: -8.03, lng: 159.17 }
+"SO": { name: "Somalia", continent: Africa, lat: 3.57, lng: 45.19 }
+"ZA": { name: "South Africa", continent: Africa, lat: -29.71, lng: 23.67 }
+"KR": { name: "South Korea", continent: Asia, lat: 36.38, lng: 128.13 }
+"SS": { name: "South Sudan", continent: Africa, lat: 7.23, lng: 30.39 }
+"ES": { name: "Spain", continent: Europe, lat: 40.09, lng: -3.46 }
+"LK": { name: "Sri Lanka", continent: Asia, lat: 7.58, lng: 80.7 }
+"SD": { name: "Sudan", continent: Africa, lat: 16.33, lng: 29.26 }
+"SR": { name: "Suriname", continent: South America, lat: 4.14, lng: -55.91 }
+"SE": { name: "Sweden", continent: Europe, lat: 65.86, lng: 19.02 }
+"CH": { name: "Switzerland", continent: Europe, lat: 46.72, lng: 7.46 }
+"SY": { name: "Syria", continent: Asia, lat: 35.01, lng: 38.28 }
+"TJ": { name: "Tajikistan", continent: Asia, lat: 38.2, lng: 72.59 }
+"TZ": { name: "Tanzania", continent: Africa, lat: -6.05, lng: 34.96 }
+"TH": { name: "Thailand", continent: Asia, lat: 15.46, lng: 101.07 }
+"TL": { name: "Timor-Leste", continent: Asia, lat: -8.8, lng: 125.85 }
+"TG": { name: "Togo", continent: Africa, lat: 8.81, lng: 1.06 }
+"TO": { name: "Tonga", continent: Oceania, lat: -21.21, lng: -175.16 }
+"TT": { name: "Trinidad and Tobago", continent: North America, lat: 11, lng: -60.92 }
+"TN": { name: "Tunisia", continent: Africa, lat: 33.69, lng: 9.01 }
+"TR": { name: "Türkiye", continent: Asia, lat: 39.35, lng: 34.51 }
+"TM": { name: "Turkmenistan", continent: Asia, lat: 39.86, lng: 58.68 }
+"TV": { name: "Tuvalu", continent: Oceania, lat: -8.51, lng: 179.21 }
+"UG": { name: "Uganda", continent: Africa, lat: 1.97, lng: 32.95 }
+"UA": { name: "Ukraine", continent: Europe, lat: 49.72, lng: 32.14 }
+"AE": { name: "United Arab Emirates", continent: Asia, lat: 23.47, lng: 54.55 }
+"GB": { name: "United Kingdom", continent: Europe, lat: 52.61, lng: -1.4 }
+"US": { name: "United States of America", continent: North America, lat: 39.54, lng: -97.48 }
+"UY": { name: "Uruguay", continent: South America, lat: -32.96, lng: -55.97 }
+"UZ": { name: "Uzbekistan", continent: Asia, lat: 41.69, lng: 64.01 }
+"VU": { name: "Vanuatu", continent: Oceania, lat: -15.37, lng: 166.91 }
+"VA": { name: "Vatican City", continent: Europe, lat: 41.9, lng: 12.45 }
+"VE": { name: "Venezuela", continent: South America, lat: 7.18, lng: -64.6 }
+"VN": { name: "Vietnam", continent: Asia, lat: 21.72, lng: 105.39 }
+"YE": { name: "Yemen", continent: Asia, lat: 15.33, lng: 45.87 }
+"ZM": { name: "Zambia", continent: Africa, lat: -14.66, lng: 26.4 }
+"ZW": { name: "Zimbabwe", continent: Africa, lat: -18.91, lng: 29.93 }

@@ -175,7 +175,16 @@ $themes: (
     hairline-soft:    rgba(0, 0, 0, 0.08),  // line between ticket title and description
     hairline-strong:  rgba(0, 0, 0, 0.15),  // dashed flight path on the ticket stub
     shadow:           rgba(0, 0, 0, 0.05),
-    shadow-strong:    rgba(0, 0, 0, 0.1)    // offset "sticker" shadows (passport, contact box)
+    shadow-strong:    rgba(0, 0, 0, 0.1),    // offset "sticker" shadows (passport, contact box)
+
+    // Travel log maps (/travel/). Each reuses a colour above. Visited and unvisited land must
+    // stay clearly different in lightness, not only in hue.
+    map-sea:          unquote("var(--header-bg)"),
+    map-land:         unquote("var(--surface)"),
+    map-edge:         unquote("var(--detail-meta)"), // coastlines and borders
+    map-visited:      unquote("var(--board-accent)"),
+    map-route:        unquote("var(--stamp-red)"),
+    map-halo:         unquote("var(--surface)") // outline that keeps routes readable over any colour
   ),
 
   dark: (
@@ -314,7 +323,16 @@ $themes: (
     hairline-soft:    rgba(255, 255, 255, 0.08),
     hairline-strong:  rgba(255, 255, 255, 0.2),
     shadow:           rgba(0, 0, 0, 0.4),
-    shadow-strong:    rgba(0, 0, 0, 0.35)
+    shadow-strong:    rgba(0, 0, 0, 0.35),
+
+    // Travel log maps (/travel/). Each reuses a colour above. Visited and unvisited land must
+    // stay clearly different in lightness, not only in hue.
+    map-sea:          unquote("var(--bg-sky)"),
+    map-land:         unquote("var(--badge-edge)"),
+    map-edge:         unquote("var(--detail-meta)"), // coastlines and borders
+    map-visited:      unquote("var(--board-accent)"),
+    map-route:        unquote("var(--stamp-red)"),
+    map-halo:         unquote("var(--bg)") // outline that keeps routes readable over any colour
   )
 );
 

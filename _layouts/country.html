@@ -1,0 +1,99 @@
+---
+layout: default
+hide_footer: true
+---
+{%- comment -%} A country page. The text comes from _countries/<name>.md; everything else is worked out from the trips. {%- endcomment -%}
+{% include travel/collect.html %}
+{%- assign code = page.code -%}
+{%- assign key = code | downcase -%}
+{%- assign info = site.data.countries[code] -%}
+{%- assign facts = site.data.country_facts[code] -%}
+{%- assign areas = site.data.regions[key] -%}
+{%- comment -%} Trips that visited this country, and "|region@trip" for each region visited {%- endcomment -%}
+{%- assign here = "" | split: "" -%}
+{%- assign seen = "" -%}
+{%- for trip in travel_trips -%}
+  {%- assign was_here = false -%}
+  {%- for stop in trip.stops -%}
+    {%- if stop.country == code and stop.visit != false -%}
+      {%- assign was_here = true -%}
+      {%- assign area = areas.places[stop.place] -%}
+      {%- if area -%}{%- assign seen = seen | append: "|" | append: area | append: "@" | append: trip.id -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if was_here -%}{%- assign here = here | push: trip -%}{%- endif -%}
+{%- endfor -%}
+{%- assign travel_trips = here -%}
+<div class="travel">
+  {% include travel/nav.html %}
+
+  <div class="travel-split travel-country">
+    <section class="travel-map" data-travel-map="country" data-code="{{ code }}" data-regions="{{ '/assets/travel/regions/' | append: key | append: '.json' | relative_url }}" aria-label="Map of {{ info.name | escape }}">
+      {% include travel/map-tools.html legend="country" %}
+    </section>
+
+    <div>
+      <header class="travel-country-head">
+        <img src="{{ '/assets/images/flags/' | append: key | append: '.svg' | relative_url }}" alt="Flag of {{ info.name | escape }}" width="96" height="72">
+        <div>
+          <h1 class="travel-headline">{{ page.title | escape }}</h1>
+          <p class="travel-count">{{ info.continent }} · {{ here.size }} {% if here.size == 1 %}trip{% else %}trips{% endif %}</p>
+        </div>
+      </header>
+
+      {% if here.size > 1 %}
+      <div class="travel-pick" role="group" aria-label="Trips to show" data-pick hidden>
+        <button type="button" class="travel-tool" data-show="" aria-pressed="true">All trips</button>
+        {% for trip in here %}<button type="button" class="travel-tool" data-show="{{ trip.id }}" aria-pressed="false">{% include travel/dates.html trip=trip %}</button>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% assign overview = content | strip %}
+      {% if overview != "" %}<div class="travel-overview">{{ overview }}</div>{% endif %}
+
+      <dl class="travel-facts">
+        {% if facts.capital != "" %}<div><dt>Capital</dt><dd>{{ facts.capital | escape }}</dd></div>{% endif %}
+        <div><dt>Population</dt><dd>{{ facts.population | escape }}</dd></div>
+        <div><dt>Currency</dt><dd>{{ facts.currency | escape }}</dd></div>
+        <div><dt>Language</dt><dd>{{ facts.language | escape }}</dd></div>
+      </dl>
+
+      <h2 class="travel-subhead">Regions <span class="travel-count" data-region-count role="status"></span></h2>
+      <ul class="travel-regions">
+        {% for region in areas.regions %}
+        {%- assign mark = "|" | append: region.id | append: "@" -%}
+        {%- assign region_trips = "" -%}
+        {%- if seen contains mark -%}
+          {%- for trip in here -%}
+            {%- assign trip_mark = mark | append: trip.id | append: "|" -%}
+            {%- assign seen_all = seen | append: "|" -%}
+            {%- if seen_all contains trip_mark -%}{%- assign region_trips = region_trips | append: trip.id | append: " " -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        <li data-region="{{ region.id }}" data-trips="{{ region_trips | strip }}"{% if region_trips != "" %} class="is-visited"{% endif %}>{{ region.name | escape }}<span class="travel-sr">{% if region_trips != "" %}, visited{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+
+      <h2 class="travel-subhead">Trips here</h2>
+      <ul class="travel-latest">
+        {% for trip in here %}
+        <li data-trip="{{ trip.id }}"><a class="travel-ticket" href="{{ '/travel/trips/' | relative_url }}?trip={{ trip.id }}">
+          <span class="travel-ticket-date">{% include travel/dates.html trip=trip %}</span>
+          <span class="travel-ticket-title">{{ trip.title | escape }}</span>
+          <span class="travel-ticket-places">{% assign first_place = true %}{% for stop in trip.stops %}{% if stop.country == code and stop.visit != false %}{% unless first_place %}, {% endunless %}{{ stop.place | escape }}{% assign first_place = false %}{% endif %}{% endfor %}</span>
+        </a></li>
+        {% else %}
+        <li>No trips logged here yet.</li>
+        {% endfor %}
+      </ul>
+
+      {% if page.tips.size > 0 %}
+      <h2 class="travel-subhead">Tips</h2>
+      <ul class="travel-tips">{% for tip in page.tips %}<li>{{ tip | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul>
+      {% endif %}
+      {%- comment -%} Keep the World Bank credit: its CC BY 4.0 licence requires it {%- endcomment %}
+      <p class="travel-note">Population: <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">World Bank</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Currency and languages: Unicode CLDR.</p>
+    </div>
+  </div>
+</div>
+{% include travel/data.html %}

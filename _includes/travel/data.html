@@ -1,0 +1,8 @@
+{%- comment -%} Hands the trips to the map script. Needs travel/collect.html first. {%- endcomment -%}
+<script type="application/json" id="travel-data">
+{"trips":{{ travel_trips | jsonify | replace: "</", "<\/" }},
+"countries":{ {%- for code in travel_countries -%}{%- assign c = site.data.countries[code] -%}{%- include travel/country-url.html code=code -%}{{ code | jsonify }}:{"name":{{ c.name | jsonify }},"lat":{{ c.lat }},"lng":{{ c.lng }},"url":{{ country_url | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} },
+"world":{{ "/assets/travel/world.json" | relative_url | jsonify }}}
+</script>
+<link rel="preload" href="{{ '/assets/travel/world.json' | relative_url }}" as="fetch" crossorigin>
+<script type="module" src="{{ '/assets/travel/js/map.js' | relative_url }}"></script>

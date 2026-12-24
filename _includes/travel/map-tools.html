@@ -1,0 +1,37 @@
+{%- comment -%}
+  The map, with its small controls laid over the top-left corner. Controls stay hidden until the script runs.
+  Map data: Natural Earth (naturalearthdata.com). It is public domain, so no credit is needed on the page.
+  If you switch to another map source, check its licence: most others, such as OpenStreetMap, require a visible credit.
+  Zoom: scroll, pinch, double-click, or the + and - keys. Reset only shows once the view has moved.
+{%- endcomment -%}
+<div class="travel-stage" data-stage>
+  {%- if include.globe %}<div class="travel-orb" data-orb aria-hidden="true"></div>{% endif -%}
+  <div class="travel-tip" data-tip hidden></div>
+</div>
+<div class="travel-tools" data-tools hidden>
+  {%- if include.globe %}
+  <div class="travel-switch" role="group" aria-label="Map style">
+    <button type="button" data-view="globe" aria-pressed="true">Globe</button>
+    <button type="button" data-view="flat" aria-pressed="false">Flat</button>
+  </div>
+  <button type="button" class="travel-mini" data-spin aria-label="Pause spin" title="Pause spin" hidden>
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="when-on" d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/><path class="when-off" d="M3 1.2v9.6L10.5 6z"/></svg>
+  </button>
+  {%- endif %}
+  <button type="button" class="travel-mini travel-reset" data-reset-view>Reset</button>
+</div>
+{% if include.legend == "country" %}
+<ul class="travel-legend" aria-label="Map key">
+  <li><span class="travel-swatch is-visited"></span>Visited region</li>
+  <li><span class="travel-swatch"></span>Not yet</li>
+  <li><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" class="route-line is-flight"/></svg>Route between cities</li>
+</ul>
+{% elsif include.legend == "routes" %}
+<ul class="travel-legend" aria-label="Line styles">
+  {%- assign modes = "Flight,Train,Bus,Car,Ferry,Cruise" | split: "," -%}
+  {%- for mode in modes %}
+  <li><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" class="route-line is-{{ mode | downcase }}"/></svg>{{ mode }}</li>
+  {%- endfor %}
+</ul>
+{% endif %}
+<noscript><p class="travel-note">The map needs JavaScript. Every country is also listed under Collections, and every trip under Trips.</p></noscript>

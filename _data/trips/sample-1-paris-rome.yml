@@ -1,0 +1,13 @@
+# SAMPLE TRIP: made up to show how the page works. Delete every _data/trips/sample-*.yml file.
+id: sample-1-paris-rome
+title: "Sample: Paris to Rome"
+sample: true
+start: 2019-05-04
+end: 2019-05-13
+stops:
+  - { place: Toronto, country: CA, lat: 43.65, lng: -79.38, visit: false }
+  - { place: Paris, country: FR, lat: 48.86, lng: 2.35, by: flight }
+  - { place: Lyon, country: FR, lat: 45.76, lng: 4.84, by: train }
+  - { place: Milan, country: IT, lat: 45.46, lng: 9.19, by: train }
+  - { place: Rome, country: IT, lat: 41.9, lng: 12.5, by: car }
+  - { place: Vatican City, country: VA, lat: 41.903, lng: 12.453, by: bus }

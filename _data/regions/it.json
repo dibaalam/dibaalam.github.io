@@ -1,0 +1,112 @@
+{
+ "regions": [
+  {
+   "id": "abruzzo",
+   "name": "Abruzzo"
+  },
+  {
+   "id": "aosta-valley",
+   "name": "Aosta Valley"
+  },
+  {
+   "id": "apulia",
+   "name": "Apulia"
+  },
+  {
+   "id": "basilicata",
+   "name": "Basilicata"
+  },
+  {
+   "id": "calabria",
+   "name": "Calabria"
+  },
+  {
+   "id": "campania",
+   "name": "Campania"
+  },
+  {
+   "id": "emilia-romagna",
+   "name": "Emilia-Romagna"
+  },
+  {
+   "id": "friuli-venezia-giulia",
+   "name": "Friuli-Venezia Giulia"
+  },
+  {
+   "id": "lazio",
+   "name": "Lazio"
+  },
+  {
+   "id": "liguria",
+   "name": "Liguria"
+  },
+  {
+   "id": "lombardy",
+   "name": "Lombardy"
+  },
+  {
+   "id": "marche",
+   "name": "Marche"
+  },
+  {
+   "id": "molise",
+   "name": "Molise"
+  },
+  {
+   "id": "piedmont",
+   "name": "Piedmont"
+  },
+  {
+   "id": "sardinia",
+   "name": "Sardinia"
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily"
+  },
+  {
+   "id": "trentino-alto-adige",
+   "name": "Trentino-Alto Adige"
+  },
+  {
+   "id": "tuscany",
+   "name": "Tuscany"
+  },
+  {
+   "id": "umbria",
+   "name": "Umbria"
+  },
+  {
+   "id": "veneto",
+   "name": "Veneto"
+  }
+ ],
+ "places": {
+  "Milan": "lombardy",
+  "Rome": "lazio",
+  "Naples": "campania"
+ },
+ "checked": [
+  [
+   "Milan",
+   [
+    9.19,
+    45.46
+   ]
+  ],
+  [
+   "Rome",
+   [
+    12.5,
+    41.9
+   ]
+  ],
+  [
+   "Naples",
+   [
+    14.26,
+    40.84
+   ]
+  ]
+ ]
+}
