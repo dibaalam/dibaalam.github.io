@@ -6,24 +6,4 @@
 #   colour: sand, periwinkle, indigo, paper, coral or sky
 
 - { code: LHR, city: London }
-
-# SAMPLE AIRPORTS: made up to show how the page works. Delete every line with "sample: true".
-- { code: AMS, city: Amsterdam, sample: true }
-- { code: BCN, city: Barcelona, sample: true }
-- { code: CDG, city: Paris, sample: true }
-- { code: DXB, city: Dubai, sample: true }
-- { code: FCO, city: Rome, sample: true }
-- { code: GRU, city: "São Paulo", sample: true }
-- { code: HND, city: Tokyo, sample: true }
-- { code: JFK, city: "New York", sample: true }
-- { code: KEF, city: "Reykjavík", sample: true }
-- { code: LAX, city: "Los Angeles", sample: true }
-- { code: MLA, city: Malta, sample: true }
-- { code: NAN, city: Nadi, sample: true }
-- { code: SFO, city: "San Francisco", sample: true }
-- { code: SIN, city: Singapore, sample: true }
-- { code: SXM, city: "St. Maarten", sample: true }
-- { code: SYD, city: Sydney, sample: true }
-- { code: YUL, city: "Montréal", sample: true }
-- { code: YVR, city: Vancouver, sample: true }
-- { code: YYZ, city: Toronto, sample: true }
+- { code: YYZ, city: Toronto }
