@@ -11,6 +11,9 @@ const shapes = new Map(feature(world, world.objects.countries).features.map((f) 
 const countries = yaml.load(fs.readFileSync('_data/countries.yml', 'utf8'));
 const territories = yaml.load(fs.readFileSync('_data/territories.yml', 'utf8')) ?? {};
 const places = { ...countries, ...territories };
+const landmarks = yaml.load(fs.readFileSync('_data/landmarks.yml', 'utf8')) ?? [];
+const art = yaml.load(fs.readFileSync('_data/landmark_art.yml', 'utf8')) ?? {};
+const landmarkIds = landmarks.map((l) => l.id);
 const files = fs.existsSync('_data/trips') ? fs.readdirSync('_data/trips').filter((f) => /\.ya?ml$/.test(f)) : [];
 const errors = [];
 const warnings = [];
@@ -30,6 +33,8 @@ for (const file of files) {
   }
   if (trip.end && day(trip.end) < day(trip.start)) bad('ends before it starts');
   if (!Array.isArray(trip.stops) || !trip.stops.length) { bad('needs at least one stop'); continue; }
+  if (trip.landmarks && !Array.isArray(trip.landmarks)) bad('landmarks should be a list, like [eiffel-tower, colosseum]');
+  else for (const id of trip.landmarks ?? []) if (!landmarkIds.includes(id)) bad(`landmark "${id}" is not in _data/landmarks.yml`);
   if (!trip.draft) trips.push(trip);
   trip.stops.forEach((stop, i) => {
     const at = `stop ${i + 1}${stop.place ? ` (${stop.place})` : ''}`;
@@ -47,6 +52,12 @@ for (const file of files) {
     const home = places[stop.country];
     if (!near && !(home && geoDistance([home.lng, home.lat], here) < 0.0095)) warnings.push(`${file}: ${at} does not look like it is in ${home?.name ?? stop.country}; check lat and lng`);
   });
+}
+for (const [i, l] of landmarks.entries()) {
+  if (!l.id || !l.name) errors.push(`landmarks.yml: landmark ${i + 1} needs an id and a name`);
+  else if (landmarkIds.indexOf(l.id) !== i) errors.push(`landmarks.yml: "${l.id}" is there twice`);
+  if (l.id && !art[l.id]) warnings.push(`landmarks.yml: ${l.name} has no drawing in landmark_art.yml, so it gets a star`);
+  if (!places[l.country] && !l.continent) errors.push(`landmarks.yml: ${l.name} has an unknown country code "${l.country}"`);
 }
 for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);
 if (!errors.length) await sync({ trips, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });

@@ -2,6 +2,7 @@
 id: sample-2-pacific
 title: "Sample: Across the Pacific"
 sample: true
+landmarks: [mount-fuji]
 start: 2023-02-10
 end: 2023-02-26
 stops:

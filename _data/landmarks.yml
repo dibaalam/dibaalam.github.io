@@ -1,0 +1,77 @@
+# Landmarks in the passport (/travel/collections/landmarks/). Edit freely: add, remove or reorder lines.
+# To mark one as visited, list its id in a trip file, for example:   landmarks: [eiffel-tower, colosseum]
+# The date and the link then come from that trip. Until then it shows as "Not yet".
+# country is a code from countries.yml or territories.yml, and decides which continent's page it is on.
+# unesco: true means it is a UNESCO World Heritage Site, or stands inside one (the Eiffel Tower is part of
+# "Paris, Banks of the Seine"). Leave it out otherwise. The full list: https://whc.unesco.org/en/list/
+# Its line drawing is in landmark_art.yml, under the same id. Without one it gets a star.
+
+# Europe
+- { id: eiffel-tower, name: "Eiffel Tower", country: "FR", unesco: true }
+- { id: colosseum, name: "Colosseum", country: "IT", unesco: true }
+- { id: sagrada-familia, name: "Sagrada Família", country: "ES", unesco: true }
+- { id: stonehenge, name: "Stonehenge", country: "GB", unesco: true }
+- { id: parthenon, name: "Parthenon", country: "GR", unesco: true }
+- { id: leaning-tower-of-pisa, name: "Leaning Tower of Pisa", country: "IT", unesco: true }
+- { id: mont-saint-michel, name: "Mont-Saint-Michel", country: "FR", unesco: true }
+- { id: neuschwanstein, name: "Neuschwanstein Castle", country: "DE", unesco: true }
+- { id: kinderdijk-windmills, name: "Kinderdijk Windmills", country: "NL", unesco: true }
+- { id: st-basils-cathedral, name: "St. Basil's Cathedral", country: "RU", unesco: true }
+- { id: tower-bridge, name: "Tower Bridge", country: "GB" }
+- { id: matterhorn, name: "Matterhorn", country: "CH" }
+
+# Asia
+- { id: mount-fuji, name: "Mount Fuji", country: "JP", unesco: true }
+- { id: great-wall, name: "Great Wall", country: "CN", unesco: true }
+- { id: taj-mahal, name: "Taj Mahal", country: "IN", unesco: true }
+- { id: petra, name: "Petra", country: "JO", unesco: true }
+- { id: angkor-wat, name: "Angkor Wat", country: "KH", unesco: true }
+- { id: borobudur, name: "Borobudur", country: "ID", unesco: true }
+- { id: ha-long-bay, name: "Ha Long Bay", country: "VN", unesco: true }
+- { id: itsukushima-shrine, name: "Itsukushima Shrine", country: "JP", unesco: true }
+- { id: cappadocia, name: "Cappadocia", country: "TR", unesco: true }
+- { id: burj-khalifa, name: "Burj Khalifa", country: "AE" }
+- { id: petronas-towers, name: "Petronas Towers", country: "MY" }
+- { id: marina-bay-sands, name: "Marina Bay Sands", country: "SG" }
+
+# North America
+- { id: chichen-itza, name: "Chichén Itzá", country: "MX", unesco: true }
+- { id: statue-of-liberty, name: "Statue of Liberty", country: "US", unesco: true }
+- { id: grand-canyon, name: "Grand Canyon", country: "US", unesco: true }
+- { id: niagara-falls, name: "Niagara Falls", country: "CA" }
+- { id: cn-tower, name: "CN Tower", country: "CA" }
+- { id: moraine-lake, name: "Moraine Lake", country: "CA", unesco: true }
+- { id: chateau-frontenac, name: "Château Frontenac", country: "CA", unesco: true }
+- { id: old-faithful, name: "Old Faithful", country: "US", unesco: true }
+- { id: tikal, name: "Tikal", country: "GT", unesco: true }
+- { id: great-blue-hole, name: "Great Blue Hole", country: "BZ", unesco: true }
+- { id: golden-gate-bridge, name: "Golden Gate Bridge", country: "US" }
+- { id: empire-state-building, name: "Empire State Building", country: "US" }
+
+# Africa
+- { id: pyramids-of-giza, name: "Pyramids of Giza", country: "EG", unesco: true }
+- { id: victoria-falls, name: "Victoria Falls", country: "ZW", unesco: true }
+- { id: kilimanjaro, name: "Kilimanjaro", country: "TZ", unesco: true }
+- { id: table-mountain, name: "Table Mountain", country: "ZA", unesco: true }
+- { id: lalibela, name: "Lalibela Churches", country: "ET", unesco: true }
+- { id: baobab-avenue, name: "Avenue of the Baobabs", country: "MG" }
+
+# South America
+- { id: machu-picchu, name: "Machu Picchu", country: "PE", unesco: true }
+- { id: christ-the-redeemer, name: "Christ the Redeemer", country: "BR", unesco: true }
+- { id: easter-island, name: "Easter Island", country: "CL", unesco: true }
+- { id: iguazu-falls, name: "Iguazú Falls", country: "AR", unesco: true }
+- { id: galapagos-islands, name: "Galápagos Islands", country: "EC", unesco: true }
+- { id: salar-de-uyuni, name: "Salar de Uyuni", country: "BO" }
+
+# Oceania
+- { id: sydney-opera-house, name: "Sydney Opera House", country: "AU", unesco: true }
+- { id: uluru, name: "Uluru", country: "AU", unesco: true }
+- { id: milford-sound, name: "Milford Sound", country: "NZ", unesco: true }
+- { id: great-barrier-reef, name: "Great Barrier Reef", country: "AU", unesco: true }
+- { id: sydney-harbour-bridge, name: "Sydney Harbour Bridge", country: "AU" }
+- { id: bora-bora, name: "Bora Bora", country: "PF" }
+
+# Antarctica belongs to no country, so its continent is given instead
+- { id: antarctic-peninsula, name: "Antarctic Peninsula", continent: Antarctica }
+- { id: south-pole, name: "South Pole", continent: Antarctica }

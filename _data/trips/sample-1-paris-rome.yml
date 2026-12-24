@@ -2,6 +2,7 @@
 id: sample-1-paris-rome
 title: "Sample: Paris to Rome"
 sample: true
+landmarks: [eiffel-tower, colosseum]
 start: 2019-05-04
 end: 2019-05-13
 stops:

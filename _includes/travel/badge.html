@@ -1,0 +1,19 @@
+{%- comment -%} One landmark's round badge. Filled and dated if a trip lists it, otherwise a dashed outline.
+  Use: include travel/badge.html landmark=landmark  (needs travel/collect.html first) {%- endcomment -%}
+{%- assign b = include.landmark -%}
+{%- assign b_place = site.data.countries[b.country] | default: site.data.territories[b.country] -%}
+{%- assign b_trip = nil -%}
+{%- for trip in travel_trips -%}{%- if trip.landmarks contains b.id -%}{%- assign b_trip = trip -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} Trips run newest first, so the last match is the first visit {%- endcomment -%}
+<li class="travel-badge{% if b_trip %} is-earned{% endif %}">
+  {% if b_trip %}<a href="{{ '/travel/trips/' | relative_url }}?trip={{ b_trip.id }}">{% else %}<div>{% endif %}
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="edge" cx="60" cy="60" r="55"/>
+      {% if b_trip %}<circle class="ring" cx="60" cy="60" r="47"/>{% endif %}
+      <path class="art" transform="translate(28 28)" d="{{ site.data.landmark_art[b.id] | default: 'M32 8l7 17 18 1-14 12 5 18-16-10-16 10 5-18L7 26l18-1z' }}"/>
+    </svg>
+    <strong>{{ b.name | escape }}</strong>
+    <span>{{ b_place.name | default: b.continent | escape }}</span>
+    {% if b_trip %}<small>{% if b_trip.sample %}Sample · {% endif %}{% include travel/dates.html trip=b_trip %}</small>{% else %}<span class="travel-sr">Not visited yet</span>{% endif %}
+  {% if b_trip %}</a>{% else %}</div>{% endif %}
+</li>

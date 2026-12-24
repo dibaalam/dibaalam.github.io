@@ -2,6 +2,7 @@
 id: sample-3-cruise
 title: "Sample: Mediterranean cruise"
 sample: true
+landmarks: [sagrada-familia]
 start: 2024-09-07
 end: 2024-09-14
 stops:

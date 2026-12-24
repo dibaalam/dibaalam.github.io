@@ -1,0 +1,224 @@
+// The landmarks passport (/travel/collections/landmarks/). Scrolling turns the pages: tools/travel/src/book.js.
+// Without JavaScript, or in a very short window, the pages are a plain list instead (the first block below).
+
+.travel-passport {
+  // Badge inks: each has a contrast of at least 4.5 to 1 with the page
+  --ink-1: #b3261e;
+  --ink-2: #1f4e9c;
+  --ink-3: #2c6b3f;
+  --ink-4: #6a3a8c;
+  --cover: #22305c; // the cover looks the same in both themes, like a real one
+  --cover-gold: #e3c16a;
+}
+[data-theme="dark"] .travel-passport { --ink-1: #ff9a91; --ink-2: #9dbbff; --ink-3: #93d3a7; --ink-4: #d4b0ef; }
+
+.travel-book { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+.travel-page {
+  box-sizing: border-box;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--passport-fold);
+  border-radius: 10px;
+  background-color: var(--passport-bg);
+  // Faint curved lines, like security paper
+  background-image: repeating-radial-gradient(circle at 50% 130%, transparent 0 9px, var(--hairline-soft) 9px 10px);
+  color: var(--passport-name);
+
+  &.is-cover, &.is-inside, &[data-wide-only] { display: none; }
+  h2, .travel-page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 0.6rem;
+    font-family: $mono-font;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--passport-name);
+    span { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  }
+  p { margin: 0 0 1rem; font-size: 0.9rem; line-height: 1.5; }
+  .travel-bearer { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+  dl { display: flex; gap: 2rem; margin: 0 0 1rem; padding: 0.8rem 0; border-top: 1px dashed var(--passport-fold); border-bottom: 1px dashed var(--passport-fold); font-family: $mono-font; }
+  dt { font-size: 0.75rem; font-weight: 400; }
+  dd { margin: 0; font-size: 1.6rem; font-weight: 700; line-height: 1.2; span { font-size: 0.85rem; font-weight: 400; } }
+}
+.travel .travel-page ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 0.5rem; }
+.travel .travel-page .travel-passport-rows {
+  display: block;
+  margin-bottom: 0.8rem;
+  li + li { border-top: 1px dotted var(--passport-fold); }
+  a, a:visited { display: flex; justify-content: space-between; padding: 0.3rem 0; font-size: 0.9rem; line-height: 1.4; color: var(--passport-name); }
+  a:hover { text-decoration: none; span { text-decoration: underline; } }
+  b { font-family: $mono-font; font-size: 0.8rem; font-weight: 400; }
+}
+.travel .travel-book-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  a, a:visited {
+    display: block;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--passport-fold);
+    border-radius: 4px;
+    background: var(--passport-panel);
+    font-family: $mono-font;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--passport-name);
+  }
+  a:hover { border-color: var(--passport-name); text-decoration: none; }
+  a[aria-current] { background: var(--button-bg); border-color: var(--button-bg); color: var(--text-inverse); font-weight: 700; }
+}
+.travel-passport-hint { display: none; }
+
+.travel-badge {
+  text-align: center;
+  a, a:visited, div { display: block; color: var(--passport-name); }
+  svg { display: block; width: var(--badge, 110px); height: var(--badge, 110px); margin: 0 auto 0.3rem; overflow: visible; }
+  strong { display: block; font-size: 0.8rem; line-height: 1.25; }
+  span:not(.travel-sr) { display: block; font-size: 0.75rem; line-height: 1.35; }
+  small { display: block; font-family: $mono-font; font-size: 0.7rem; line-height: 1.4; }
+  .edge { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-dasharray: 6 5; }
+  .art { fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  &:not(.is-earned) div { color: var(--text-muted); }
+
+  &.is-earned {
+    svg { transform: rotate(-7deg); color: var(--ink-1); transition: transform 0.2s ease; }
+    // A row of round dots along the rim gives the badge a scalloped edge
+    .edge { fill: currentColor; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 8.64; }
+    .ring { fill: none; stroke: var(--passport-bg); stroke-width: 1.6; }
+    .art { stroke: var(--passport-bg); stroke-width: 2; }
+    a:hover { text-decoration: none; strong { text-decoration: underline; } svg { transform: rotate(0deg); } }
+  }
+  &.is-earned:nth-child(2) svg { color: var(--ink-2); transform: rotate(6deg); }
+  &.is-earned:nth-child(3) svg { color: var(--ink-3); transform: rotate(4deg); }
+  &.is-earned:nth-child(4) svg { color: var(--ink-4); transform: rotate(-5deg); }
+  &.is-earned:nth-child(5) svg { color: var(--ink-2); transform: rotate(-3deg); }
+  &.is-earned:nth-child(6) svg { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .travel-badge.is-earned svg { transition: none; } }
+
+// The book. These media queries match book.js.
+@media (min-height: 580px) {
+  .travel-passport.is-book {
+    --steps: var(--narrow);
+    height: calc(100vh - #{$travel-top} + var(--steps) * 55vh);
+    height: calc(100svh - #{$travel-top} + var(--steps) * 55svh);
+    margin-bottom: -3rem; // cancels the space below travel pages, so the book stays put to the very end
+
+    .travel-passport-stage {
+      position: sticky;
+      top: $travel-top;
+      height: calc(100vh - #{$travel-top + 2px}); // 2px spare, so rounding never nudges it at the very end
+      height: calc(100svh - #{$travel-top + 2px});
+    }
+    .travel-subnav { margin-bottom: 0.8rem; }
+    .travel-passport-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin-bottom: 0.7rem; }
+    .travel-headline { margin: 0; font-size: 1.7rem; letter-spacing: -0.5px; }
+    .travel-lede { margin: 0; font-size: 0.9rem; }
+    .travel-passport-hint { display: inline; }
+    .travel-book-area { container-type: inline-size; }
+
+    .travel-book {
+      --page-h: min(100svh - 330px, 100cqw / 0.704, 640px);
+      --page-w: calc(var(--page-h) * 0.704);
+      --badge: min(var(--page-h) * 0.215, var(--page-h) / 3 - 78px); // three rows, with room for their labels
+      display: block;
+      position: relative;
+      width: var(--page-w);
+      margin: 0 auto;
+    }
+    .travel-book-tabs { justify-content: center; width: 100cqw; margin: 0 0 0.7rem calc((var(--page-w) - 100cqw) / 2); }
+    .travel-page {
+      position: absolute;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden; // until the script has placed it
+      width: var(--page-w);
+      height: var(--page-h);
+      padding: calc(var(--page-h) * 0.035) calc(var(--page-h) * 0.04);
+      overflow: hidden;
+      transform-origin: 0 50%;
+      box-shadow: 5px 5px 0 var(--shadow-strong);
+      &::after { // darkens as the page lifts
+        content: "";
+        position: absolute;
+        top: 0; right: 0; bottom: 0; left: 0;
+        background: #000;
+        opacity: calc(var(--shade, 0) * 0.45);
+        pointer-events: none;
+      }
+    }
+    .is-cover { visibility: visible; }
+    .travel-page ul { flex: 1; grid-template-rows: repeat(3, minmax(0, 1fr)); align-items: center; gap: 0 0.4rem; } // rows line up across facing pages
+
+    .travel-page .travel-passport-rows { flex: none; }
+    @media (max-height: 760px) { // short windows: tighter, and without the note
+      .travel-bearer { margin-bottom: 0.4rem; font-size: 1.2rem; }
+      .travel-page dl { margin-bottom: 0.3rem; padding: 0.35rem 0; }
+      .travel-page dd { font-size: 1.2rem; }
+      .travel-passport-rows a { padding: 0.12rem 0; }
+      .travel-passport-key { display: none; }
+      .travel-badge strong { font-size: 0.72rem; }
+      .travel-badge span:not(.travel-sr) { font-size: 0.68rem; line-height: 1.25; }
+      .travel-badge small { font-size: 0.62rem; }
+    }
+
+    .is-cover, .is-inside { background: var(--cover); border-color: var(--cover); color: var(--cover-gold); }
+    .is-cover {
+      align-items: center;
+      justify-content: center;
+      svg { width: 46%; margin-bottom: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      p { margin: 0 0 0.4rem; font-family: $mono-font; font-size: 0.8rem; }
+      p:first-of-type { font-size: 1.5rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+      &::before { content: ""; position: absolute; top: 14px; right: 14px; bottom: 14px; left: 14px; border: 1.5px solid currentColor; border-radius: 6px; }
+    }
+  }
+}
+@media (min-height: 580px) and (min-width: 901px) {
+  .travel-passport.is-book {
+    --steps: var(--wide);
+    .travel-book {
+      --page-h: min(100svh - 250px, (100cqw - 240px) / 1.408, 680px);
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      transform: translateX(calc(var(--page-w) * -0.5 * (1 - var(--open, 0)))); // the closed book sits in the middle
+    }
+    // Index tabs down the right-hand edge
+    .travel-book-tabs {
+      position: absolute;
+      z-index: 0;
+      left: 100%;
+      top: 5%;
+      width: auto;
+      margin: 0;
+      flex-direction: column;
+      a { padding: 0.35rem 0.7rem 0.35rem 0.9rem; border-left: 0; border-radius: 0 6px 6px 0; }
+    }
+    .travel-page.is-right { left: 50%; border-radius: 3px 10px 10px 3px; }
+    .travel-page.is-left { left: 0; transform-origin: 100% 50%; border-radius: 10px 3px 3px 10px; }
+  }
+}
+
+// Short windows, such as small laptops: the heading moves to save a row, so the book can be bigger
+@media (min-height: 580px) and (max-height: 760px) {
+  .travel-passport.is-book {
+    .travel-passport-head .travel-lede { display: none; }
+    .travel-book { --page-h: min(100svh - 304px, 100cqw / 0.704); --badge: calc(var(--page-h) / 3 - 80px); }
+    .travel-page { padding-top: calc(var(--page-h) * 0.025); padding-bottom: calc(var(--page-h) * 0.015); }
+    .travel-page h2, .travel-page .travel-page-title { margin-bottom: 0.2rem; }
+  }
+}
+@media (min-height: 580px) and (max-height: 760px) and (min-width: 901px) {
+  .travel-passport.is-book {
+    .travel-passport-head { float: right; margin: -46px 0 0; }
+    .travel-passport-head .travel-lede { display: block; }
+    .travel-book { --page-h: min(100svh - 200px, (100cqw - 240px) / 1.408); }
+    .travel-book-area { clear: both; }
+  }
+}
