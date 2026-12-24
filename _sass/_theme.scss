@@ -177,14 +177,19 @@ $themes: (
     shadow:           rgba(0, 0, 0, 0.05),
     shadow-strong:    rgba(0, 0, 0, 0.1),    // offset "sticker" shadows (passport, contact box)
 
-    // Travel log maps (/travel/). Each reuses a colour above. Visited and unvisited land must
+    // Travel log maps (/travel/). Most reuse a colour above. Visited and unvisited land must
     // stay clearly different in lightness, not only in hue.
     map-sea:          unquote("var(--header-bg)"),
-    map-land:         unquote("var(--surface)"),
+    map-land:         #f3ecd9,              // warm sand
     map-edge:         unquote("var(--detail-meta)"), // coastlines and borders
-    map-visited:      unquote("var(--board-accent)"),
+    map-visited:      #4a55b5,              // blue-purple, kept apart from the link blue
     map-route:        unquote("var(--stamp-red)"),
-    map-halo:         unquote("var(--surface)") // outline that keeps routes readable over any colour
+    map-halo:         unquote("var(--surface)"), // outline that keeps routes readable over any colour
+
+    // Travel log tickets (/travel/ and /travel/trips/)
+    travel-ticket-bg:    unquote("var(--paper-alt)"),
+    travel-ticket-hover: #f1f2fc,              // pale periwinkle
+    travel-ticket-edge:  #a3a9dc               // soft periwinkle
   ),
 
   dark: (
@@ -325,14 +330,19 @@ $themes: (
     shadow:           rgba(0, 0, 0, 0.4),
     shadow-strong:    rgba(0, 0, 0, 0.35),
 
-    // Travel log maps (/travel/). Each reuses a colour above. Visited and unvisited land must
+    // Travel log maps (/travel/). Most reuse a colour above. Visited and unvisited land must
     // stay clearly different in lightness, not only in hue.
     map-sea:          unquote("var(--bg-sky)"),
     map-land:         unquote("var(--badge-edge)"),
     map-edge:         unquote("var(--detail-meta)"), // coastlines and borders
-    map-visited:      unquote("var(--board-accent)"),
+    map-visited:      #a9b0ff,              // periwinkle
     map-route:        unquote("var(--stamp-red)"),
-    map-halo:         unquote("var(--bg)") // outline that keeps routes readable over any colour
+    map-halo:         unquote("var(--bg)"), // outline that keeps routes readable over any colour
+
+    // Travel log tickets (/travel/ and /travel/trips/): indigo, like the home passport card
+    travel-ticket-bg:    unquote("var(--passport-bg)"),
+    travel-ticket-hover: #363f7a,
+    travel-ticket-edge:  unquote("var(--passport-fold)")
   )
 );
 

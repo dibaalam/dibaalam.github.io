@@ -19,13 +19,13 @@
   .art { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   &.is-sailed {
-    border: 2px solid var(--paper-edge);
-    background: var(--paper-alt);
+    border: 2px solid var(--travel-ticket-edge);
+    background: var(--travel-ticket-bg);
     box-shadow: 5px 5px 0 var(--shadow);
     svg { color: var(--ink-2); transform: rotate(-6deg); }
     .edge { fill: currentColor; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 8.64; }
-    .ring { fill: none; stroke: var(--paper-alt); stroke-width: 1.6; }
-    .art { stroke: var(--paper-alt); stroke-width: 2.4; }
+    .ring { fill: none; stroke: var(--travel-ticket-bg); stroke-width: 1.6; }
+    .art { stroke: var(--travel-ticket-bg); stroke-width: 2.4; }
     p { color: var(--text-soft); }
   }
   &.is-sailed:nth-child(4n + 2) svg { color: var(--ink-1); }

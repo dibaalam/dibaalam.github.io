@@ -309,9 +309,9 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   width: 100%;
   box-sizing: border-box;
   padding: 0.8rem 1rem;
-  border: 2px solid var(--paper-edge);
+  border: 2px solid var(--travel-ticket-edge);
   border-radius: 6px;
-  background: var(--paper-alt);
+  background: var(--travel-ticket-bg);
   box-shadow: 5px 5px 0 var(--shadow);
   color: var(--text);
   font-family: $body-font;
@@ -320,7 +320,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   cursor: pointer;
   transition: background-color 0.2s ease;
 
-  &:hover { background: var(--paper-hover); color: var(--text); text-decoration: none; }
+  &:hover { background: var(--travel-ticket-hover); color: var(--text); text-decoration: none; }
 }
 .travel-ticket-date { font-family: $mono-font; font-size: 0.78rem; color: var(--text-soft); }
 .travel-ticket-title { font-weight: 700; line-height: 1.3; }
@@ -384,7 +384,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
 .travel-count { margin: 0.75rem 0; }
 .travel-trip {
   margin-bottom: 1.4rem;
-  &.is-selected .travel-ticket { border-color: var(--map-route); background: var(--paper-hover); }
+  &.is-selected .travel-ticket { border-color: var(--map-visited); background: var(--travel-ticket-hover); }
 
   .travel-ticket {
     position: relative;
