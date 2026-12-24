@@ -146,6 +146,8 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   .route-halo { fill: none; stroke: var(--map-halo); stroke-width: 5; vector-effect: non-scaling-stroke; }
   .routes, .pin, text { pointer-events: none; }
   .pin { fill: var(--map-route); stroke: var(--map-halo); }
+  .city { fill: var(--map-route); stroke: var(--map-halo); stroke-width: 1.2; paint-order: stroke; cursor: pointer; }
+  .city .shine { fill: #fff; fill-opacity: 0.6; stroke: none; }
   .pin.is-layover { fill: var(--map-halo); stroke: var(--map-route); }
   text { font-family: $body-font; font-weight: 700; fill: var(--text-strong); stroke: var(--map-halo); paint-order: stroke; stroke-linejoin: round; }
 }
@@ -218,6 +220,7 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   font-size: 0.72rem;
   cursor: pointer;
   &:hover { border-color: var(--ink); color: var(--control-ink); }
+  &[aria-pressed="true"] { border-color: var(--button-bg); background: var(--button-bg); color: var(--text-inverse); }
   svg { display: block; fill: currentColor; }
   .when-off { display: none; }
   &.is-off { .when-on { display: none; } .when-off { display: inline; } }

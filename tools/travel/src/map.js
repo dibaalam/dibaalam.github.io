@@ -3,6 +3,7 @@ import { feature } from 'topojson-client';
 import { createMenu } from './menu.js';
 import { createFlat } from './flat.js';
 import { startCountry } from './country.js';
+import { pinsOf } from './shared.js';
 
 const data = JSON.parse(document.getElementById('travel-data').textContent);
 const section = document.querySelector('[data-travel-map]');
@@ -25,7 +26,11 @@ function showTip(text, e) {
   tip.style.top = `${e.clientY - box.top}px`;
 }
 
-const onHover = (f, e) => showTip(f ? data.countries[f.id]?.name ?? f.properties.name : '', e);
+const onHover = (f, e) => {
+  if (!f) return showTip('', e);
+  const country = data.countries[f.id]?.name ?? f.properties?.name;
+  showTip([...new Set([f.city, country])].filter(Boolean).join(', '), e); // Vatican City is only said once
+};
 const pickHome = (f) => { if (data.countries[f.id]) location.href = data.countries[f.id].url; };
 
 async function start() {
@@ -33,7 +38,7 @@ async function start() {
   if (!response.ok) throw new Error(`Map data: ${response.status}`);
   const world = await response.json();
   const options = { features: feature(world, world.objects.countries).features, data, onHover, reduced };
-  if (home) await startHome({ ...options, onPick: pickHome });
+  if (home) await startHome({ ...options, cities: pinsOf(data.trips), onPick: pickHome });
   else if (section.dataset.travelMap === 'country') await startCountry(section, stage, tools, { ...options, showTip });
   else startTrips(options);
   tools.hidden = false;
@@ -43,6 +48,8 @@ async function startHome(options) {
   const views = {};
   const buttons = [...tools.querySelectorAll('[data-view]')];
   const spin = tools.querySelector('[data-spin]');
+  const pins = tools.querySelector('[data-pins]');
+  let pinned = false;
   let current;
 
   async function show(name) {
@@ -65,12 +72,19 @@ async function startHome(options) {
     orb?.remove();
     current = name;
     for (const key in views) views[key].setVisible(key === name);
+    views[name].showPins(pinned);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
     spin.hidden = name !== 'globe' || reduced;
     onHover(null);
   }
 
   buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.view)));
+  pins.hidden = !options.cities.length;
+  pins.addEventListener('click', () => {
+    pinned = !pinned;
+    pins.setAttribute('aria-pressed', String(pinned));
+    views[current].showPins(pinned);
+  });
   spin.addEventListener('click', () => views.globe.spin(!views.globe.spinning));
   tools.querySelector('[data-reset-view]').addEventListener('click', () => views[current].reset());
   // The flat map follows the theme through CSS; the globe has to be repainted
@@ -90,7 +104,6 @@ function startTrips(options) {
 
   const flat = createFlat(stage, {
     ...options,
-    fill: true, // the map is as tall as the window, see _travel.scss
     onPick: (f) => { if (data.countries[f.id]) { filters.country.value = f.id; selected = null; update(); } }
   });
 

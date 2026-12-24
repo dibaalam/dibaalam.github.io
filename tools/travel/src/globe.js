@@ -1,17 +1,19 @@
 // 3D globe (WebGL, three.js). The countries are painted onto the sphere in the site's own colours.
-// It only shows where I've been: routes and cities belong to the Trips page.
+// It only shows where I've been: routes belong to the Trips page, and city pins are off until asked for.
 import {
-  AmbientLight, BackSide, CanvasTexture, Color, DirectionalLight, Group, Mesh, MeshPhongMaterial, PerspectiveCamera,
-  Raycaster, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, WebGLRenderer
+  AmbientLight, BackSide, CanvasTexture, Color, CylinderGeometry, DirectionalLight, Group, Mesh, MeshPhongMaterial,
+  PerspectiveCamera, Raycaster, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import { geoDistance, geoEquirectangular, geoPath } from 'd3-geo';
 import { colours, dot, finder, pageIsScrolling, tinyVisited } from './shared.js';
 
 const RAD = Math.PI / 180;
 const FAR = 4; // the globe fills 96% of the stage: keep .travel-orb in step
-const NEAR = 2;
+const NEAR = 1.6;
+const PIN = 0.056; // height of a city pin when zoomed out, where the globe's radius is 1
+const PIN_ROOM = 1.04; // step back this much while pins show, so those on the edge are not cut off
 
-export function createGlobe(stage, { features, data, onPick, onHover, reduced }) {
+export function createGlobe(stage, { features, data, cities, onPick, onHover, reduced }) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true }); // throws without WebGL: caller uses the flat map
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const canvas = renderer.domElement;
@@ -44,11 +46,11 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
     return { shape, visited: !!data.countries[f.id] };
   });
 
-  function paint() {
+  // Draws the world, `wide` units across, through whatever transform the canvas has
+  function paint(ctx, line = 1) {
     const c = colours();
-    const ctx = skin.getContext('2d');
     const path = geoPath(flat(0.1), ctx);
-    const px = wide / 4096;
+    const px = (wide / 4096) * line;
     const trace = (shape) => { ctx.beginPath(); path(shape); };
     ctx.fillStyle = c.sea;
     ctx.fillRect(0, 0, wide, wide / 2);
@@ -79,6 +81,65 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
     new MeshPhongMaterial({ map: texture, bumpMap: new CanvasTexture(relief), bumpScale: 1.5, shininess: 12, specular: 0x222222 }));
   globe.add(ball);
 
+  // --- Sharp patch ---------------------------------------------------------------------------
+  // Up close the picture above is stretched until it blurs. Once the globe is still, the part in view is painted
+  // again at the screen's own resolution, on a piece of sphere that lies exactly over the ball.
+  const patchPaper = document.createElement('canvas');
+  const patchTexture = new CanvasTexture(patchPaper);
+  patchTexture.colorSpace = SRGBColorSpace;
+  patchTexture.anisotropy = texture.anisotropy;
+  // Drawn straight after the ball and before the pins (see renderOrder), so it needs no depth of its own
+  const patch = new Mesh(undefined, new MeshPhongMaterial({ map: patchTexture, shininess: 12, specular: 0x222222, depthTest: false, depthWrite: false }));
+  patch.renderOrder = 1;
+  patch.visible = false;
+  globe.add(patch);
+
+  function sharpen() {
+    patch.visible = false;
+    const away = camera.position.z;
+    const tan = Math.tan(camera.fov * RAD / 2);
+    const density = canvas.height / (2 * tan * (away - 1)); // screen pixels per radian of ground, mid-view
+    // How far round the globe the corners of the view reach, plus a little for small movements
+    const corner = Math.atan(tan * Math.hypot(1, camera.aspect));
+    const reach = away * Math.sin(corner);
+    const cap = Math.min(Math.PI / 2, 1.1 * (reach < 1 ? Math.asin(reach) - corner : Math.acos(1 / away)));
+    const lat = view.lat * RAD;
+    const north = Math.min(Math.PI / 2, lat + cap);
+    const south = Math.max(-Math.PI / 2, lat - cap);
+    const polar = Math.abs(lat) + cap >= Math.PI / 2;
+    const half = polar ? Math.PI : Math.asin(Math.sin(cap) / Math.cos(lat));
+    const west = ((((view.lng * RAD - half + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    // Lines of longitude are closest together towards the poles, so fewer pixels are needed across
+    const widest = south < 0 && north > 0 ? 1 : Math.cos(Math.min(Math.abs(north), Math.abs(south)));
+    const w = 2 * half * widest * density;
+    const h = (north - south) * density;
+    const shrink = Math.min(1, Math.min(wide, 4096) / Math.max(w, h));
+    const unit = wide / (2 * Math.PI); // the main picture's pixels per radian
+    if (density * shrink < unit * 1.2) return; // it is already sharp enough
+
+    patchTexture.dispose(); // the size may have changed
+    patchPaper.width = Math.ceil(w * shrink);
+    patchPaper.height = Math.ceil(h * shrink);
+    const ctx = patchPaper.getContext('2d');
+    const [sx, sy] = [patchPaper.width / (2 * half * unit), patchPaper.height / ((north - south) * unit)];
+    const line = Math.sqrt((distance - 1) / (FAR - 1)); // finer borders up close
+    for (const lap of [0, 1]) { // twice when the view crosses the 180 degree line
+      if (lap && west + 2 * half <= Math.PI) break;
+      ctx.setTransform(sx, 0, 0, sy, ((lap * 2 - 1) * Math.PI - west) * unit * sx, (north - Math.PI / 2) * unit * sy);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, wide, wide / 2);
+      ctx.clip();
+      paint(ctx, line);
+      ctx.restore();
+    }
+    patchTexture.needsUpdate = true;
+    patch.geometry.dispose();
+    const pieces = (angle) => Math.max(24, Math.ceil(angle / RAD / 2));
+    patch.geometry = new SphereGeometry(1, pieces(2 * half), pieces(north - south), west + Math.PI, 2 * half, Math.PI / 2 - north, north - south);
+    patch.visible = true;
+  }
+
   // Soft edge glow
   const glow = new ShaderMaterial({
     side: BackSide, transparent: true, depthWrite: false, uniforms: { tint: { value: new Color() } },
@@ -87,10 +148,48 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
   });
   scene.add(new Mesh(new SphereGeometry(1.035, 64, 48), glow));
 
+  // --- City pins -----------------------------------------------------------------------------
+  const pins = new Group();
+  pins.visible = false;
+  globe.add(pins);
+  const headPaint = new MeshPhongMaterial({ shininess: 70, specular: 0x555555 });
+  const needlePaint = new MeshPhongMaterial({ shininess: 40 });
+  const headShape = new SphereGeometry(0.014, 20, 14).translate(0, PIN, 0);
+  const needleShape = new CylinderGeometry(0.0032, 0.0014, PIN, 8).translate(0, PIN / 2, 0);
+  for (const city of cities) {
+    const pin = new Group();
+    const [lng, lat] = [city.lng * RAD, city.lat * RAD];
+    pin.position.set(Math.cos(lng) * Math.cos(lat), Math.sin(lat), -Math.sin(lng) * Math.cos(lat));
+    pin.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), pin.position); // stands straight up from the ground
+    pin.add(new Mesh(headShape, headPaint), new Mesh(needleShape, needlePaint));
+    pin.children.forEach((part) => { part.renderOrder = 2; });
+    pin.userData = { id: city.country, city: city.place };
+    pins.add(pin);
+  }
+
+  // The city whose pin head is under the pointer, ignoring those round the back
+  function cityAt(e) {
+    if (!pins.visible) return null;
+    const box = canvas.getBoundingClientRect();
+    let best = null;
+    let closest = 11; // pixels
+    for (const pin of pins.children) {
+      const head = pin.localToWorld(new Vector3(0, PIN, 0));
+      if (head.z < 1 / camera.position.z) continue;
+      head.project(camera);
+      const away = Math.hypot((head.x + 1) / 2 * box.width - (e.clientX - box.left), (1 - head.y) / 2 * box.height - (e.clientY - box.top));
+      if (away < closest) { closest = away; best = pin.userData; }
+    }
+    return best;
+  }
+
   function recolour() {
     const c = colours();
-    paint();
+    headPaint.color.set(c.route);
+    needlePaint.color.set(c.route);
+    paint(skin.getContext('2d'));
     texture.needsUpdate = true;
+    patch.visible = false; // painted in the old colours
     glow.uniforms.tint.value.set(c.visited);
     dirty = true;
   }
@@ -119,7 +218,9 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
     return hit && [(hit.uv.x - 0.5) * 360, (hit.uv.y - 0.5) * 180];
   }
   let find; // built on first use, so it does not delay the globe appearing
-  function countryAt(e) {
+  function placeAt(e) {
+    const city = cityAt(e);
+    if (city) return city;
     const point = pointAt(e);
     if (!point) return null;
     const near = tiny.map((t) => ({ id: t.id, away: geoDistance(t.point, point) })).filter((t) => t.away < 0.9 * RAD).sort((a, b) => a.away - b.away)[0];
@@ -156,7 +257,7 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
     } else if (!hoverFrame && e.pointerType === 'mouse') {
       hoverFrame = requestAnimationFrame(() => {
         hoverFrame = 0;
-        const f = countryAt(e);
+        const f = placeAt(e);
         canvas.style.cursor = f && data.countries[f.id] ? 'pointer' : '';
         onHover(f, e);
       });
@@ -168,7 +269,7 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
     const { moved, at } = dragging;
     dragging = null;
     if (reduced || !at || performance.now() - at > 60) glide = [0, 0];
-    if (moved <= 5 && e.type === 'pointerup') { const f = countryAt(e); if (f) onPick(f); }
+    if (moved <= 5 && e.type === 'pointerup') { const f = placeAt(e); if (f) onPick(f); }
   };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
@@ -188,6 +289,8 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
 
   // --- Drawing: only when something changed and the globe can be seen ------------------------
   let last = 0;
+  let movedAt = 0;
+  let blurred = true; // moved since the sharp patch was painted
   function tick(now) {
     const dt = Math.min(50, now - last);
     last = now;
@@ -195,10 +298,15 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
       turn(...glide);
       glide = glide.map((v) => v * Math.pow(0.94, dt / 16));
     } else if (spinning && !dragging) turn(-dt * 0.004, 0);
-    if (!dirty) return;
+    if (dirty) { movedAt = now; blurred = true; } else if (blurred && !spinning && !fingers.size && now - movedAt > 120) {
+      blurred = false;
+      sharpen();
+    } else return;
     dirty = false;
+    if (spinning) patch.visible = false;
     globe.rotation.set(view.lat * RAD, -Math.PI / 2 - view.lng * RAD, 0);
-    camera.position.z = distance;
+    camera.position.z = distance * (pins.visible ? PIN_ROOM : 1);
+    for (const pin of pins.children) pin.scale.setScalar((distance - 1) / (FAR - 1)); // same size on screen at any zoom
     renderer.render(scene, camera);
   }
   const run = () => { last = performance.now(); renderer.setAnimationLoop(visible && onScreen ? tick : null); };
@@ -217,6 +325,7 @@ export function createGlobe(stage, { features, data, onPick, onHover, reduced })
   const moved = () => stage.classList.toggle('is-moved', distance < FAR - 0.01);
   const api = {
     recolour,
+    showPins(on) { pins.visible = on; dirty = true; },
     zoom(factor) { if (factor > 1) api.spin(false); distance = Math.max(NEAR, Math.min(FAR, 1 + (distance - 1) / factor)); dirty = true; moved(); },
     reset() { distance = FAR; dirty = true; moved(); },
     spin(on) { if (spinning !== on) { spinning = on; api.onSpin?.(on); } },

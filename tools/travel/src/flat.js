@@ -8,21 +8,23 @@ import { sizeLabels, zoomable } from './svgmap.js';
 const W = 960;
 const H = 500;
 
-export function createFlat(stage, { features, data, trips = data.trips, onPick, onHover, reduced, fill = false }) {
-  const svg = select(stage).append('svg').attr('class', 'travel-flat').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', fill ? 'xMidYMid' : 'xMidYMin')
+export function createFlat(stage, { features, data, trips = data.trips, cities = [], onPick, onHover, reduced }) {
+  const svg = select(stage).append('svg').attr('class', 'travel-flat').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMid')
     .attr('aria-label', 'Flat world map. Use plus and minus to zoom and the arrow keys to move. Every country is also listed under Collections, and every trip under Trips.');
   const root = svg.append('g');
   const projection = geoNaturalEarth1();
   const path = geoPath(projection);
   const tiny = tinyVisited(features, data.countries);
   let shown = { trips, single: false };
+  let pinned = false; // the upright city pins on /travel/
 
-  const view = zoomable(stage, svg, root, reduced, 40, () => size(), fill);
+  const view = zoomable(stage, svg, root, reduced, 40, () => size(), true);
 
   function size() {
     const px = view.px();
     root.selectAll('.pin').attr('r', (shown.single ? 5 : 3.5) * px).attr('stroke-width', 1.5 * px);
     root.selectAll('.tiny').attr('r', 4 * px).attr('stroke-width', 1.2 * px);
+    root.selectAll('.city').attr('transform', (d) => `translate(${d.at}) scale(${px})`);
     sizeLabels(root, px);
   }
 
@@ -52,6 +54,15 @@ export function createFlat(stage, { features, data, trips = data.trips, onPick, 
       .attr('class', (p) => (p.visit === false ? 'pin is-layover' : 'pin'))
       .attr('cx', (p) => at([p.lng, p.lat])[0]).attr('cy', (p) => at([p.lng, p.lat])[1])
       .append('title').text((p) => p.place);
+    // Drawn from north to south, so a nearer pin stands in front of the one behind it
+    const upright = root.append('g').attr('class', 'cities').style('display', pinned ? null : 'none').selectAll('g')
+      .data(cities.map((c) => ({ id: c.country, city: c.place, at: at([c.lng, c.lat]) })).sort((a, b) => a.at[1] - b.at[1]))
+      .join('g').attr('class', 'city')
+      .on('pointerenter pointermove', (e, d) => onHover(d, e)).on('pointerleave', () => onHover(null))
+      .on('click', (e, d) => onPick(d));
+    upright.append('path').attr('d', 'M-1 -11 L-0.4 0 L0.4 0 L1 -11Z');
+    upright.append('circle').attr('cy', -12.5).attr('r', 3.6);
+    upright.append('circle').attr('class', 'shine').attr('cx', -1.2).attr('cy', -13.7).attr('r', 1);
     if (shown.single) {
       root.append('g').selectAll('text').data(pins).join('text')
         .attr('x', (p) => at([p.lng, p.lat])[0]).attr('y', (p) => at([p.lng, p.lat])[1]).text((p) => p.place);
@@ -76,6 +87,7 @@ export function createFlat(stage, { features, data, trips = data.trips, onPick, 
   new ResizeObserver(size).observe(stage);
   return {
     show(trips, single = false) { shown = { trips, single }; draw(); frame(); },
+    showPins(on) { pinned = on; root.select('.cities').style('display', on ? null : 'none'); },
     reset: view.reset,
     setVisible(on) { svg.style('display', on ? null : 'none'); if (on) { size(); stage.classList.toggle('is-moved', view.moved()); } }
   };
