@@ -90,6 +90,7 @@ function startTrips(options) {
 
   const flat = createFlat(stage, {
     ...options,
+    fill: true, // the map is as tall as the window, see _travel.scss
     onPick: (f) => { if (data.countries[f.id]) { filters.country.value = f.id; selected = null; update(); } }
   });
 

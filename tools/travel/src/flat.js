@@ -8,8 +8,8 @@ import { sizeLabels, zoomable } from './svgmap.js';
 const W = 960;
 const H = 500;
 
-export function createFlat(stage, { features, data, trips = data.trips, onPick, onHover, reduced }) {
-  const svg = select(stage).append('svg').attr('class', 'travel-flat').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMin')
+export function createFlat(stage, { features, data, trips = data.trips, onPick, onHover, reduced, fill = false }) {
+  const svg = select(stage).append('svg').attr('class', 'travel-flat').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', fill ? 'xMidYMid' : 'xMidYMin')
     .attr('aria-label', 'Flat world map. Use plus and minus to zoom and the arrow keys to move. Every country is also listed under Collections, and every trip under Trips.');
   const root = svg.append('g');
   const projection = geoNaturalEarth1();
@@ -17,7 +17,7 @@ export function createFlat(stage, { features, data, trips = data.trips, onPick, 
   const tiny = tinyVisited(features, data.countries);
   let shown = { trips, single: false };
 
-  const view = zoomable(stage, svg, root, reduced, 40, () => size());
+  const view = zoomable(stage, svg, root, reduced, 40, () => size(), fill);
 
   function size() {
     const px = view.px();
@@ -65,7 +65,8 @@ export function createFlat(stage, { features, data, trips = data.trips, onPick, 
       const lines = legsOf(shown.trips[0]).map((l) => l.line);
       const points = { type: 'MultiPoint', coordinates: pinsOf(shown.trips, true).map((p) => [p.lng, p.lat]) };
       const [[x0, y0], [x1, y1]] = path.bounds({ type: 'GeometryCollection', geometries: [points, ...lines] });
-      const k = Math.min(40, Math.max(1, 0.72 / Math.max((x1 - x0) / W, (y1 - y0) / H, 0.01)));
+      const [[left, top], [right, bottom]] = view.box();
+      const k = Math.min(40, Math.max(1, 0.72 / Math.max((x1 - x0) / (right - left), (y1 - y0) / (bottom - top), 0.01)));
       to = zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k);
     }
     view.to(to);

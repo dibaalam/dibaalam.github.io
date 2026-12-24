@@ -490,6 +490,11 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
     max-height: calc(100vh - #{$travel-top + 110px});
     min-height: 260px;
   }
+  // Trips: the map area is as tall as the window. The world sits in the middle, and zooming in fills the rest.
+  .travel-split [data-travel-map="trips"] .travel-stage {
+    aspect-ratio: auto;
+    height: calc(100vh - #{$travel-top + 110px});
+  }
 }
 
 @media (max-width: 900px) {

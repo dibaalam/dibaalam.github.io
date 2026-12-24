@@ -3,8 +3,16 @@ import { zoom, zoomIdentity } from 'd3-zoom';
 import 'd3-transition';
 import { pageIsScrolling } from './shared.js';
 
-export function zoomable(stage, svg, root, reduced, max, onScale) {
+export function zoomable(stage, svg, root, reduced, max, onScale, fill = false) {
   const [, , w, h] = svg.attr('viewBox').split(' ').map(Number);
+  const scale = () => Math.max(w / (svg.node().clientWidth || w), h / (svg.node().clientHeight || h));
+  // The part of the drawing on screen. With `fill`, that includes the space around a centred map, so zooming in uses it.
+  const box = () => {
+    if (!fill) return [[0, 0], [w, h]];
+    const x = ((svg.node().clientWidth || w) * scale() - w) / 2;
+    const y = ((svg.node().clientHeight || h) * scale() - h) / 2;
+    return [[-x, -y], [w + x, h + y]];
+  };
   let now = zoomIdentity;
   let home = zoomIdentity; // where Reset goes: the whole map, or the selected trip
   const moved = () => Math.abs(now.k / home.k - 1) > 0.01 || Math.hypot(now.x - home.x, now.y - home.y) > 2;
@@ -17,7 +25,7 @@ export function zoomable(stage, svg, root, reduced, max, onScale) {
     if (e.type.startsWith('touch')) return e.touches.length > 1 || moved(); // one finger scrolls the page until then
     return !e.button;
   };
-  const zoomer = zoom().scaleExtent([1, max]).translateExtent([[0, 0], [w, h]]).filter(allowed)
+  const zoomer = zoom().extent(box).scaleExtent([1, max]).translateExtent([[0, 0], [w, h]]).filter(allowed)
     .on('zoom', (e) => {
       now = e.transform;
       root.attr('transform', now);
@@ -36,10 +44,14 @@ export function zoomable(stage, svg, root, reduced, max, onScale) {
   });
   return {
     reset: () => go(400).call(zoomer.transform, home),
-    to(transform = zoomIdentity) { home = transform; go(600).call(zoomer.transform, transform); },
+    to(transform = zoomIdentity) {
+      home = zoomer.constrain()(transform, box(), zoomer.translateExtent()); // or the first drag would make it jump
+      go(600).call(zoomer.transform, home);
+    },
+    box,
     moved,
     // Size of one screen pixel in map units: marks stay the same size on phones and when zoomed
-    px: () => Math.max(1, w / (svg.node().clientWidth || w), h / (svg.node().clientHeight || h)) / now.k
+    px: () => Math.max(1, scale()) / now.k
   };
 }
 
