@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Cruises
-description: The cruise lines and ships Diba Alam has sailed on, and a shelf of cruise ducks.
+description: The cruise lines and ships Diba Alam has sailed on, and a log of cruise ducks.
 permalink: /travel/collections/cruises/
 hide_footer: true
 ---
 {% include travel/collect.html %}
-{%- comment -%} Lines and ships come from _data/cruise_lines.yml. Each trip says which ships were sailed, and which ducks were found or hidden. {%- endcomment -%}
+{%- comment -%} Lines and ships come from _data/cruise_lines.yml. Each trip says which ships were sailed, and which ducks were spotted. {%- endcomment -%}
 {%- assign sailed = "" | split: "" -%}
 {%- assign duck_count = 0 -%}
 {%- for trip in travel_trips -%}
@@ -49,10 +49,10 @@ hide_footer: true
             <p>{% if mine > 0 %}{{ mine }} sailed, {% endif %}{{ line.ships.size }} ships{% if mine > 0 %} in the fleet{% endif %}{% if mine == 0 %}<span class="travel-sr">, not sailed yet</span>{% endif %}</p>
           </div>
         </div>
-        {% if mine > 0 %}<ul class="cruise-sailed">{{ mine_ships }}
-        </ul>{% endif %}
         <details>
           <summary>See the fleet<span class="travel-sr">: {{ line.name | escape }}</span></summary>
+          {% if mine > 0 %}<ul class="cruise-sailed">{{ mine_ships }}
+          </ul>{% endif %}
           <ul class="cruise-fleet">{% for ship in line.ships %}<li{% if sailed contains ship %} class="is-sailed"{% endif %}>{{ ship | escape }}{% if sailed contains ship %}<span class="travel-sr">, sailed</span>{% endif %}</li>{% endfor %}</ul>
         </details>
       </li>
@@ -76,16 +76,20 @@ hide_footer: true
   <ul class="cruise-lines">{{ done }}{{ todo }}
   </ul>
 
-  <h2 class="travel-subhead" id="ducks">Duck shelf</h2>
-  <p class="travel-note">Cruisers hide rubber ducks around the ship for each other to find.</p>
+  <h2 class="travel-subhead" id="ducks">Duck log</h2>
+  <p class="travel-note">Cruisers hide rubber ducks around the ship for each other to find. These are the ones I've spotted.</p>
   {% if duck_count > 0 %}
   <ul class="duck-shelf">
     {% for trip in travel_trips %}{% for duck in trip.ducks %}
     <li>
-      <div class="duck-spot">{% if duck.photo %}<img src="{{ '/assets/images/ducks/' | append: duck.photo | relative_url }}" alt="{{ duck.alt | default: duck.name | escape }}" width="110" height="110" loading="lazy">{% else %}{% include travel/duck.html look=duck.look colour=duck.colour %}{% endif %}</div>
-      <h3>{{ duck.name | escape }}</h3>
-      <p><b>{% if duck.got == "hid" %}Hid{% else %}Found{% endif %}</b>{% if duck.where %} · {{ duck.where | escape }}{% endif %}</p>
-      <p><a href="{{ '/travel/trips/' | relative_url }}?trip={{ trip.id }}">{% assign on = duck.ship | default: trip.ships.first %}{% if on %}{{ on | escape }}, {% endif %}{% include travel/dates.html trip=trip %}</a></p>
+      <div class="duck-spot">{% if duck.photo %}{% capture duck_alt %}A {{ duck.size }} {{ duck.colour }} rubber duck{% endcapture %}<img src="{{ '/assets/images/ducks/' | append: duck.photo | relative_url }}" alt="{{ duck.alt | default: duck_alt | escape }}" width="110" height="110" loading="lazy">{% else %}{% include travel/duck.html colour=duck.colour size=duck.size %}{% endif %}</div>
+      <dl>
+        <div><dt>Location</dt><dd>{{ duck.location | escape }}</dd></div>
+        <div><dt>Ship</dt><dd><a href="{{ '/travel/trips/' | relative_url }}?trip={{ trip.id }}">{{ duck.ship | default: trip.ships.first | escape }}</a></dd></div>
+        <div><dt>Size</dt><dd>{{ duck.size | capitalize }}</dd></div>
+        <div><dt>Colour</dt><dd>{{ duck.colour | capitalize }}</dd></div>
+        {% if trip.sample %}<div><dt>Note</dt><dd>Sample</dd></div>{% endif %}
+      </dl>
     </li>
     {% endfor %}{% endfor %}
   </ul>

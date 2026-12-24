@@ -15,7 +15,7 @@ const landmarks = yaml.load(fs.readFileSync('_data/landmarks.yml', 'utf8')) ?? [
 const art = yaml.load(fs.readFileSync('_data/landmark_art.yml', 'utf8')) ?? {};
 const landmarkIds = landmarks.map((l) => l.id);
 const allShips = (yaml.load(fs.readFileSync('_data/cruise_lines.yml', 'utf8')) ?? []).flatMap((l) => [...(l.ships ?? []), ...(l.past ?? [])]);
-const DUCK_LOOKS = ['plain', 'captain', 'pirate', 'party', 'sunglasses', 'bow', 'crown'];
+const DUCK_SIZES = ['small', 'medium', 'large'];
 const DUCK_COLOURS = ['yellow', 'pink', 'blue', 'green', 'purple', 'orange', 'white', 'red'];
 // Phones store where a photo was taken inside the file (the "GPS" entry of its Exif data)
 const hasLocation = (file) => /Exif|II\*\0|MM\0\*/.test(fs.readFileSync(file, 'latin1')) && /\x25\x88\x04\0|\x88\x25\0\x04/.test(fs.readFileSync(file, 'latin1'));
@@ -44,11 +44,11 @@ for (const file of files) {
   else for (const ship of trip.ships ?? []) if (!allShips.includes(ship)) bad(`ship "${ship}" is not in _data/cruise_lines.yml; check the spelling, or add it there`);
   if (trip.ducks && !Array.isArray(trip.ducks)) bad('ducks should be a list');
   else for (const [i, duck] of (trip.ducks ?? []).entries()) {
-    const which = `duck ${i + 1}${duck.name ? ` (${duck.name})` : ''}`;
-    if (!duck.name) bad(`${which} needs a name`);
-    if (!['found', 'hid'].includes(duck.got)) bad(`${which}: "got" should be found or hid`);
-    if (duck.look && !DUCK_LOOKS.includes(duck.look)) bad(`${which}: "look" should be one of ${DUCK_LOOKS.join(', ')}`);
-    if (duck.colour && !DUCK_COLOURS.includes(duck.colour)) bad(`${which}: "colour" should be one of ${DUCK_COLOURS.join(', ')}`);
+    const which = `duck ${i + 1}${duck.location ? ` (${duck.location})` : ''}`;
+    if (!duck.location) bad(`${which} needs a location, like "Naples, Italy"`);
+    if (duck.ship ? !allShips.includes(duck.ship) : !trip.ships?.length) bad(duck.ship ? `${which}: ship "${duck.ship}" is not in _data/cruise_lines.yml; check the spelling, or add it there` : `${which} needs a ship: add "ships" to the trip`);
+    if (!DUCK_SIZES.includes(duck.size)) bad(`${which}: "size" should be one of ${DUCK_SIZES.join(', ')}`);
+    if (!DUCK_COLOURS.includes(duck.colour)) bad(`${which}: "colour" should be one of ${DUCK_COLOURS.join(', ')}`);
     if (duck.photo) {
       const photo = `assets/images/ducks/${duck.photo}`;
       if (!fs.existsSync(photo)) bad(`${which}: there is no photo at ${photo}`);

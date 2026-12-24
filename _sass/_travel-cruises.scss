@@ -52,15 +52,16 @@
   .is-sailed { border: 1px solid var(--map-visited); background: var(--map-visited); color: var(--text-inverse); font-weight: 700; }
 }
 
-// Each duck stands on its own stretch of shelf; with no gap between them the shelf looks like one plank
+// Each duck stands on its own stretch of line; with no gap between them it reads as one shelf
 .travel .duck-shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 2rem 0;
   margin-top: 1.5rem;
-  text-align: center;
-  h3 { margin: 0.8rem 0.5rem 0.15rem; font-size: 0.95rem; line-height: 1.3; color: var(--text-strong); }
-  p { margin: 0 0.5rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
+  dl { margin: 0.8rem 0.75rem 0; font-size: 0.8rem; line-height: 1.4; }
+  dl div { display: grid; grid-template-columns: 4.3rem minmax(0, 1fr); align-items: baseline; padding: 0.15rem 0; }
+  dt { font-family: $mono-font; font-size: 0.7rem; font-weight: 400; color: var(--text-muted); }
+  dd { margin: 0; color: var(--text-strong); }
   a, a:visited { color: var(--link); text-decoration: underline; }
 }
 .duck-spot {
@@ -68,32 +69,30 @@
   justify-content: center;
   align-items: flex-end;
   height: 130px;
-  border-bottom: 12px solid #a9784a;
-  box-shadow: 0 4px 0 #7f5732;
+  border-bottom: 2px solid var(--control-edge-strong);
   img { width: 110px; height: 110px; object-fit: cover; border-radius: 8px 8px 0 0; }
 }
-.duck {
+.duck { // flat shapes: one colour, and a deeper shade of it for the wing
+  --duck: #f7d272;
+  --wing: #ecbd4a;
   display: block;
-  width: 112px;
-  height: 114px;
-  margin-bottom: -2px;
-  stroke: #33291a;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  .body { fill: #f7cf46; }
-  .beak { fill: #f08a24; }
-  .eye { fill: #33291a; }
-  &.is-pink .body { fill: #f5a3c0; }
-  &.is-blue .body { fill: #8cc4ee; }
-  &.is-green .body { fill: #9ad19a; }
-  &.is-purple .body { fill: #c3a5e6; }
-  &.is-orange .body { fill: #f6a94f; }
-  &.is-white .body { fill: #fafafa; }
-  &.is-red .body { fill: #ea6a5e; }
-  &.is-orange .beak { fill: #d9661a; }
+  width: 104px;
+  height: 97px;
+  &.is-small { width: 66px; height: 62px; }
+  &.is-medium { width: 86px; height: 80px; }
+  .body { fill: var(--duck); }
+  .wing { fill: var(--wing); }
+  .bill { fill: #ee9a55; }
+  .eye { fill: #3b3d4a; }
+  &.is-pink { --duck: #f3bfca; --wing: #e8a3b3; }
+  &.is-blue { --duck: #aecfe8; --wing: #8fb9da; }
+  &.is-green { --duck: #b5d6ae; --wing: #97c28f; }
+  &.is-purple { --duck: #cbbde4; --wing: #b2a0d4; }
+  &.is-orange { --duck: #f4ba85; --wing: #e8a063; }
+  &.is-white { --duck: #ebe7dc; --wing: #d8d2c3; }
+  &.is-red { --duck: #e58f84; --wing: #d4756a; }
+  &.is-orange .bill { fill: #dd7f3f; }
 }
-[data-theme="dark"] .duck { stroke: #10151f; }
 @media (max-width: 600px) { .travel .duck-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { // compact cards, so the ducks are not too far down
   .travel .cruise-lines { gap: 0.6rem; margin-bottom: 2rem; }
