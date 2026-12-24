@@ -1,0 +1,44 @@
+{
+ "regions": [
+  {
+   "id": "central-denmark",
+   "name": "Central Denmark"
+  },
+  {
+   "id": "denmark",
+   "name": "Denmark"
+  },
+  {
+   "id": "north-denmark",
+   "name": "North Denmark"
+  },
+  {
+   "id": "southern-denmark",
+   "name": "Southern Denmark"
+  },
+  {
+   "id": "zealand",
+   "name": "Zealand"
+  }
+ ],
+ "places": {
+  "Copenhagen": "denmark",
+  "Skagen": "north-denmark"
+ },
+ "checked": [
+  [
+   "Copenhagen",
+   [
+    12.6,
+    55.69
+   ]
+  ],
+  [
+   "Skagen",
+   [
+    10.592,
+    57.718
+   ]
+  ]
+ ]
+}

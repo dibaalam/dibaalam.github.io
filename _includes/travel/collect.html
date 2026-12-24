@@ -1,7 +1,9 @@
 {%- comment -%}
   Works out everything the travel pages show from the trip files in _data/trips.
   Sets: travel_trips (newest first), travel_countries (codes), travel_territories (codes),
-  travel_cities, travel_continents, travel_years.
+  travel_cities, travel_continents, travel_years, travel_home (from _data/home.yml), and
+  travel_home_only: true when no trip has been to the home country.
+  Home counts as a city, country and continent, without being in any trip.
   A stop with "visit: false" (a layover, or home) is drawn on maps but never counted.
 {%- endcomment -%}
 {%- assign travel_trips = "" | split: "" -%}
@@ -34,6 +36,21 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endfor -%}
+{%- assign travel_home = site.data.home -%}
+{%- assign travel_home_only = false -%}
+{%- if travel_home -%}
+  {%- assign home_info = site.data.countries[travel_home.country] | default: site.data.territories[travel_home.country] -%}
+  {%- assign home_city = travel_home.country | append: "|" | append: travel_home.place -%}
+  {%- assign travel_cities = travel_cities | push: home_city -%}
+  {%- assign travel_continents = travel_continents | push: home_info.continent -%}
+  {%- if site.data.territories[travel_home.country] -%}
+    {%- unless travel_territories contains travel_home.country -%}{%- assign travel_home_only = true -%}{%- endunless -%}
+    {%- assign travel_territories = travel_territories | push: travel_home.country -%}
+  {%- else -%}
+    {%- unless travel_countries contains travel_home.country -%}{%- assign travel_home_only = true -%}{%- endunless -%}
+    {%- assign travel_countries = travel_countries | push: travel_home.country -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign travel_countries = travel_countries | uniq -%}
 {%- assign travel_territories = travel_territories | uniq -%}
 {%- assign travel_continents = travel_continents | uniq -%}

@@ -45,6 +45,12 @@ export function pinsOf(trips, includeLayovers) {
   return [...pins.values()];
 }
 
+// Every visited city, plus home (from _data/home.yml), which is in no trip
+export function citiesOf({ trips, home }) {
+  const cities = pinsOf(trips).filter((c) => !home || c.country !== home.country || c.place !== home.place);
+  return home ? [home, ...cities] : cities;
+}
+
 // Small dots for visited places too small to see. The world map's shape can be empty (Vatican City) or missing (Gibraltar).
 export function tinyVisited(features, countries) {
   const large = new Set(features.filter((f) => countries[f.id] && geoArea(f) > TINY).map((f) => f.id));

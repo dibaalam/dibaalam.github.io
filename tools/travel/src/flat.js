@@ -2,7 +2,7 @@
 import { geoCentroid, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoomIdentity } from 'd3-zoom';
-import { DASH, legsOf, pinsOf, tinyVisited } from './shared.js';
+import { DASH, citiesOf, legsOf, pinsOf, tinyVisited } from './shared.js';
 import { sizeLabels, zoomable } from './svgmap.js';
 
 const W = 960;
@@ -29,7 +29,8 @@ export function createFlat(stage, { features, data, trips = data.trips, cities =
   }
 
   function draw() {
-    const pins = pinsOf(shown.trips, shown.single);
+    // Home is in no trip, so it is added while the Trips map shows more than one. On /travel/ it is in `cities`.
+    const pins = shown.single || cities.length ? pinsOf(shown.trips, shown.single) : citiesOf({ trips: shown.trips, home: data.home });
     const legs = shown.trips.flatMap(legsOf);
     projection.rotate([0, 0]).fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
     if (shown.single && legs.some(({ line }) => line.coordinates.some((c, i, all) => i && Math.abs(c[0] - all[i - 1][0]) > 180))) {

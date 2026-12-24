@@ -5,6 +5,7 @@
 {"trips":[{%- for trip in travel_trips -%}{"id":{{ trip.id | jsonify }},"title":{{ trip.title | jsonify | replace: "</", "<\/" }},"stops":{{ trip.stops | jsonify | replace: "</", "<\/" }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
 {% assign travel_places = travel_countries | concat: travel_territories -%}
 "countries":{ {%- for code in travel_places -%}{%- assign c = site.data.countries[code] | default: site.data.territories[code] -%}{%- include travel/country-url.html code=code -%}{{ code | jsonify }}:{"name":{{ c.name | jsonify }},"lat":{{ c.lat }},"lng":{{ c.lng }},"url":{{ country_url | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} },
+"home":{{ travel_home | jsonify | replace: "</", "<\/" }},
 "world":{{ "/assets/travel/world.json" | relative_url | jsonify }}}
 </script>
 <link rel="preload" href="{{ '/assets/travel/world.json' | relative_url }}" as="fetch" crossorigin>

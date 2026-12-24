@@ -128,14 +128,14 @@ function regionAt(parts, code, here) {
   return best && slug(areaOf(best.properties, code));
 }
 
-export async function sync({ trips, countries, territories, world, warn }) {
+export async function sync({ trips, home, countries, territories, world, warn }) {
   const all = { ...countries, ...territories };
   const known = fs.existsSync('_data/country_facts.yml') ? yaml.load(fs.readFileSync('_data/country_facts.yml', 'utf8')) ?? {} : {};
   const missing = Object.keys(all).filter((code) => !known[code]);
   if (missing.length) await addFacts(all, missing);
 
   const visited = new Map(); // code -> place -> [lng, lat]
-  for (const stop of trips.flatMap((t) => t.stops)) {
+  for (const stop of [...trips.flatMap((t) => t.stops), ...(home ? [home] : [])]) {
     if (stop.visit === false || !all[stop.country]) continue;
     if (!visited.has(stop.country)) visited.set(stop.country, new Map());
     visited.get(stop.country).set(String(stop.place), [stop.lng, stop.lat]);

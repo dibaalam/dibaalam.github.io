@@ -25,6 +25,11 @@ hide_footer: true
   {%- if was_here -%}{%- assign here = here | push: trip -%}{%- endif -%}
 {%- endfor -%}
 {%- assign travel_trips = here -%}
+{%- assign is_home = false -%}
+{%- if travel_home and travel_home.country == code -%}
+  {%- assign is_home = true -%}
+  {%- assign home_region = areas.places[travel_home.place] -%}
+{%- endif -%}
 <div class="travel">
   {% include travel/nav.html %}
 
@@ -39,7 +44,7 @@ hide_footer: true
         <div>
           <h1 class="travel-headline">{{ page.title | escape }}</h1>
           {% if territory %}<p class="travel-count">{{ territory.status | escape }}</p>{% endif %}
-          <p class="travel-count">{{ info.continent }} · {{ here.size }} {% if here.size == 1 %}trip{% else %}trips{% endif %}</p>
+          <p class="travel-count">{{ info.continent }} · {% if is_home %}Home · {% endif %}{{ here.size }} {% if here.size == 1 %}trip{% else %}trips{% endif %}</p>
         </div>
       </header>
 
@@ -74,7 +79,7 @@ hide_footer: true
             {%- if seen_all contains trip_mark -%}{%- assign region_trips = region_trips | append: trip.id | append: " " -%}{%- endif -%}
           {%- endfor -%}
         {%- endif -%}
-        <li data-region="{{ region.id }}" data-trips="{{ region_trips | strip }}"{% if region_trips != "" %} class="is-visited"{% endif %}>{{ region.name | escape }}<span class="travel-sr">{% if region_trips != "" %}, visited{% endif %}</span></li>
+        <li data-region="{{ region.id }}" data-trips="{{ region_trips | strip }}"{% if is_home and region.id == home_region %} data-home{% assign region_trips = "home" %}{% endif %}{% if region_trips != "" %} class="is-visited"{% endif %}>{{ region.name | escape }}<span class="travel-sr">{% if region_trips != "" %}, visited{% endif %}</span></li>
         {% endfor %}
       </ul>
       </div>

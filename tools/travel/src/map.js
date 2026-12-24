@@ -3,7 +3,7 @@ import { feature } from 'topojson-client';
 import { createMenu } from './menu.js';
 import { createFlat } from './flat.js';
 import { startCountry } from './country.js';
-import { pinsOf } from './shared.js';
+import { citiesOf } from './shared.js';
 
 const data = JSON.parse(document.getElementById('travel-data').textContent);
 const section = document.querySelector('[data-travel-map]');
@@ -38,7 +38,7 @@ async function start() {
   if (!response.ok) throw new Error(`Map data: ${response.status}`);
   const world = await response.json();
   const options = { features: feature(world, world.objects.countries).features, data, onHover, reduced };
-  if (home) await startHome({ ...options, cities: pinsOf(data.trips), onPick: pickHome });
+  if (home) await startHome({ ...options, cities: citiesOf(data), onPick: pickHome });
   else if (section.dataset.travelMap === 'country') await startCountry(section, stage, tools, { ...options, showTip });
   else startTrips(options);
   tools.hidden = false;
@@ -104,7 +104,7 @@ function startTrips(options) {
 
   const flat = createFlat(stage, {
     ...options,
-    onPick: (f) => { if (data.countries[f.id]) { filters.country.value = f.id; selected = null; update(); } }
+    onPick: (f) => { if ([...filters.country.options].some((o) => o.value === f.id)) { filters.country.value = f.id; selected = null; update(); } }
   });
 
   function update(remember = true) {

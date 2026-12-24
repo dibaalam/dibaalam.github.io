@@ -1,0 +1,5 @@
+# Home: shown on the maps as a city pin, and counted as a city and a country. Leave it out of trip files.
+place: Toronto
+country: "CA"
+lat: 43.65
+lng: -79.38

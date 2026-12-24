@@ -1,0 +1,68 @@
+{
+ "regions": [
+  {
+   "id": "alberta",
+   "name": "Alberta"
+  },
+  {
+   "id": "british-columbia",
+   "name": "British Columbia"
+  },
+  {
+   "id": "manitoba",
+   "name": "Manitoba"
+  },
+  {
+   "id": "new-brunswick",
+   "name": "New Brunswick"
+  },
+  {
+   "id": "newfoundland-and-labrador",
+   "name": "Newfoundland and Labrador"
+  },
+  {
+   "id": "northwest-territories",
+   "name": "Northwest Territories"
+  },
+  {
+   "id": "nova-scotia",
+   "name": "Nova Scotia"
+  },
+  {
+   "id": "nunavut",
+   "name": "Nunavut"
+  },
+  {
+   "id": "ontario",
+   "name": "Ontario"
+  },
+  {
+   "id": "prince-edward-island",
+   "name": "Prince Edward Island"
+  },
+  {
+   "id": "quebec",
+   "name": "Quebec"
+  },
+  {
+   "id": "saskatchewan",
+   "name": "Saskatchewan"
+  },
+  {
+   "id": "yukon",
+   "name": "Yukon"
+  }
+ ],
+ "places": {
+  "Toronto": "ontario"
+ },
+ "checked": [
+  [
+   "Toronto",
+   [
+    -79.38,
+    43.65
+   ]
+  ]
+ ]
+}

@@ -19,7 +19,8 @@ export async function startCountry(section, stage, tools, { features, data, redu
   const items = new Map([...document.querySelectorAll('[data-region]')].map((li) => [li.dataset.region, li]));
   const home = data.countries[code];
   const inside = (stop) => stop.country === code && isVisit(stop);
-  const allStops = data.trips.flatMap((t) => t.stops).filter(inside);
+  const myHome = data.home?.country === code ? data.home : null;
+  const allStops = [...data.trips.flatMap((t) => t.stops).filter(inside), ...(myHome ? [myHome] : [])];
 
   // Frame the main landmass plus anywhere visited, so distant islands do not shrink everything
   const pieces = regions.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates))
@@ -55,7 +56,7 @@ export async function startCountry(section, stage, tools, { features, data, redu
 
   function show(id) {
     const trips = data.trips.filter((t) => !id || t.id === id);
-    const visited = new Set([...items].filter(([, li]) => li.dataset.trips.split(' ').some((t) => t && (!id || t === id))).map(([region]) => region));
+    const visited = new Set([...items].filter(([, li]) => li.dataset.trips.split(' ').some((t) => t && (!id || t === id)) || (!id && 'home' in li.dataset)).map(([region]) => region));
     areas.attr('class', (f) => (visited.has(f.id) ? 'land is-visited' : 'land'));
     for (const [region, li] of items) {
       li.classList.toggle('is-visited', visited.has(region));
@@ -67,7 +68,7 @@ export async function startCountry(section, stage, tools, { features, data, redu
 
     // Only legs with both ends in this country: other journeys are on the Trips page
     const legs = trips.flatMap((t) => legsOf(t).filter((leg) => inside(leg.from) && inside(leg.to)));
-    const cities = [...new Map(trips.flatMap((t) => t.stops).filter(inside).map((s) => [s.place, s])).values()];
+    const cities = [...new Map([...(myHome && !id ? [myHome] : []), ...trips.flatMap((t) => t.stops).filter(inside)].map((s) => [s.place, s])).values()];
     marks.selectAll('*').remove();
     marks.selectAll('.route-halo').data(legs).join('path').attr('class', 'route-halo').attr('d', (l) => path(l.line));
     marks.selectAll('.route-line').data(legs).join('path').attr('class', 'route-line is-flight').attr('d', (l) => path(l.line));

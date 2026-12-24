@@ -80,6 +80,13 @@ for (const file of files) {
     if (!near && !(home && geoDistance([home.lng, home.lat], here) < 0.0095)) warnings.push(`${file}: ${at} does not look like it is in ${home?.name ?? stop.country}; check lat and lng`);
   });
 }
+const home = fs.existsSync('_data/home.yml') ? yaml.load(fs.readFileSync('_data/home.yml', 'utf8')) : null;
+if (home) {
+  if (!home.place) errors.push('home.yml: needs a place');
+  if (!places[home.country]) errors.push(`home.yml: unknown country code "${home.country}"`);
+  if (!(Math.abs(home.lat) <= 90 && Math.abs(home.lng) <= 180)) errors.push('home.yml: needs lat between -90 and 90, and lng between -180 and 180');
+  else if (shapes.has(home.country) && !geoContains(shapes.get(home.country), [home.lng, home.lat])) warnings.push(`home.yml: ${home.place} does not look like it is in ${places[home.country]?.name}; check lat and lng`);
+}
 for (const [i, l] of landmarks.entries()) {
   if (!l.id || !l.name) errors.push(`landmarks.yml: landmark ${i + 1} needs an id and a name`);
   else if (landmarkIds.indexOf(l.id) !== i) errors.push(`landmarks.yml: "${l.id}" is there twice`);
@@ -106,7 +113,7 @@ for (const [i, a] of airports.entries()) {
   for (const key of Object.keys(a)) if (!['code', 'city', 'tag', 'colour', 'sample'].includes(key)) errors.push(`${which}: "${key}" is not used. Keep dates and flights out of this file, for privacy`);
 }
 for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);
-if (!errors.length) await sync({ trips, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });
+if (!errors.length) await sync({ trips, home, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });
 for (const w of warnings) console.log(`Warning  ${w}`);
 for (const e of errors) console.log(`Error    ${e}`);
 console.log(`${files.length} trip files checked: ${errors.length} errors, ${warnings.length} warnings.`);

@@ -11,7 +11,7 @@ hide_footer: true
   <div class="travel-split">
     <header class="travel-page-head">
       <h1 class="travel-headline">Trips</h1>
-      <p class="travel-lede">Choose a trip to see its route on its own.</p>
+      <p class="travel-lede">Choose a trip to see its stops and route.</p>
     </header>
 
     <div class="travel-list">
@@ -19,8 +19,8 @@ hide_footer: true
         <label>{% if travel_territories.size > 0 %}Country or territory{% else %}Country{% endif %}
           <span class="travel-select"><select name="country">
             <option value="">{% if travel_territories.size > 0 %}All places{% else %}All countries{% endif %}</option>
-            {% for entry in site.data.countries %}{% if travel_countries contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}
-            {% if travel_territories.size > 0 %}<optgroup label="Territories">{% for entry in site.data.territories %}{% if travel_territories contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}</optgroup>{% endif %}
+            {% for entry in site.data.countries %}{% if travel_home_only and entry[0] == travel_home.country %}{% continue %}{% endif %}{% if travel_countries contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}
+            {% if travel_territories.size > 0 %}<optgroup label="Territories">{% for entry in site.data.territories %}{% if travel_home_only and entry[0] == travel_home.country %}{% continue %}{% endif %}{% if travel_territories contains entry[0] %}<option value="{{ entry[0] }}">{{ entry[1].name | escape }}</option>{% endif %}{% endfor %}</optgroup>{% endif %}
           </select></span>
         </label>
         <label>Year

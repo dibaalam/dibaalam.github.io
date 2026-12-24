@@ -27,7 +27,7 @@ hide_footer: true
       <li class="is-visited" data-continent="{{ entry[1].continent }}"><a href="{{ country_url }}">
         <img src="{{ '/assets/images/flags/' | append: code | append: '.svg' | downcase | relative_url }}" alt="" width="120" height="90" loading="lazy">
         <span>{{ entry[1].name | escape }}</span>
-        <small>Visited</small>
+        <small>{% if code == travel_home.country %}Home{% else %}Visited{% endif %}</small>
       </a></li>
       {% endif %}{% endfor %}
     </ul>
@@ -47,7 +47,7 @@ hide_footer: true
       <li class="is-visited" data-territory><a href="{{ country_url }}">
         <img src="{{ '/assets/images/flags/' | append: code | append: '.svg' | downcase | relative_url }}" alt="" width="120" height="90" loading="lazy">
         <span>{{ entry[1].name | escape }}</span>
-        <small>Visited</small>
+        <small>{% if code == travel_home.country %}Home{% else %}Visited{% endif %}</small>
       </a></li>
       {% endif %}{% endfor %}
       {% for entry in site.data.territories %}{% unless travel_territories contains entry[0] %}

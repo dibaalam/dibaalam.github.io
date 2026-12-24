@@ -1,0 +1,132 @@
+{
+ "regions": [
+  {
+   "id": "akershus",
+   "name": "Akershus"
+  },
+  {
+   "id": "aust-agder",
+   "name": "Aust-Agder"
+  },
+  {
+   "id": "buskerud",
+   "name": "Buskerud"
+  },
+  {
+   "id": "finnmark",
+   "name": "Finnmark"
+  },
+  {
+   "id": "hedmark",
+   "name": "Hedmark"
+  },
+  {
+   "id": "hordaland",
+   "name": "Hordaland"
+  },
+  {
+   "id": "m-re-og-romsdal",
+   "name": "Møre og Romsdal"
+  },
+  {
+   "id": "nord-tr-ndelag",
+   "name": "Nord-Trøndelag"
+  },
+  {
+   "id": "nordland",
+   "name": "Nordland"
+  },
+  {
+   "id": "oppland",
+   "name": "Oppland"
+  },
+  {
+   "id": "oslo",
+   "name": "Oslo"
+  },
+  {
+   "id": "stfold",
+   "name": "Østfold"
+  },
+  {
+   "id": "rogaland",
+   "name": "Rogaland"
+  },
+  {
+   "id": "sogn-og-fjordane",
+   "name": "Sogn og Fjordane"
+  },
+  {
+   "id": "s-r-tr-ndelag",
+   "name": "Sør-Trøndelag"
+  },
+  {
+   "id": "telemark",
+   "name": "Telemark"
+  },
+  {
+   "id": "troms",
+   "name": "Troms"
+  },
+  {
+   "id": "vest-agder",
+   "name": "Vest-Agder"
+  },
+  {
+   "id": "vestfold",
+   "name": "Vestfold"
+  }
+ ],
+ "places": {
+  "Kristiansand": "vest-agder",
+  "Oslo": "oslo",
+  "Bergen": "hordaland",
+  "Skjolden": "sogn-og-fjordane",
+  "Olden": "sogn-og-fjordane",
+  "Stavanger": "rogaland"
+ },
+ "checked": [
+  [
+   "Kristiansand",
+   [
+    7.99,
+    58.14
+   ]
+  ],
+  [
+   "Oslo",
+   [
+    10.74,
+    59.894
+   ]
+  ],
+  [
+   "Bergen",
+   [
+    5.292,
+    60.398
+   ]
+  ],
+  [
+   "Skjolden",
+   [
+    7.564,
+    61.482
+   ]
+  ],
+  [
+   "Olden",
+   [
+    6.788,
+    61.846
+   ]
+  ],
+  [
+   "Stavanger",
+   [
+    5.724,
+    58.986
+   ]
+  ]
+ ]
+}

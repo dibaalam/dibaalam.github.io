@@ -420,6 +420,10 @@ $travel-top: $travel-header + 56px + 16px; // header + tab bar + the gap below i
   span { color: var(--text-muted); }
   li:not(:last-child)::after { content: "→"; margin: 0 0.45rem; color: var(--text-muted); }
 }
+// The stops show once a trip is chosen. Without scripts, or if the map fails, nothing can be chosen, so they all show.
+@media (scripting: enabled) {
+  .travel-split:not(:has(.is-failed)) .travel-trip:not(.is-selected) .travel-stops { display: none; }
+}
 
 // Country pages ---------------------------------------------------------------------------------
 .travel-country {
