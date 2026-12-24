@@ -5,6 +5,8 @@
 #   tag: stub, square, strip, round, ticket or arch
 #   colour: sand, periwinkle, indigo, paper, coral or sky
 
+- { code: LHR, city: London }
+
 # SAMPLE AIRPORTS: made up to show how the page works. Delete every line with "sample: true".
 - { code: AMS, city: Amsterdam, sample: true }
 - { code: BCN, city: Barcelona, sample: true }
@@ -16,7 +18,6 @@
 - { code: JFK, city: "New York", sample: true }
 - { code: KEF, city: "Reykjavík", sample: true }
 - { code: LAX, city: "Los Angeles", sample: true }
-- { code: LHR, city: London, sample: true }
 - { code: MLA, city: Malta, sample: true }
 - { code: NAN, city: Nadi, sample: true }
 - { code: SFO, city: "San Francisco", sample: true }

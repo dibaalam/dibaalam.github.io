@@ -6,7 +6,8 @@ permalink: /travel/collections/airports/
 hide_footer: true
 ---
 {%- comment -%} Airports come from _data/airports.yml, and never from the trips: that would show when each one was used. {%- endcomment -%}
-{%- assign airports = site.data.airports | sort: "code" -%}
+{%- assign airports = "" | split: "" -%}
+{%- if site.data.airports.size > 0 -%}{%- assign airports = site.data.airports | sort: "code" -%}{%- endif -%}
 {%- assign samples = airports | where: "sample", true -%}
 <div class="travel travel-airports">
   {% include travel/nav.html %}
