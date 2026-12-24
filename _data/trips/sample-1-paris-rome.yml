@@ -3,8 +3,8 @@ id: sample-1-paris-rome
 title: "Sample: Paris to Rome"
 sample: true
 landmarks: [eiffel-tower, colosseum]
-start: 2019-05-04
-end: 2019-05-13
+start: 2019-05
+end: 2019-05
 stops:
   - { place: Toronto, country: CA, lat: 43.65, lng: -79.38, visit: false }
   - { place: Paris, country: FR, lat: 48.86, lng: 2.35, by: flight }

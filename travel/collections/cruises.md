@@ -30,7 +30,7 @@ hide_footer: true
       {%- for trip in travel_trips -%}{%- if trip.ships contains ship -%}
         {%- unless latest -%}{%- assign latest = trip -%}{%- endunless -%}
         {%- if trip.sample -%}{%- assign is_sample = true -%}{%- endif -%}
-        {%- assign year = trip.start | date: "%Y" -%}
+        {%- assign year = trip.start | slice: 0, 4 -%}
         {%- if years == "" -%}{%- assign years = year -%}{%- else -%}{%- assign years = year | append: ", " | append: years -%}{%- endif -%}
       {%- endif -%}{%- endfor %}
         <li><a href="{{ '/travel/trips/' | relative_url }}?trip={{ latest.id }}"><strong>{{ ship | escape }}</strong> <small>{% if is_sample %}Sample · {% endif %}{{ years }}</small></a></li>

@@ -1,0 +1,44 @@
+// Airport baggage tags (/travel/collections/airports/). The shapes are in _includes/travel/airport-tag.html.
+// Like the passport cover, the tags keep their colours in both themes. Text on them has a contrast of at least 4.5 to 1.
+
+.travel .airport-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 1080px;
+  margin: 2rem auto 0;
+}
+.airport-tag {
+  --tag-edge: rgba(34, 48, 92, 0.3);
+  filter: drop-shadow(3px 3px 0 var(--shadow-strong));
+
+  svg { display: block; width: auto; height: 124px; transform-origin: 50% 15%; transition: transform 0.25s ease; }
+  &:hover svg { transform: rotate(-4deg); }
+  .card { fill: var(--tag); stroke: var(--tag-edge); }
+  .accent, .mark { fill: var(--accent); }
+  .on-accent { fill: var(--on-accent); }
+  .hole { fill: var(--bg); stroke: var(--tag-edge); }
+  .ring { fill: var(--accent); }
+  .line { fill: none; stroke: var(--tag-ink); stroke-width: 1.2; }
+  .on-accent-line { stroke: var(--on-accent); }
+  .is-dashed { stroke-dasharray: 3 3; }
+  text { text-anchor: middle; }
+  .code { fill: var(--tag-ink); font-weight: 700; letter-spacing: -0.5px; }
+  .city { fill: var(--tag-ink); font-family: $mono-font; font-weight: 700; }
+  .serial { font-family: $mono-font; font-size: 9px; }
+
+  &.is-sand { --tag: #ead9b0; --tag-ink: #3a3320; --accent: #4a55b5; --on-accent: #ffffff; }
+  &.is-periwinkle { --tag: #b3b9ee; --tag-ink: #1f2754; --accent: #2c3a78; --on-accent: #f6f1e2; }
+  &.is-indigo { --tag: #35448a; --tag-ink: #f6f1e2; --accent: #e3c16a; --on-accent: #22305c; }
+  &.is-paper { --tag: #fffdf6; --tag-ink: #22305c; --accent: #c2433a; --on-accent: #ffffff; }
+  &.is-coral { --tag: #c2433a; --tag-ink: #ffffff; --accent: #f6ead0; --on-accent: #7a211b; }
+  &.is-sky { --tag: #cfe4f7; --tag-ink: #22305c; --accent: #3a6cc0; --on-accent: #ffffff; }
+}
+[data-theme="dark"] .airport-tag { --tag-edge: rgba(255, 255, 255, 0.25); }
+
+@media (max-width: 600px) {
+  .travel .airport-wall { gap: 18px; margin-top: 1rem; }
+  .airport-tag svg { height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .airport-tag svg { transition: none; } .airport-tag:hover svg { transform: none; } }

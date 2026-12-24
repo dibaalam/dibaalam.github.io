@@ -1,4 +1,6 @@
-{%- comment -%} "Sep 2024", or "Dec 2023 – Jan 2024" when a trip spans months. Use: include travel/dates.html trip=trip {%- endcomment -%}
-{%- assign d_from = include.trip.start | date: "%b %Y" -%}
-{%- assign d_to = include.trip.end | default: include.trip.start | date: "%b %Y" -%}
+{%- comment -%} "Sep 2024", or "Dec 2023 – Jan 2024" when a trip spans months. Use: include travel/dates.html trip=trip
+  Trips hold months only, like 2024-09, never exact days. The day added here is only so the month can be read. {%- endcomment -%}
+{%- assign d_end = include.trip.end | default: include.trip.start -%}
+{%- assign d_from = include.trip.start | slice: 0, 7 | append: "-01" | date: "%b %Y" -%}
+{%- assign d_to = d_end | slice: 0, 7 | append: "-01" | date: "%b %Y" -%}
 {{ d_from }}{% if d_to != d_from %} – {{ d_to }}{% endif %}

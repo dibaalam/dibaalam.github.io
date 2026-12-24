@@ -1,7 +1,8 @@
 {%- comment -%} Hands the trips to the map script. Needs travel/collect.html first.
+  Only the id, title and stops go in: no dates.
   "countries" holds the territories too: the maps treat both the same. {%- endcomment -%}
 <script type="application/json" id="travel-data">
-{"trips":{{ travel_trips | jsonify | replace: "</", "<\/" }},
+{"trips":[{%- for trip in travel_trips -%}{"id":{{ trip.id | jsonify }},"title":{{ trip.title | jsonify | replace: "</", "<\/" }},"stops":{{ trip.stops | jsonify | replace: "</", "<\/" }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
 {% assign travel_places = travel_countries | concat: travel_territories -%}
 "countries":{ {%- for code in travel_places -%}{%- assign c = site.data.countries[code] | default: site.data.territories[code] -%}{%- include travel/country-url.html code=code -%}{{ code | jsonify }}:{"name":{{ c.name | jsonify }},"lat":{{ c.lat }},"lng":{{ c.lng }},"url":{{ country_url | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} },
 "world":{{ "/assets/travel/world.json" | relative_url | jsonify }}}

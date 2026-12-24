@@ -15,7 +15,7 @@
 {%- endfor -%}
 {%- assign travel_trips = travel_trips | sort: "start" | reverse -%}
 {%- for trip in travel_trips -%}
-  {%- assign trip_year = trip.start | date: "%Y" -%}
+  {%- assign trip_year = trip.start | slice: 0, 4 -%}
   {%- assign travel_years = travel_years | push: trip_year -%}
   {%- for stop in trip.stops -%}
     {%- assign stop_info = site.data.countries[stop.country] | default: site.data.territories[stop.country] -%}

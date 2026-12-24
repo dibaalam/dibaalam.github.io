@@ -15,10 +15,15 @@ const landmarks = yaml.load(fs.readFileSync('_data/landmarks.yml', 'utf8')) ?? [
 const art = yaml.load(fs.readFileSync('_data/landmark_art.yml', 'utf8')) ?? {};
 const landmarkIds = landmarks.map((l) => l.id);
 const allShips = (yaml.load(fs.readFileSync('_data/cruise_lines.yml', 'utf8')) ?? []).flatMap((l) => [...(l.ships ?? []), ...(l.past ?? [])]);
+const airports = yaml.load(fs.readFileSync('_data/airports.yml', 'utf8')) ?? [];
+const AIRPORT_TAGS = ['stub', 'square', 'strip', 'round', 'ticket', 'arch']; // in _includes/travel/airport-tag.html
+const AIRPORT_COLOURS = ['sand', 'periwinkle', 'indigo', 'paper', 'coral', 'sky']; // in _sass/_travel-airports.scss
 const DUCK_SIZES = ['small', 'medium', 'large'];
 const DUCK_COLOURS = ['yellow', 'pink', 'blue', 'green', 'purple', 'orange', 'white', 'red'];
 // Phones store where a photo was taken inside the file (the "GPS" entry of its Exif data)
 const hasLocation = (file) => /Exif|II\*\0|MM\0\*/.test(fs.readFileSync(file, 'latin1')) && /\x25\x88\x04\0|\x88\x25\0\x04/.test(fs.readFileSync(file, 'latin1'));
+// They store the moment it was taken too, like 2024:09:07 18:30:00
+const hasDate = (file) => /\d{4}:\d{2}:\d{2} \d{2}:\d{2}:\d{2}/.test(fs.readFileSync(file, 'latin1'));
 const files = fs.existsSync('_data/trips') ? fs.readdirSync('_data/trips').filter((f) => /\.ya?ml$/.test(f)) : [];
 const errors = [];
 const warnings = [];
@@ -31,12 +36,13 @@ for (const file of files) {
   if (!trip || typeof trip !== 'object') { bad('is empty'); continue; }
   if (trip.id !== file.replace(/\.ya?ml$/, '')) bad(`id should be "${file.replace(/\.ya?ml$/, '')}", the same as the file name`);
   if (!trip.title) bad('needs a title');
-  const day = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v);
+  // Privacy: a trip says which month it was, never which days
+  if (/\b\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\b/.test(fs.readFileSync(`_data/trips/${file}`, 'utf8') + file)) bad('has an exact date in it. Use months only, like 2024-09');
   for (const key of ['start', 'end']) {
     if (key === 'end' && !trip.end) continue;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day(trip[key])) || Number.isNaN(Date.parse(day(trip[key])))) bad(`${key} should look like 2024-09-07`);
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(trip[key])) bad(`${key} should be a month, like 2024-09`);
   }
-  if (trip.end && day(trip.end) < day(trip.start)) bad('ends before it starts');
+  if (trip.end && trip.end < trip.start) bad('ends before it starts');
   if (!Array.isArray(trip.stops) || !trip.stops.length) { bad('needs at least one stop'); continue; }
   if (trip.landmarks && !Array.isArray(trip.landmarks)) bad('landmarks should be a list, like [eiffel-tower, colosseum]');
   else for (const id of trip.landmarks ?? []) if (!landmarkIds.includes(id)) bad(`landmark "${id}" is not in _data/landmarks.yml`);
@@ -53,6 +59,7 @@ for (const file of files) {
       const photo = `assets/images/ducks/${duck.photo}`;
       if (!fs.existsSync(photo)) bad(`${which}: there is no photo at ${photo}`);
       else if (hasLocation(photo)) bad(`${which}: ${photo} says where it was taken. Remove its location data before publishing`);
+      else if (hasDate(photo)) bad(`${which}: ${photo} says which day it was taken. Remove its date before publishing`);
     }
   }
   if (!trip.draft) trips.push(trip);
@@ -87,6 +94,16 @@ for (const [i, l] of landmarks.entries()) {
   } else if (l.id && fs.existsSync(drawing)) warnings.push(`landmarks.yml: ${drawing} is not used yet; add "drawn: true" to ${l.name}`);
   if (l.id && !l.drawn && !art[l.id]) warnings.push(`landmarks.yml: ${l.name} has no drawing in landmark_art.yml, so it gets a star`);
   if (!places[l.country] && !l.continent) errors.push(`landmarks.yml: ${l.name} has an unknown country code "${l.country}"`);
+}
+const airportCodes = airports.map((a) => a.code);
+for (const [i, a] of airports.entries()) {
+  const which = `airports.yml: ${a.code ?? `airport ${i + 1}`}`;
+  if (!/^[A-Z]{3}$/.test(a.code)) errors.push(`${which}: "code" should be three capital letters, like YYZ`);
+  else if (airportCodes.indexOf(a.code) !== i) errors.push(`${which} is there twice`);
+  if (!a.city) errors.push(`${which} needs a city`);
+  if (a.tag && !AIRPORT_TAGS.includes(a.tag)) errors.push(`${which}: "tag" should be one of ${AIRPORT_TAGS.join(', ')}`);
+  if (a.colour && !AIRPORT_COLOURS.includes(a.colour)) errors.push(`${which}: "colour" should be one of ${AIRPORT_COLOURS.join(', ')}`);
+  for (const key of Object.keys(a)) if (!['code', 'city', 'tag', 'colour', 'sample'].includes(key)) errors.push(`${which}: "${key}" is not used. Keep dates and flights out of this file, for privacy`);
 }
 for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);
 if (!errors.length) await sync({ trips, countries, territories, world: [...shapes.values()], warn: (text) => warnings.push(text) });

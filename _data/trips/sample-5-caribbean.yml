@@ -2,8 +2,8 @@
 id: sample-5-caribbean
 title: "Sample: St. Maarten"
 sample: true
-start: 2022-03-05
-end: 2022-03-12
+start: 2022-03
+end: 2022-03
 stops:
   - { place: Toronto, country: CA, lat: 43.65, lng: -79.38, visit: false }
   - { place: Simpson Bay, country: SX, lat: 18.04, lng: -63.1, by: flight }

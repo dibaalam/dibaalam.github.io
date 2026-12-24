@@ -1,0 +1,86 @@
+{%- comment -%}
+  One baggage tag. Use: include travel/airport-tag.html airport=airport
+  The shape, colour and serial number are worked out from the letters of the code, so an airport always looks the
+  same. The serial number is only decoration. Every tag is 100 tall; colours are in _sass/_travel-airports.scss.
+{%- endcomment -%}
+{%- assign a = include.airport -%}
+{%- assign letters = a.code | split: "" -%}
+{%- assign abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ" -%}
+{%- assign n1 = abc | split: letters[0] | first | size -%}
+{%- assign n2 = abc | split: letters[1] | first | size -%}
+{%- assign n3 = abc | split: letters[2] | first | size -%}
+{%- assign tags = "stub,square,strip,round,ticket,arch" | split: "," -%}
+{%- assign colours = "sand,periwinkle,indigo,paper,coral,sky" | split: "," -%}
+{%- comment -%} The multipliers only spread the tags and colours out evenly {%- endcomment -%}
+{%- assign w1 = n1 | times: 7 -%}{%- assign w2 = n2 | times: 12 -%}{%- assign w3 = n3 | times: 7 -%}
+{%- assign n = w1 | plus: w2 | plus: w3 | divided_by: 2 | modulo: 6 -%}
+{%- assign tag = a.tag | default: tags[n] -%}
+{%- assign w1 = n1 | times: 8 -%}{%- assign w2 = n2 | times: 2 -%}{%- assign w3 = n3 | times: 11 -%}
+{%- assign n = w1 | plus: w2 | plus: w3 | divided_by: 2 | modulo: 6 -%}
+{%- assign colour = a.colour | default: colours[n] -%}
+{%- assign serial_a = n1 | times: 3 | plus: 11 -%}
+{%- assign serial_b = n2 | times: 3 | plus: 12 -%}
+{%- assign serial_c = n3 | times: 3 | plus: 13 -%}
+{%- capture serial -%}{{ serial_a }}-{{ serial_b }}-{{ serial_c }}{%- endcapture -%}
+{%- case tag -%}
+  {%- when "stub" -%}{%- assign width = 190 -%}{%- assign room = 104 -%}
+  {%- when "square" -%}{%- assign width = 104 -%}{%- assign room = 88 -%}
+  {%- when "strip" -%}{%- assign width = 150 -%}{%- assign room = 84 -%}
+  {%- when "round" -%}{%- assign width = 100 -%}{%- assign room = 66 -%}
+  {%- when "ticket" -%}{%- assign width = 164 -%}{%- assign room = 136 -%}
+  {%- else -%}{%- assign width = 92 -%}{%- assign room = 78 -%}
+{%- endcase -%}
+{%- comment -%} The city shrinks to fit: a letter of this font is 0.6 as wide as it is tall {%- endcomment -%}
+{%- assign city_size = room | times: 1.0 | divided_by: a.city.size | divided_by: 0.6 | at_most: 11 | round: 1 -%}
+{%- assign plane = "M12 2c1 0 1.5 1.5 1.5 3v4.5l8 5v2l-8-2.5v4.5l2.5 2v1.5l-4-1-4 1v-1.5l2.5-2V14l-8 2.5v-2l8-5V5c0-1.5.5-3 1.5-3z" %}
+<li class="airport-tag is-{{ colour }}">
+  <span class="travel-sr">{{ a.code }}, {{ a.city | escape }}</span>
+  <svg viewBox="0 0 {{ width }} 100" aria-hidden="true">
+  {%- case tag -%}
+  {%- when "stub" %}
+    <path class="card" d="M20 2H182a6 6 0 0 1 6 6V92a6 6 0 0 1-6 6H20L2 78V22z"/>
+    <path class="accent" d="M144 2H182a6 6 0 0 1 6 6V92a6 6 0 0 1-6 6H144z"/>
+    <circle class="ring" cx="20" cy="50" r="10"/><circle class="hole" cx="20" cy="50" r="5.5"/>
+    <text class="code" x="88" y="58" font-size="46">{{ a.code }}</text>
+    <text class="city" x="88" y="78" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="line" d="M38 16H136"/>
+    <path class="on-accent" d="M152 12h16v3h-16zM152 18h16v1.5h-16zM152 23h16v5h-16zM152 31h16v1.5h-16zM152 36h16v3h-16zM152 43h16v1.5h-16zM152 47h16v5h-16zM152 56h16v3h-16zM152 62h16v1.5h-16zM152 66h16v4h-16zM152 73h16v1.5h-16zM152 78h16v5h-16zM152 86h16v2h-16z"/>
+    <text class="serial on-accent" transform="translate(181 50) rotate(-90)">{{ serial }}</text>
+  {%- when "square" %}
+    <rect class="card" x="2" y="2" width="100" height="96" rx="6"/>
+    <path class="accent" d="M2 26V8a6 6 0 0 1 6-6H96a6 6 0 0 1 6 6V26z"/>
+    <circle class="hole" cx="52" cy="14" r="5.5"/>
+    <text class="code" x="52" y="63" font-size="38">{{ a.code }}</text>
+    <text class="city" x="52" y="79" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="mark" d="M10 92l4-6h7l-4 6zM24 92l4-6h7l-4 6zM38 92l4-6h7l-4 6zM52 92l4-6h7l-4 6zM66 92l4-6h7l-4 6zM80 92l4-6h7l-4 6z"/>
+  {%- when "strip" %}
+    <rect class="card" x="2" y="2" width="146" height="96" rx="4"/>
+    <rect class="accent" x="68" y="2" width="44" height="96"/>
+    <text class="code" transform="translate(41 50) rotate(-90)" font-size="38">{{ a.code }}</text>
+    <text class="city" transform="translate(58 50) rotate(-90)" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="on-accent" transform="translate(76 36) scale(1.17)" d="{{ plane }}"/>
+    <path class="line on-accent-line" d="M90 10V28M90 72V90"/>
+    <circle class="ring" cx="130" cy="50" r="10"/><circle class="hole" cx="130" cy="50" r="5.5"/>
+    <path class="line" d="M120 14H140M120 20H140M120 80H140M120 86H140"/>
+  {%- when "round" %}
+    <circle class="card" cx="50" cy="50" r="48"/>
+    <circle class="line is-dashed" cx="50" cy="50" r="42"/>
+    <circle class="hole" cx="50" cy="19" r="5.5"/>
+    <text class="code" x="50" y="58" font-size="33">{{ a.code }}</text>
+    <text class="city" x="50" y="72" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="mark" transform="translate(43 75) scale(.58)" d="{{ plane }}"/>
+  {%- when "ticket" %}
+    <path class="card" d="M8 2H156a6 6 0 0 1 6 6V56a8 8 0 0 0 0 16V92a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V72a8 8 0 0 0 0-16V8a6 6 0 0 1 6-6z"/>
+    <path class="line is-dashed" d="M16 64H148"/>
+    <text class="code" x="82" y="50" font-size="46">{{ a.code }}</text>
+    <text class="city" x="82" y="84" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="mark" d="M12 14h8v3h-8zM12 21h8v3h-8zM12 28h8v3h-8zM12 35h8v3h-8zM12 42h8v3h-8zM144 14h8v3h-8zM144 21h8v3h-8zM144 28h8v3h-8zM144 35h8v3h-8zM144 42h8v3h-8z"/>
+  {%- else %}
+    <path class="card" d="M2 46A44 44 0 0 1 90 46V92a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z"/>
+    <circle class="ring" cx="46" cy="18" r="10"/><circle class="hole" cx="46" cy="18" r="5.5"/>
+    <text class="code" x="46" y="61" font-size="34">{{ a.code }}</text>
+    <text class="city" x="46" y="76" font-size="{{ city_size }}">{{ a.city | upcase | escape }}</text>
+    <path class="mark" d="M10 83H82v2.5H10zM10 88H82v2.5H10z"/>
+  {%- endcase %}
+  </svg>
+</li>

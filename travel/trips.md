@@ -37,8 +37,8 @@ hide_footer: true
       <section data-year-group>
       <h2 class="travel-year">{{ year }}</h2>
       <ul class="travel-trips">
-        {% for trip in travel_trips %}{% assign trip_year = trip.start | date: "%Y" %}{% if trip_year == year %}
-        <li class="travel-trip" id="{{ trip.id }}" data-trip="{{ trip.id }}" data-year="{{ trip.start | date: '%Y' }}" data-countries="{% for stop in trip.stops %}{% if stop.visit != false %}{{ stop.country }} {% endif %}{% endfor %}">
+        {% for trip in travel_trips %}{% assign trip_year = trip.start | slice: 0, 4 %}{% if trip_year == year %}
+        <li class="travel-trip" id="{{ trip.id }}" data-trip="{{ trip.id }}" data-year="{{ trip.start | slice: 0, 4 }}" data-countries="{% for stop in trip.stops %}{% if stop.visit != false %}{{ stop.country }} {% endif %}{% endfor %}">
           <div class="travel-ticket">
             <button type="button" aria-pressed="false">
               <span class="travel-ticket-date">{% include travel/dates.html trip=trip %}</span>

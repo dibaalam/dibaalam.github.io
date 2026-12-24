@@ -1,6 +1,6 @@
 # Landmarks in the passport (/travel/collections/landmarks/). Edit freely: add, remove or reorder lines.
 # To mark one as visited, list its id in a trip file, for example:   landmarks: [eiffel-tower, colosseum]
-# The date and the link then come from that trip. Until then it shows as "Not yet".
+# The month and the link then come from that trip. Until then it shows as "Not yet".
 # country is a code from countries.yml or territories.yml, and decides which continent's page it is on.
 # unesco: true means it is a UNESCO World Heritage Site, or stands inside one (the Eiffel Tower is part of
 # "Paris, Banks of the Seine"). Leave it out otherwise. The full list: https://whc.unesco.org/en/list/

@@ -3,8 +3,8 @@ id: sample-3-cruise
 title: "Sample: Mediterranean cruise"
 sample: true
 landmarks: [sagrada-familia]
-start: 2024-09-07
-end: 2024-09-14
+start: 2024-09
+end: 2024-09
 ships: ["MSC World Europa"]
 ducks:
   - { location: "Barcelona, Spain", size: small, colour: yellow }
