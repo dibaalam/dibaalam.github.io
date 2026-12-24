@@ -3,10 +3,10 @@
 
 .travel-passport, .travel-cruises {
   // Badge inks: each has a contrast of at least 4.5 to 1 with the page
-  --ink-1: #b3261e;
-  --ink-2: #1f4e9c;
-  --ink-3: #2c6b3f;
-  --ink-4: #6a3a8c;
+  --ink-1: #d1433a;
+  --ink-2: #3f74cc;
+  --ink-3: #3b8254;
+  --ink-4: #9360b8;
   --cover: #22305c; // the cover looks the same in both themes, like a real one
   --cover-gold: #e3c16a;
 }
@@ -78,29 +78,32 @@
 .travel-badge {
   text-align: center;
   a, a:visited, div { display: block; color: var(--passport-name); }
-  svg { display: block; width: var(--badge, 110px); height: var(--badge, 110px); margin: 0 auto 0.3rem; overflow: visible; }
+  .stamp { display: block; width: var(--badge, 110px); height: var(--badge, 110px); margin: 0 auto 0.3rem; overflow: visible; }
   strong { display: block; font-size: 0.8rem; line-height: 1.25; }
   span:not(.travel-sr) { display: block; font-size: 0.75rem; line-height: 1.35; }
   small { display: block; font-family: $mono-font; font-size: 0.7rem; line-height: 1.4; }
   .edge { fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-dasharray: 6 5; }
   .art { fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  // Your own drawings (_includes/travel/landmarks): only grey lines until visited
+  &:not(.is-earned) .colour { display: none; }
+  &:not(.is-earned) .lines, &:not(.is-earned) .lines * { stroke: var(--text-muted); }
   &:not(.is-earned) div { color: var(--text-muted); }
 
   &.is-earned {
-    svg { transform: rotate(-7deg); color: var(--ink-1); transition: transform 0.2s ease; }
+    .stamp { transform: rotate(-7deg); color: var(--ink-1); transition: transform 0.2s ease; }
     // A row of round dots along the rim gives the badge a scalloped edge
     .edge { fill: currentColor; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 8.64; }
     .ring { fill: none; stroke: var(--passport-bg); stroke-width: 1.6; }
     .art { stroke: var(--passport-bg); stroke-width: 2; }
-    a:hover { text-decoration: none; strong { text-decoration: underline; } svg { transform: rotate(0deg); } }
+    a:hover { text-decoration: none; strong { text-decoration: underline; } .stamp { transform: rotate(0deg); } }
   }
-  &.is-earned:nth-child(2) svg { color: var(--ink-2); transform: rotate(6deg); }
-  &.is-earned:nth-child(3) svg { color: var(--ink-3); transform: rotate(4deg); }
-  &.is-earned:nth-child(4) svg { color: var(--ink-4); transform: rotate(-5deg); }
-  &.is-earned:nth-child(5) svg { color: var(--ink-2); transform: rotate(-3deg); }
-  &.is-earned:nth-child(6) svg { transform: rotate(8deg); }
+  &.is-earned:nth-child(2) .stamp { color: var(--ink-2); transform: rotate(6deg); }
+  &.is-earned:nth-child(3) .stamp { color: var(--ink-3); transform: rotate(4deg); }
+  &.is-earned:nth-child(4) .stamp { color: var(--ink-4); transform: rotate(-5deg); }
+  &.is-earned:nth-child(5) .stamp { color: var(--ink-2); transform: rotate(-3deg); }
+  &.is-earned:nth-child(6) .stamp { transform: rotate(8deg); }
 }
-@media (prefers-reduced-motion: reduce) { .travel-badge.is-earned svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .travel-badge.is-earned .stamp { transition: none; } }
 
 // The book. These media queries match book.js.
 @media (min-height: 580px) {

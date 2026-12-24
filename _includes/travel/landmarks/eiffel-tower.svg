@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="eiffel-tower">
+<g id="colour">
+<path d="M6 56C14 49 22 52 32 51C42 50 50 49 58 56H6Z" fill="#8DB580"/>
+<path d="M30 12H34C35 28 39 40 48 56H40C40 47 24 47 24 56H16C25 40 29 28 30 12Z" fill="#D9995B"/>
+<path d="M26 32H38L42 43H22L26 32Z" fill="#B8703A"/>
+<path d="M29 9H35V13H29V9Z" fill="#E8C15A"/>
+</g>
+<g id="lines">
+<path d="M32 4V9M29 9H35V13H29V9ZM30 13C29 28 25 40 16 56M34 13C35 28 39 40 48 56M26 32H38M22 43H42M27 32L41 43M37 32L23 43M24 56C24 47 40 47 40 56M6 56H24M40 56H58" stroke="#3B2A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

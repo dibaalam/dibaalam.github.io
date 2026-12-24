@@ -76,7 +76,16 @@ for (const file of files) {
 for (const [i, l] of landmarks.entries()) {
   if (!l.id || !l.name) errors.push(`landmarks.yml: landmark ${i + 1} needs an id and a name`);
   else if (landmarkIds.indexOf(l.id) !== i) errors.push(`landmarks.yml: "${l.id}" is there twice`);
-  if (l.id && !art[l.id]) warnings.push(`landmarks.yml: ${l.name} has no drawing in landmark_art.yml, so it gets a star`);
+  const drawing = `_includes/travel/landmarks/${l.id}.svg`;
+  if (l.drawn && !fs.existsSync(drawing)) errors.push(`landmarks.yml: ${l.name} says "drawn: true", but there is no ${drawing}`);
+  else if (l.drawn) {
+    const svg = fs.readFileSync(drawing, 'utf8');
+    if (!/id="lines"/.test(svg)) errors.push(`${drawing} needs a layer named "lines". In Figma, export with "Include id attribute" on`);
+    if (!/id="colou?r"/.test(svg)) errors.push(`${drawing} needs a layer named "colour". In Figma, export with "Include id attribute" on`);
+    if (!/viewBox="0 0 64 64"/.test(svg)) errors.push(`${drawing} should be 64 by 64`);
+    if (/<(linearGradient|radialGradient|filter|mask|pattern|image)\b/.test(svg)) warnings.push(`${drawing} has a gradient, shadow, mask or image, which can clash with other badges; use flat colours`);
+  } else if (l.id && fs.existsSync(drawing)) warnings.push(`landmarks.yml: ${drawing} is not used yet; add "drawn: true" to ${l.name}`);
+  if (l.id && !l.drawn && !art[l.id]) warnings.push(`landmarks.yml: ${l.name} has no drawing in landmark_art.yml, so it gets a star`);
   if (!places[l.country] && !l.continent) errors.push(`landmarks.yml: ${l.name} has an unknown country code "${l.country}"`);
 }
 for (const code of Object.keys(territories)) if (countries[code]) errors.push(`${code} is in both _data/countries.yml and _data/territories.yml; keep one`);

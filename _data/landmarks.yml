@@ -5,9 +5,12 @@
 # unesco: true means it is a UNESCO World Heritage Site, or stands inside one (the Eiffel Tower is part of
 # "Paris, Banks of the Seine"). Leave it out otherwise. The full list: https://whc.unesco.org/en/list/
 # Its line drawing is in landmark_art.yml, under the same id. Without one it gets a star.
+# To use your own colour drawing instead, save it as _includes/travel/landmarks/<id>.svg and add drawn: true here.
+# It should be 64 by 64, with a layer named "colour" (flat fills) and one above it named "lines" (strokes, not
+# outlined). In Figma, export the frame with "Include id attribute" on. Unvisited landmarks show only the lines, in grey.
 
 # Europe
-- { id: eiffel-tower, name: "Eiffel Tower", country: "FR", unesco: true }
+- { id: eiffel-tower, name: "Eiffel Tower", country: "FR", unesco: true, drawn: true }
 - { id: colosseum, name: "Colosseum", country: "IT", unesco: true }
 - { id: sagrada-familia, name: "Sagrada Família", country: "ES", unesco: true }
 - { id: stonehenge, name: "Stonehenge", country: "GB", unesco: true }
