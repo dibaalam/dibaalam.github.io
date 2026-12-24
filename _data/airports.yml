@@ -5,5 +5,16 @@
 #   tag: stub, square, strip, round, ticket or arch
 #   colour: sand, periwinkle, indigo, paper, coral or sky
 
+- { code: AMS, city: Amsterdam }
+- { code: BCN, city: Barcelona }
+- { code: DXB, city: Dubai }
+- { code: HND, city: Tokyo }
+- { code: ICN, city: Seoul }
+- { code: LAS, city: "Las Vegas" }
 - { code: LHR, city: London }
+- { code: LIS, city: Lisbon }
+- { code: NRT, city: Tokyo }
+- { code: VCE, city: Venice }
+- { code: YUL, city: Montreal }
+- { code: YVR, city: Vancouver }
 - { code: YYZ, city: Toronto }
