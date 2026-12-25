@@ -714,6 +714,7 @@
   }
 
   .cta-socials {
+    position: relative; // the email address is placed under the whole row
     display: flex;
     gap: 1.25rem;
     padding-right: 0.25rem;
@@ -722,7 +723,13 @@
       padding-left: 0.25rem;
     }
 
-    a {
+    a,
+    .cta-email button {
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      line-height: inherit;
       color: var(--text-strong);
       font-size: 1.35rem;
       text-decoration: none;
@@ -732,6 +739,39 @@
         opacity: 0.6;
         transform: translateY(-1px);
       }
+    }
+
+    .cta-email-address {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      background-color: var(--button-bg);
+      color: var(--text-inverse);
+      font-size: 0.85rem;
+      white-space: nowrap;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.15s ease, visibility 0.15s;
+
+      @media (min-width: 768px) {
+        left: auto;
+        right: 0;
+      }
+
+      // Covers the gap, so the pointer can reach the address to select it
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -0.6rem 0 100%;
+      }
+    }
+
+    .cta-email:hover .cta-email-address,
+    .cta-email:focus-within .cta-email-address {
+      visibility: visible;
+      opacity: 1;
     }
   }
 }

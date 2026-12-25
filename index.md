@@ -344,6 +344,13 @@ destinations:
             <a href="https://linkedin.com/in/diba-alam" target="_blank" aria-label="LinkedIn">
               <i class="ph ph-linkedin-logo"></i>
             </a>
+            <!-- Shows the address on hover, focus or tap. The page source only holds the [at] [dot] version from _config.yml -->
+            <span class="cta-email">
+              <button type="button" aria-label="Show email address" aria-describedby="cta-email-address">
+                <i class="ph ph-envelope-simple"></i>
+              </button>
+              <span class="cta-email-address" id="cta-email-address" role="tooltip">{{ site.email | escape }}</span>
+            </span>
           </div>
         </div>
       </div>

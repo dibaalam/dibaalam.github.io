@@ -46,6 +46,21 @@ document.addEventListener("DOMContentLoaded", () => {
     updateFlight();
   }
 
+  // --- EMAIL ICON ---
+  // The real address is only put together once someone hovers, focuses or taps the icon
+  const email = document.querySelector(".cta-email");
+  if (email) {
+    const button = email.querySelector("button");
+    const address = email.querySelector(".cta-email-address");
+    const reveal = () => {
+      address.textContent = address.textContent.replace(/\s*\[at\]\s*/g, "@").replace(/\s*\[dot\]\s*/g, ".");
+    };
+    email.addEventListener("pointerenter", reveal);
+    email.addEventListener("focusin", reveal);
+    button.addEventListener("click", () => button.focus()); // Safari does not focus a tapped button
+    button.addEventListener("keydown", (e) => { if (e.key === "Escape") button.blur(); });
+  }
+
   // --- 2. TYPEWRITER EFFECT LOGIC ---
   const typeEffect = (element, speed) => {
     const text = element.innerHTML.trim();

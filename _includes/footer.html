@@ -13,7 +13,7 @@
             {%- endif -%}
             </li>
             {%- if site.email -%}
-            <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><span class="u-email">{{ site.email | escape }}</span></li>
             {%- endif -%}
         </ul>
       </div>
